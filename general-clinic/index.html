@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareFirst Family Clinic, Vikaspuri | Sample website</title>
+<meta name="description" content="Sample website. Fever, BP, sugar, a child with a cough or a yearly checkup. Book a time on WhatsApp and see the doctor without a long wait.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1f8f5">
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
+<link rel="stylesheet" href="../assets/v4/site.css">
+<link rel="stylesheet" href="../assets/v4/extras.css">
+<style>:root{--ink:#123b36;--ink-2:#4b6661;--paper:#f6faf8;--line:#dbe7e3;--butter:#bfe8d9;--sky:#e1efea;--blush:#f6e3d6;--mint:#d5ebe3;--st1:#ffffff;--st2:#f1f8f5;--st3:#e2efea;--st4:#d2e5de;--halo:60, 190, 150;--on-dark:#eef7f3;--on-dark-2:#9fbab3;--deep:#0b2622;}@font-face{font-family:'Plus Jakarta Sans';src:url('../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}:root{--serif:'Plus Jakarta Sans',Georgia,serif}h1,h2{font-weight:620!important;letter-spacing:-0.035em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:560!important}h1 em,h2 em,.hcopy h2 em,.word em{font-style:normal;font-weight:380;opacity:.92}@media (min-width:900px){.hcopy h1{font-size:clamp(48px,5.6vw,86px)}}</style>
+</head>
+<body data-hours='[[10, 13], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21]]'>
+
+<div class="topline">
+  <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
+  <p class="tl-right"><span class="dot" id="openDot"></span><span id="openTxt">9 AM to 9 PM</span></p>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="CareFirst Family Clinic home">
+    <svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M12 5v14M5 12h14M8 3h8v4H8z"/></svg>
+    <span>CareFirst<em>Family Clinic</em></span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#services">Services</a><a href="#why">Why us</a><a href="#prices">Prices</a><a href="#visit">Visit</a>
+  </nav>
+  <div class="nav-r">
+    <a class="btn btn-ink btn-sm bk-nav" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20visit%20with%20the%20doctor%20at%20CareFirst." target="_blank" rel="noopener" data-book=""><span class="hide-s">Book a visit</span><span class="show-s">Book</span> <i class="arr"></i></a>
+    <button class="mm-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mm"><i></i></button>
+  </div>
+</header>
+<div class="mm" id="mm" aria-hidden="true">
+  <nav aria-label="Menu"><a href="#services">Services<small>01</small></a><a href="#why">Why us<small>02</small></a><a href="#prices">Prices<small>03</small></a><a href="#reviews">Reviews<small>04</small></a><a href="#visit">Visit<small>05</small></a></nav>
+  <div class="mm-foot">
+    <a class="btn btn-line" href="tel:+919000000000">Call</a>
+    <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20visit%20with%20the%20doctor%20at%20CareFirst." target="_blank" rel="noopener" data-book="">Book</a>
+    <p>B 14, Main Market, Block B, Vikaspuri, New Delhi 110018</p>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that turns and opens as you scroll" role="img"></canvas>
+
+    <div class="hcopy s1">
+      <p class="eyebrow">Family doctor in Vikaspuri</p>
+      <h1 class="split"><span class="ln"><span>A doctor who</span></span><span class="ln"><span>listens first,</span></span><span class="ln"><span>every visit.</span></span></h1>
+      <p class="lead" data-r>Fever, BP, sugar, a child with a cough or a yearly checkup. Book a time on WhatsApp and see the doctor without a long wait.</p>
+      <div class="cta-row" data-r>
+        <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20visit%20with%20the%20doctor%20at%20CareFirst." target="_blank" rel="noopener" data-book=""><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a visit</a>
+        <a class="btn btn-line" href="tel:+919000000000">Call<span class="hide-s">&nbsp;90000 00000</span></a>
+      </div>
+      <dl class="proof" data-r><div><dt>22<small>yrs</small></dt><dd>in practice</dd></div><div><dt>15<small>min</small></dt><dd>average wait</dd></div><div><dt>₹500</dt><dd>consultation</dd></div></dl>
+    </div>
+
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How a visit works</p>
+      <h2>Checked,<br><em>explained,</em><br>written down.</h2>
+      <p class="lead">The doctor checks you properly, explains what is going on in simple words and gives you a clear written plan.</p>
+    </div>
+
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Health checkups</p>
+      <h2>Full body check<br>from <em>₹1,499.</em></h2>
+      <p class="lead">Blood tests, BP, sugar and a doctor review of the reports, all in one morning.</p>
+      <a class="btn btn-ink" href="#prices">See checkups <i class="arr"></i></a>
+    </div>
+
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to open the kit</span><b><i id="cueBar"></i></b></div>
+  </div>
+</section>
+
+<div class="band" aria-label="Services"><div class="band-track"><span>General checkup</span><i></i><span>Fever and cough</span><i></i><span>BP and sugar</span><i></i><span>Child health</span><i></i><span>Vaccines</span><i></i><span>Home visits</span><i></i><span>General checkup</span><i></i><span>Fever and cough</span><i></i><span>BP and sugar</span><i></i><span>Child health</span><i></i><span>Vaccines</span><i></i><span>Home visits</span><i></i></div></div>
+
+<section class="sec" id="services">
+  <div class="sec-head">
+    <h2 class="split"><span class="ln"><span>What we</span></span><span class="ln"><span><em>help with.</em></span></span></h2>
+    <p data-r>Everyday health care for the whole family, from children to grandparents.</p>
+  </div>
+  <ol class="rows"><li class="row" style="--hue:var(--butter)" data-r data-book="0" role="button" tabindex="0" aria-label="Book General consultation"><span class="n">01</span><h3>General consultation</h3><p>Fever, cough, stomach upset, body pain and more.</p><span class="meta">15 minutes</span><b class="price">₹500</b></li><li class="row" style="--hue:var(--sky)" data-r data-book="1" role="button" tabindex="0" aria-label="Book BP and sugar care"><span class="n">02</span><h3>BP and sugar care</h3><p>Regular checks, reports reviewed and medicines adjusted.</p><span class="meta">Monthly</span><b class="price">₹500</b></li><li class="row" style="--hue:var(--blush)" data-r data-book="2" role="button" tabindex="0" aria-label="Book Child health"><span class="n">03</span><h3>Child health</h3><p>Growth checks, common illness and vaccine schedule.</p><span class="meta">20 minutes</span><b class="price">₹600</b></li><li class="row" style="--hue:var(--mint)" data-r data-book="3" role="button" tabindex="0" aria-label="Book Health checkup"><span class="n">04</span><h3>Health checkup</h3><p>Blood tests and a full doctor review of reports.</p><span class="meta">Morning</span><b class="price">from ₹1,499</b></li><li class="row" style="--hue:var(--butter)" data-r data-book="4" role="button" tabindex="0" aria-label="Book Vaccinations"><span class="n">05</span><h3>Vaccinations</h3><p>Flu, typhoid, tetanus and child vaccines.</p><span class="meta">10 minutes</span><b class="price">from ₹350</b></li><li class="row" style="--hue:var(--sky)" data-r data-book="5" role="button" tabindex="0" aria-label="Book Home visit"><span class="n">06</span><h3>Home visit</h3><p>For elders and patients who cannot travel.</p><span class="meta">On call</span><b class="price">₹1,200</b></li></ol>
+</section>
+
+<section class="dark" id="why">
+  <div class="dark-in">
+    <div class="hy-copy">
+      <p class="eyebrow light">Why families come back</p>
+      <h2 class="split"><span class="ln"><span>Unhurried visits,</span></span><span class="ln"><span><em>clear answers.</em></span></span></h2>
+      <ul class="hy-list"><li data-r><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><div><b>Time slots, not a long queue</b><span>Book on WhatsApp and come at your time.</span></div></li><li data-r><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M18 14c2 .5 3 2 3 5"/></svg><div><b>One doctor who knows your family</b><span>Your history is kept, so you never repeat it all.</span></div></li><li data-r><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><div><b>Written plan every time</b><span>Medicines, tests and when to come back, on paper.</span></div></li><li data-r><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Clean and calm clinic</b><span>Separate waiting area for patients with fever.</span></div></li></ul>
+    </div>
+    <div class="hy-media">
+      <figure class="hy-photo" data-clip><img src="img/place.jpg" alt="Bright clinic consultation room with a desk, an exam bed and a BP machine" width="800" height="1000" loading="lazy" decoding="async" data-speed-img></figure>
+      <div class="hy-stats" data-r><div><b>22 yrs</b><span>in practice</span></div><div><b>3,000+</b><span>families registered</span></div><div><b>4.8/5</b><span>on Google</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="booking">
+  <div class="story-in">
+    <div class="story-copy">
+      <p class="eyebrow">Booking</p>
+      <h2 class="split"><span class="ln"><span>See the doctor,</span></span><span class="ln"><span><em>one message away.</em></span></span></h2>
+      <ol class="steps"><li class="on"><span>1</span><div><b>Send us a WhatsApp</b><p>Tell us who the visit is for and the problem.</p></div></li><li><span>2</span><div><b>Pick a time</b><p>Morning or evening, same day in most cases.</p></div></li><li><span>3</span><div><b>Walk in on time</b><p>Bring old reports and medicines if you have them.</p></div></li></ol>
+    </div>
+    <div class="phone" aria-label="Example WhatsApp chat">
+      <div class="ph-top"><span class="av">CF</span><div><b>CareFirst Family Clinic</b><small>online</small></div></div>
+      <div class="chat"><p class="msg me">Hi, my father has had fever since yesterday. Can the doctor see him today?<time>8:10 AM</time></p><p class="msg them">Yes. Dr. Sethi has a slot at 11:30 AM. Consultation is ₹500.<time>8:11 AM</time></p><p class="msg me">Okay please book it<time>8:12 AM</time></p><p class="msg them">Booked for 11:30 AM. Please bring his BP and sugar reports if he has any.<time>8:12 AM</time></p><p class="msg me">Sure, thank you<time>8:13 AM</time></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec prices" id="prices">
+  <div class="sec-head">
+    <h2 class="split"><span class="ln"><span>Clear fees,</span></span><span class="ln"><span><em>told up front.</em></span></span></h2>
+    <p data-r>Starting prices. Pay by UPI, card or cash.</p>
+  </div>
+  <div class="menu">
+    <div class="menu-col" data-r><h3>Clinic</h3><p class="mi"><span>Consultation</span><i></i><b>₹500</b></p><p class="mi"><span>Follow up within 7 days</span><i></i><b>Free</b></p><p class="mi"><span>Child consultation</span><i></i><b>₹600</b></p><p class="mi"><span>Dressing</span><i></i><b>from ₹200</b></p><p class="mi"><span>Injection</span><i></i><b>₹150</b></p><p class="mi"><span>ECG</span><i></i><b>₹400</b></p></div>
+    <div class="menu-col" data-r><h3>Checkups and visits</h3><p class="mi"><span>Basic health check</span><i></i><b>₹1,499</b></p><p class="mi"><span>Full body check</span><i></i><b>₹2,999</b></p><p class="mi"><span>Diabetes check</span><i></i><b>₹999</b></p><p class="mi"><span>Flu vaccine</span><i></i><b>₹1,200</b></p><p class="mi"><span>Home visit</span><i></i><b>₹1,200</b></p><p class="mi"><span>Medical certificate</span><i></i><b>₹300</b></p></div>
+    <aside class="emi" data-r>
+      <p class="emi-big">₹500</p>
+      <p>One consultation fee. Follow up visits within 7 days are free.</p>
+      <a class="lnk" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20visit%20with%20the%20doctor%20at%20CareFirst." target="_blank" rel="noopener">Book a visit <i class="arr"></i></a>
+    </aside>
+  </div>
+</section>
+
+<section class="sec people" id="reviews">
+  <div class="sec-head">
+    <h2 class="split"><span class="ln"><span>What patients</span></span><span class="ln"><span><em>tell us.</em></span></span></h2>
+    <p data-r><span class="note">Sample reviews for demo</span></p>
+  </div>
+  <div class="quotes"><figure class="q" style="--hue:var(--butter)" data-r><p class="stars" aria-label="5 stars">★★★★★</p><blockquote>“The doctor actually listened and explained everything slowly to my mother.”</blockquote><figcaption><span class="av2">RM</span><span><b>Ritu M.</b><span>Vikaspuri</span></span></figcaption></figure><figure class="q up" style="--hue:var(--sky)" data-r><p class="stars" aria-label="5 stars">★★★★★</p><blockquote>“Booked on WhatsApp and was seen in 10 minutes. No crowd at all.”</blockquote><figcaption><span class="av2">AS</span><span><b>Aman S.</b><span>General visit</span></span></figcaption></figure><figure class="q" style="--hue:var(--blush)" data-r><p class="stars" aria-label="5 stars">★★★★★</p><blockquote>“Our whole family comes here. He remembers our history every time.”</blockquote><figcaption><span class="av2">KJ</span><span><b>Kavita J.</b><span>Family patient</span></span></figcaption></figure></div>
+</section>
+
+<section class="sec visit" id="visit">
+  <div class="visit-copy">
+    <p class="eyebrow">Visit us</p>
+    <h2 class="split"><span class="ln"><span>In Block B</span></span><span class="ln"><span><em>main market.</em></span></span></h2>
+    <p class="chip-open" id="openChip"><span class="dot"></span><span>Open now</span></p>
+    <address data-r>B 14, Main Market, Block B<br>Vikaspuri, New Delhi 110018</address>
+    <table class="hours" data-r><tr data-days="1,2,3,4,5,6"><th>Monday to Saturday</th><td>9 AM to 9 PM</td></tr><tr data-d="0"><th>Sunday</th><td>10 AM to 1 PM</td></tr></table>
+    <p class="small" data-r>Parking in front of the market. Ground floor, wheelchair friendly.</p>
+    <div class="cta-row" data-r>
+      <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Vikaspuri%2C%20New%20Delhi" target="_blank" rel="noopener">Get directions <i class="arr"></i></a>
+      <a class="btn btn-line" href="tel:+919000000000">Call us</a>
+    </div>
+  </div>
+  <a class="map mapcard" data-clip href="https://www.google.com/maps/search/?api=1&amp;query=Vikaspuri%2C%20New%20Delhi" target="_blank" rel="noopener" aria-label="Get directions: CareFirst Family Clinic"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="mb2" x="-10" y="-10" width="80" height="98" rx="10"/><rect class="mb" x="-10" y="104" width="80" height="92" rx="10"/><rect class="mb" x="-10" y="212" width="80" height="88" rx="10"/><rect class="mb2" x="-10" y="316" width="80" height="114" rx="10"/><rect class="mb" x="86" y="-10" width="82" height="98" rx="10"/><rect class="mb2" x="86" y="212" width="82" height="88" rx="10"/><rect class="mb" x="86" y="316" width="82" height="114" rx="10"/><rect class="mb" x="184" y="-10" width="78" height="98" rx="10"/><rect class="mb2" x="184" y="104" width="78" height="92" rx="10"/><rect class="mb" x="184" y="212" width="78" height="88" rx="10"/><rect class="mb" x="184" y="316" width="78" height="114" rx="10"/><rect class="mb2" x="278" y="-10" width="132" height="98" rx="10"/><rect class="mb" x="278" y="104" width="132" height="92" rx="10"/><rect class="mb" x="278" y="212" width="132" height="88" rx="10"/><rect class="mb2" x="278" y="316" width="132" height="114" rx="10"/><rect class="mpark" x="86" y="104" width="82" height="92" rx="14"/><circle class="mtree" cx="110" cy="130" r="9"/><circle class="mtree" cx="140" cy="150" r="11"/><circle class="mtree" cx="118" cy="170" r="8"/><path class="mroad" d="M-20 380 C 90 330, 150 260, 220 228 S 340 150, 430 120"/><path class="mroad-c" d="M-20 380 C 90 330, 150 260, 220 228 S 340 150, 430 120"/><g class="mpin" transform="translate(222 226)"><circle class="mpulse" r="18"/><circle class="mpulse m2" r="18"/><path class="mhead" d="M0 0 C -14 -16 -16 -24 -16 -30 A 16 16 0 1 1 16 -30 C 16 -24 14 -16 0 0 Z"/><circle class="mdot" cy="-30" r="6"/></g></svg><span class="mtag"><span><b>CareFirst Family Clinic</b><small>Vikaspuri</small></span><i class="mgo"><i class="arr"></i></i></span></a>
+</section>
+
+<section class="sec faq" id="faq">
+  <h2 class="split"><span class="ln"><span>Before you <em>ask</em></span></span></h2>
+  <div class="qs"><details open><summary>Do I need to book before coming?</summary><p>Walk ins are welcome, but a WhatsApp booking gets you a fixed time and a shorter wait.</p></details><details><summary>Is the follow up visit free?</summary><p>Yes, a follow up within 7 days for the same problem is free.</p></details><details><summary>Do you do home visits?</summary><p>Yes, for elders and patients who cannot travel. Book by WhatsApp or call.</p></details><details><summary>Can I get blood tests done here?</summary><p>Yes, samples are collected at the clinic and reports come on WhatsApp.</p></details><details><summary>Which payment modes do you take?</summary><p>UPI, cards and cash.</p></details></div>
+</section>
+
+<section class="final">
+  <div class="final-in">
+    <h2 class="split"><span class="ln"><span>See the doctor</span></span><span class="ln"><span><em>at your time,</em></span></span><span class="ln"><span>not after a queue.</span></span></h2>
+    <div class="cta-row" data-r>
+      <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20visit%20with%20the%20doctor%20at%20CareFirst." target="_blank" rel="noopener" data-book=""><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a visit</a>
+      <a class="btn btn-line" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20visit%20with%20the%20doctor%20at%20CareFirst." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3Z"/></svg>Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="word" aria-hidden="true">CareFirst</p>
+  <div class="foot-row">
+    <p>CareFirst Family Clinic<br>B 14, Main Market, Block B, Vikaspuri, New Delhi 110018</p>
+    <p><a href="tel:+919000000000">+91 90000 00000</a><br><a href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20visit%20with%20the%20doctor%20at%20CareFirst." target="_blank" rel="noopener">WhatsApp</a></p>
+    <p class="disc">Sample website made for demo. The business, phone number, prices, photos and reviews are made up.</p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a href="tel:+919000000000">Call</a>
+  <a class="wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20visit%20with%20the%20doctor%20at%20CareFirst." target="_blank" rel="noopener" data-book="">Book a visit</a>
+</div>
+
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/lenis.min.js" defer></script>
+<script src="../assets/v4/site.js" defer></script>
+<script type="application/json" id="bookcfg">{"lang": "en", "biz": "CareFirst Family Clinic", "wa": "919000000000", "where": "B 14, Main Market, Block B, Vikaspuri, New Delhi 110018", "services": [["General consultation", "₹500"], ["BP and sugar care", "₹500"], ["Child health", "₹600"], ["Health checkup", "from ₹1,499"], ["Vaccinations", "from ₹350"], ["Home visit", "₹1,200"]], "prefix": "CF", "title": "Book a doctor visit", "sub": "Pick a time. Bring old reports and medicines if you have them.", "svcLabel": "What is the visit for", "slots": {"step": 15, "dur": 15}, "cta": "Book visit", "busy": 30, "extras": [{"id": "who", "label": "Patient name", "type": "text", "req": true, "ph": "Full name"}, {"id": "age", "label": "Age", "type": "text", "ph": "e.g. 45"}], "notesPh": "Main problem and since when", "notesLabel": "About the problem", "done": "Please come 5 minutes early. Bring old reports and the medicines you take."}</script>
+<script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/clinic.js'; boot(build);</script>
+</body>
+</html>

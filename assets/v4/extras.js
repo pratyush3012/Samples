@@ -212,7 +212,7 @@
     var ics = icsFor(d, svc, ref, name);
     card.innerHTML = '<div class="bk-head" style="border:0;padding-bottom:0;justify-content:flex-end"><button type="button" class="bk-x" data-close aria-label="' + L.closeL + '">' + X + '</button></div>' +
       '<div class="bk-done" data-lenis-prevent><div class="bk-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-      '<h2 tabindex="-1" id="bkTitle">' + L.doneH + (name ? ', ' + esc(name.split(' ')[0]) : '') + '</h2><p>' + esc(C.done) + '</p>' +
+      '<h2 tabindex="-1" id="bkTitle">' + (C.doneH || L.doneH) + (name ? ', ' + esc(name.split(' ')[0]) : '') + '</h2><p>' + esc(C.done) + '</p>' +
       '<div class="bk-ticket">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') + '</div>' +
       '<div class="bk-acts"><a class="btn btn-wa" href="' + waHref + '" target="_blank" rel="noopener">' + WA + L.wa + '</a>' +
       '<div class="two"><a class="btn-q" href="' + ics + '" download="' + C.prefix + '-booking.ics">' + L.ics + '</a><button type="button" class="btn-q" data-again>' + L.again + '</button></div></div>' +

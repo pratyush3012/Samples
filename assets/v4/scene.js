@@ -7,8 +7,9 @@ export const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) /
 export const lerp = (a, b, t) => a + (b - a) * t;
 const F = ['x', 'y', 'z', 'rx', 'ry', 'rz', 'sx', 'sy', 'sz'];
 /* keys: [[progress, {x, y, z, rx, ry, rz, s, sx, sy, sz}], ...]. Each field holds its last value until changed. */
-function prepKeys(keys) {
-  let last = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, sx: 1, sy: 1, sz: 1 };
+function prepKeys(keys, obj) {
+  let last = obj ? { x: obj.position.x, y: obj.position.y, z: obj.position.z, rx: obj.rotation.x, ry: obj.rotation.y, rz: obj.rotation.z, sx: obj.scale.x, sy: obj.scale.y, sz: obj.scale.z }
+    : { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, sx: 1, sy: 1, sz: 1 };
   return keys.map(([p, st]) => { const o = Object.assign({}, last, st); if (st.s != null) { o.sx = o.sy = o.sz = st.s; } last = o; return [p, o]; });
 }
 export function sample(keys, p) {
@@ -125,7 +126,7 @@ export function boot(build) {
     mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
     const open = M.flat ? 0 : smooth(0.12, 0.42, prog) * (1 - smooth(0.86, 0.99, prog));
     for (const p of M.parts) {
-      if (p.keys) { const o = sample(p.k || (p.k = prepKeys(p.keys)), prog); p.obj.position.set(o.x, o.y, o.z); p.obj.rotation.set(o.rx, o.ry, o.rz); p.obj.scale.set(o.sx || 1e-4, o.sy || 1e-4, o.sz || 1e-4); continue; }
+      if (p.keys) { const o = sample(p.k || (p.k = prepKeys(p.keys, M.fromObj ? p.obj : null)), prog); p.obj.position.set(o.x, o.y, o.z); p.obj.rotation.set(o.rx, o.ry, o.rz); p.obj.scale.set(o.sx || 1e-4, o.sy || 1e-4, o.sz || 1e-4); continue; }
       const a = p.rest, b = p.open;
       p.obj.position.set(lerp(a.x || 0, b.x ?? a.x ?? 0, open), lerp(a.y || 0, b.y ?? a.y ?? 0, open), lerp(a.z || 0, b.z ?? a.z ?? 0, open));
       p.obj.rotation.set(lerp(a.rx || 0, b.rx ?? a.rx ?? 0, open), lerp(a.ry || 0, b.ry ?? a.ry ?? 0, open), lerp(a.rz || 0, b.rz ?? a.rz ?? 0, open));

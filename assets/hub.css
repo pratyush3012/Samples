@@ -66,7 +66,7 @@ em { font-style: italic; font-variation-settings: 'SOFT' 100, 'opsz' 144, 'WONK'
 .fan .f3 { right: 8%; bottom: 0; width: 58%; z-index: 1; transform: rotate(-4deg); opacity: .96; }
 
 .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); height: 64px; overflow: hidden; display: flex; align-items: center; background: var(--paper); }
-.mq-track { display: flex; align-items: center; gap: 28px; white-space: nowrap; animation: mq 48s linear infinite; padding-left: 28px; }
+.mq-track { display: flex; align-items: center; gap: 28px; white-space: nowrap; animation: mq 100s linear infinite; padding-left: 28px; }
 .mq-track span { font-family: var(--serif); font-size: 22px; font-variation-settings: 'SOFT' 100, 'opsz' 72; }
 .mq-track i { width: 7px; height: 7px; border-radius: 50%; background: #c9d4cc; flex: none; }
 @keyframes mq { to { transform: translateX(-50%); } }

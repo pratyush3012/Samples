@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame Story Studio, Rajouri Garden | Sample website</title>
+<meta name="description" content="Sample website. Weddings, pre wedding shoots, baby and family portraits, and product photos for brands. Edited photos in 2 weeks.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f3f0">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
+<link rel="stylesheet" href="../assets/v4/site.css">
+<link rel="stylesheet" href="../assets/v4/extras.css">
+<style>:root{--ink:#151515;--ink-2:#5c5c5c;--paper:#f7f6f4;--line:#e3e1dd;--butter:#f1c58f;--sky:#e9e8e5;--blush:#f2ddd6;--mint:#e2e3df;--st1:#ffffff;--st2:#f4f3f0;--st3:#e7e5e1;--st4:#d9d7d2;--halo:240, 160, 90;--on-dark:#f4f2ee;--on-dark-2:#a9a6a0;--deep:#0a0a0a;}@font-face{font-family:'Bricolage Grotesque';src:url('../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}:root{--serif:'Bricolage Grotesque',Georgia,serif}h1,h2{font-weight:640!important;letter-spacing:-0.035em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:560!important}h1 em,h2 em,.hcopy h2 em,.word em{font-style:normal;font-weight:380;opacity:.92}@media (min-width:900px){.hcopy h1{font-size:clamp(48px,5.6vw,86px)}}</style>
+</head>
+<body data-hours='[[11, 18], [10, 20], [10, 20], [10, 20], [10, 20], [10, 20], [10, 20]]'>
+
+<div class="topline">
+  <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
+  <p class="tl-right"><span class="dot" id="openDot"></span><span id="openTxt">10 AM to 8 PM</span></p>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Frame Story Studio home">
+    <svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 17a4 4 0 100-8 4 4 0 000 8z"/></svg>
+    <span>Frame Story<em>Photography Studio</em></span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#services">Services</a><a href="#why">Why us</a><a href="#prices">Prices</a><a href="#visit">Visit</a>
+  </nav>
+  <div class="nav-r">
+    <a class="btn btn-ink btn-sm bk-nav" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20check%20a%20date%20with%20Frame%20Story%20Studio." target="_blank" rel="noopener" data-book=""><span class="hide-s">Check your date</span><span class="show-s">Book</span> <i class="arr"></i></a>
+    <button class="mm-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mm"><i></i></button>
+  </div>
+</header>
+<div class="mm" id="mm" aria-hidden="true">
+  <nav aria-label="Menu"><a href="#services">Services<small>01</small></a><a href="#why">Why us<small>02</small></a><a href="#prices">Prices<small>03</small></a><a href="#reviews">Reviews<small>04</small></a><a href="#visit">Visit<small>05</small></a></nav>
+  <div class="mm-foot">
+    <a class="btn btn-line" href="tel:+919000000000">Call</a>
+    <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20check%20a%20date%20with%20Frame%20Story%20Studio." target="_blank" rel="noopener" data-book="">Book</a>
+    <p>A 22, Vishal Enclave, Rajouri Garden, New Delhi 110027</p>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that turns and opens as you scroll" role="img"></canvas>
+
+    <div class="hcopy s1">
+      <p class="eyebrow">Photography studio in Rajouri Garden</p>
+      <h1 class="split"><span class="ln"><span>Your moments,</span></span><span class="ln"><span>kept the way</span></span><span class="ln"><span>they felt.</span></span></h1>
+      <p class="lead" data-r>Weddings, pre wedding shoots, baby and family portraits, and product photos for brands. Edited photos in 2 weeks.</p>
+      <div class="cta-row" data-r>
+        <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20check%20a%20date%20with%20Frame%20Story%20Studio." target="_blank" rel="noopener" data-book=""><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Check your date</a>
+        <a class="btn btn-line" href="tel:+919000000000">Call<span class="hide-s">&nbsp;90000 00000</span></a>
+      </div>
+      <dl class="proof" data-r><div><dt>600+</dt><dd>weddings shot</dd></div><div><dt>2 wk</dt><dd>edited delivery</dd></div><div><dt>Studio</dt><dd>and outdoor</dd></div></dl>
+    </div>
+
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How we shoot</p>
+      <h2>Natural,<br><em>candid,</em><br>unposed.</h2>
+      <p class="lead">We plan the day with you, then stay out of the way and catch the real moments.</p>
+    </div>
+
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Wedding packages</p>
+      <h2>Two day wedding<br>from <em>₹85,000.</em></h2>
+      <p class="lead">Candid and traditional photos, a highlight film and an album.</p>
+      <a class="btn btn-ink" href="#prices">See packages <i class="arr"></i></a>
+    </div>
+
+    <div class="scrollcue" aria-hidden="true"><span>Scroll for the shot</span><b><i id="cueBar"></i></b></div>
+  </div>
+</section>
+
+<div class="band" aria-label="Services"><div class="band-track"><span>Weddings</span><i></i><span>Pre wedding</span><i></i><span>Baby shoots</span><i></i><span>Family portraits</span><i></i><span>Product photos</span><i></i><span>Events</span><i></i><span>Weddings</span><i></i><span>Pre wedding</span><i></i><span>Baby shoots</span><i></i><span>Family portraits</span><i></i><span>Product photos</span><i></i><span>Events</span><i></i></div></div>
+
+<section class="sec" id="services">
+  <div class="sec-head">
+    <h2 class="split"><span class="ln"><span>Shoots we</span></span><span class="ln"><span><em>love doing.</em></span></span></h2>
+    <p data-r>Studio and outdoor shoots across Delhi NCR.</p>
+  </div>
+  <ol class="rows"><li class="row" style="--hue:var(--butter)" data-r data-book="0" role="button" tabindex="0" aria-label="Book Wedding"><span class="n">01</span><h3>Wedding</h3><p>Candid, traditional and a highlight film.</p><span class="meta">1 to 3 days</span><b class="price">from ₹85,000</b></li><li class="row" style="--hue:var(--sky)" data-r data-book="1" role="button" tabindex="0" aria-label="Book Pre wedding"><span class="n">02</span><h3>Pre wedding</h3><p>Outdoor shoot at a location you choose.</p><span class="meta">Half day</span><b class="price">from ₹25,000</b></li><li class="row" style="--hue:var(--blush)" data-r data-book="2" role="button" tabindex="0" aria-label="Book Baby and maternity"><span class="n">03</span><h3>Baby and maternity</h3><p>Gentle studio shoots with props.</p><span class="meta">2 hours</span><b class="price">from ₹8,000</b></li><li class="row" style="--hue:var(--mint)" data-r data-book="3" role="button" tabindex="0" aria-label="Book Family portraits"><span class="n">04</span><h3>Family portraits</h3><p>Studio or at home.</p><span class="meta">1 hour</span><b class="price">from ₹6,000</b></li><li class="row" style="--hue:var(--butter)" data-r data-book="4" role="button" tabindex="0" aria-label="Book Product photos"><span class="n">05</span><h3>Product photos</h3><p>Clean shots for online stores.</p><span class="meta">Per product</span><b class="price">from ₹350</b></li><li class="row" style="--hue:var(--sky)" data-r data-book="5" role="button" tabindex="0" aria-label="Book Events"><span class="n">06</span><h3>Events</h3><p>Birthdays, parties and corporate events.</p><span class="meta">3 hours</span><b class="price">from ₹12,000</b></li></ol>
+</section>
+
+<section class="dark" id="why">
+  <div class="dark-in">
+    <div class="hy-copy">
+      <p class="eyebrow light">Why couples choose us</p>
+      <h2 class="split"><span class="ln"><span>Real moments,</span></span><span class="ln"><span><em>no stiff poses.</em></span></span></h2>
+      <ul class="hy-list"><li data-r><svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg><div><b>Candid first</b><span>We catch laughter and tears, not just poses.</span></div></li><li data-r><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><div><b>Edited photos in 2 weeks</b><span>A sneak peek within 3 days.</span></div></li><li data-r><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M18 14c2 .5 3 2 3 5"/></svg><div><b>Small, friendly team</b><span>Quiet, polite and easy for families.</span></div></li><li data-r><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><div><b>Clear packages</b><span>Everything included is written in the quote.</span></div></li></ul>
+    </div>
+    <div class="hy-media">
+      <figure class="hy-photo" data-clip><img src="img/place.jpg" alt="3D model of a camera with a printed photo beside it" width="800" height="1000" loading="lazy" decoding="async" data-speed-img></figure>
+      <div class="hy-stats" data-r><div><b>600+</b><span>weddings shot</span></div><div><b>10 yrs</b><span>behind the camera</span></div><div><b>4.9/5</b><span>on Google</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="booking">
+  <div class="story-in">
+    <div class="story-copy">
+      <p class="eyebrow">Booking</p>
+      <h2 class="split"><span class="ln"><span>Check your date,</span></span><span class="ln"><span><em>one message away.</em></span></span></h2>
+      <ol class="steps"><li class="on"><span>1</span><div><b>Send us a WhatsApp</b><p>Tell us the date, city and type of shoot.</p></div></li><li><span>2</span><div><b>Get a clear quote</b><p>Package details in writing.</p></div></li><li><span>3</span><div><b>Block the date</b><p>A small advance holds your date.</p></div></li></ol>
+    </div>
+    <div class="phone" aria-label="Example WhatsApp chat">
+      <div class="ph-top"><span class="av">FS</span><div><b>Frame Story Studio</b><small>online</small></div></div>
+      <div class="chat"><p class="msg me">Hi, is 14 February free for a wedding in Dwarka?<time>9:10 PM</time></p><p class="msg them">Congratulations! Yes, 14 Feb is open. Is it a one day or two day function?<time>9:12 PM</time></p><p class="msg me">Two days, mehendi and wedding<time>9:12 PM</time></p><p class="msg them">Our two day package starts at ₹85,000. Sharing the full details and some sample albums now.<time>9:14 PM</time></p><p class="msg me">Thanks, will check with family<time>9:15 PM</time></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec prices" id="prices">
+  <div class="sec-head">
+    <h2 class="split"><span class="ln"><span>Packages,</span></span><span class="ln"><span><em>clearly written.</em></span></span></h2>
+    <p data-r>Starting prices. Travel outside Delhi NCR is extra.</p>
+  </div>
+  <div class="menu">
+    <div class="menu-col" data-r><h3>Weddings</h3><p class="mi"><span>One day wedding</span><i></i><b>₹55,000</b></p><p class="mi"><span>Two day wedding</span><i></i><b>₹85,000</b></p><p class="mi"><span>Three day wedding</span><i></i><b>₹1,20,000</b></p><p class="mi"><span>Pre wedding shoot</span><i></i><b>₹25,000</b></p><p class="mi"><span>Highlight film</span><i></i><b>included</b></p><p class="mi"><span>Premium album</span><i></i><b>₹12,000</b></p></div>
+    <div class="menu-col" data-r><h3>Studio and others</h3><p class="mi"><span>Baby shoot</span><i></i><b>₹8,000</b></p><p class="mi"><span>Maternity shoot</span><i></i><b>₹9,000</b></p><p class="mi"><span>Family portrait</span><i></i><b>₹6,000</b></p><p class="mi"><span>Product photo</span><i></i><b>₹350 each</b></p><p class="mi"><span>Event, 3 hours</span><i></i><b>₹12,000</b></p><p class="mi"><span>Passport photos</span><i></i><b>₹150</b></p></div>
+    <aside class="emi" data-r>
+      <p class="emi-big">Sneak peek</p>
+      <p>A handful of edited photos within 3 days, the full set in 2 weeks.</p>
+      <a class="lnk" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20check%20a%20date%20with%20Frame%20Story%20Studio." target="_blank" rel="noopener">Check your date <i class="arr"></i></a>
+    </aside>
+  </div>
+</section>
+
+<section class="sec people" id="reviews">
+  <div class="sec-head">
+    <h2 class="split"><span class="ln"><span>Couples and</span></span><span class="ln"><span><em>families say.</em></span></span></h2>
+    <p data-r><span class="note">Sample reviews for demo</span></p>
+  </div>
+  <div class="quotes"><figure class="q" style="--hue:var(--butter)" data-r><p class="stars" aria-label="5 stars">★★★★★</p><blockquote>“We barely noticed them on the day, and the photos are full of real moments.”</blockquote><figcaption><span class="av2">RA</span><span><b>Rhea and Karan</b><span>Wedding</span></span></figcaption></figure><figure class="q up" style="--hue:var(--sky)" data-r><p class="stars" aria-label="5 stars">★★★★★</p><blockquote>“So patient with our baby. The pictures are beautiful.”</blockquote><figcaption><span class="av2">SM</span><span><b>Swati M.</b><span>Baby shoot</span></span></figcaption></figure><figure class="q" style="--hue:var(--blush)" data-r><p class="stars" aria-label="5 stars">★★★★★</p><blockquote>“Product photos doubled the clicks on our online store.”</blockquote><figcaption><span class="av2">AB</span><span><b>Arjun B.</b><span>Product shoot</span></span></figcaption></figure></div>
+</section>
+
+<section class="sec visit" id="visit">
+  <div class="visit-copy">
+    <p class="eyebrow">Visit us</p>
+    <h2 class="split"><span class="ln"><span>In</span></span><span class="ln"><span><em>Vishal Enclave.</em></span></span></h2>
+    <p class="chip-open" id="openChip"><span class="dot"></span><span>Open now</span></p>
+    <address data-r>A 22, Vishal Enclave<br>Rajouri Garden, New Delhi 110027</address>
+    <table class="hours" data-r><tr data-days="1,2,3,4,5,6"><th>Studio, Monday to Saturday</th><td>10 AM to 8 PM</td></tr><tr data-d="0"><th>Sunday</th><td>11 AM to 6 PM</td></tr></table>
+    <p class="small" data-r>Studio on the ground floor. Street parking outside.</p>
+    <div class="cta-row" data-r>
+      <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Vishal%20Enclave%2C%20Rajouri%20Garden%2C%20New%20Delhi" target="_blank" rel="noopener">Get directions <i class="arr"></i></a>
+      <a class="btn btn-line" href="tel:+919000000000">Call us</a>
+    </div>
+  </div>
+  <a class="map mapcard" data-clip href="https://www.google.com/maps/search/?api=1&amp;query=Vishal%20Enclave%2C%20Rajouri%20Garden%2C%20New%20Delhi" target="_blank" rel="noopener" aria-label="Get directions: Frame Story Studio"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="mb2" x="-10" y="-10" width="80" height="98" rx="10"/><rect class="mb" x="-10" y="104" width="80" height="92" rx="10"/><rect class="mb" x="-10" y="212" width="80" height="88" rx="10"/><rect class="mb2" x="-10" y="316" width="80" height="114" rx="10"/><rect class="mb" x="86" y="-10" width="82" height="98" rx="10"/><rect class="mb2" x="86" y="212" width="82" height="88" rx="10"/><rect class="mb" x="86" y="316" width="82" height="114" rx="10"/><rect class="mb" x="184" y="-10" width="78" height="98" rx="10"/><rect class="mb2" x="184" y="104" width="78" height="92" rx="10"/><rect class="mb" x="184" y="212" width="78" height="88" rx="10"/><rect class="mb" x="184" y="316" width="78" height="114" rx="10"/><rect class="mb2" x="278" y="-10" width="132" height="98" rx="10"/><rect class="mb" x="278" y="104" width="132" height="92" rx="10"/><rect class="mb" x="278" y="212" width="132" height="88" rx="10"/><rect class="mb2" x="278" y="316" width="132" height="114" rx="10"/><rect class="mpark" x="86" y="104" width="82" height="92" rx="14"/><circle class="mtree" cx="110" cy="130" r="9"/><circle class="mtree" cx="140" cy="150" r="11"/><circle class="mtree" cx="118" cy="170" r="8"/><path class="mroad" d="M-20 380 C 90 330, 150 260, 220 228 S 340 150, 430 120"/><path class="mroad-c" d="M-20 380 C 90 330, 150 260, 220 228 S 340 150, 430 120"/><g class="mpin" transform="translate(222 226)"><circle class="mpulse" r="18"/><circle class="mpulse m2" r="18"/><path class="mhead" d="M0 0 C -14 -16 -16 -24 -16 -30 A 16 16 0 1 1 16 -30 C 16 -24 14 -16 0 0 Z"/><circle class="mdot" cy="-30" r="6"/></g></svg><span class="mtag"><span><b>Frame Story Studio</b><small>Rajouri Garden</small></span><i class="mgo"><i class="arr"></i></i></span></a>
+</section>
+
+<section class="sec faq" id="faq">
+  <h2 class="split"><span class="ln"><span>Before you <em>ask</em></span></span></h2>
+  <div class="qs"><details open><summary>How early should we book?</summary><p>For wedding season, 2 to 4 months ahead is best.</p></details><details><summary>When do we get our photos?</summary><p>A sneak peek in 3 days and all edited photos in 2 weeks.</p></details><details><summary>Do you travel outside Delhi?</summary><p>Yes, travel and stay are charged at actual cost.</p></details><details><summary>How do we block a date?</summary><p>A small advance holds your date. The rest is paid closer to the event.</p></details><details><summary>Do you shoot videos too?</summary><p>Yes, a highlight film is included in wedding packages.</p></details></div>
+</section>
+
+<section class="final">
+  <div class="final-in">
+    <h2 class="split"><span class="ln"><span>Check if your</span></span><span class="ln"><span>date is <em>still</em></span></span><span class="ln"><span><em>free.</em></span></span></h2>
+    <div class="cta-row" data-r>
+      <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20check%20a%20date%20with%20Frame%20Story%20Studio." target="_blank" rel="noopener" data-book=""><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Check your date</a>
+      <a class="btn btn-line" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20check%20a%20date%20with%20Frame%20Story%20Studio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3Z"/></svg>Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="word" aria-hidden="true">Frame Story</p>
+  <div class="foot-row">
+    <p>Frame Story Studio<br>A 22, Vishal Enclave, Rajouri Garden, New Delhi 110027</p>
+    <p><a href="tel:+919000000000">+91 90000 00000</a><br><a href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20check%20a%20date%20with%20Frame%20Story%20Studio." target="_blank" rel="noopener">WhatsApp</a></p>
+    <p class="disc">Sample website made for demo. The business, phone number, prices, photos and reviews are made up.</p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a href="tel:+919000000000">Call</a>
+  <a class="wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20check%20a%20date%20with%20Frame%20Story%20Studio." target="_blank" rel="noopener" data-book="">Check your date</a>
+</div>
+
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/lenis.min.js" defer></script>
+<script src="../assets/v4/site.js" defer></script>
+<script type="application/json" id="bookcfg">{"lang": "en", "biz": "Frame Story Studio", "wa": "919000000000", "where": "A 22, Vishal Enclave, Rajouri Garden, New Delhi 110027", "services": [["Wedding", "from ₹85,000"], ["Pre wedding", "from ₹25,000"], ["Baby and maternity", "from ₹8,000"], ["Family portraits", "from ₹6,000"], ["Product photos", "from ₹350"], ["Events", "from ₹12,000"]], "prefix": "FS", "title": "Check your date", "sub": "Tell us the date and type of shoot. We reply with availability and a quote.", "svcLabel": "Type of shoot", "picker": "month", "days": 365, "lead": 1, "shifts": [["Morning", "9 AM to 2 PM", 9, 14], ["Evening", "4 PM to 11 PM", 16, 23]], "dateLabel": "Pick your shoot date", "timeLabel": "Time of day", "cta": "Check this date", "extras": [{"id": "city", "label": "City", "type": "select", "req": true, "ph": "Pick one", "options": ["Delhi", "Gurugram", "Noida", "Faridabad", "Outside Delhi NCR"]}], "notesPh": "Number of days, venue, or any ideas", "notesLabel": "About the shoot", "done": "We will confirm the date and share a written quote on WhatsApp.", "doneH": "Request sent"}</script>
+<script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/camera.js'; boot(build);</script>
+</body>
+</html>
