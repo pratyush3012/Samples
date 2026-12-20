@@ -6,7 +6,7 @@ export default function build(THREE) {
   const wood = mat(THREE, 0xb07d4f, { roughness: 0.5, clearcoat: 0.4 });
   const floor = new THREE.Mesh(rbox(THREE, 3.6, 2.8, 0.12, 0.2, 0.03), mat(THREE, 0xe9e2d6, { roughness: 0.7 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -1.05; root.add(floor);
   const frame = new THREE.Group(); root.add(frame);
-  const fb = new THREE.Mesh(rbox(THREE, 1.4, 0.16, 2.2, 0.06, 0.03), wood); fb.rotation.x = Math.PI / 2; fb.position.y = -0.7; frame.add(fb);
+  const fb = new THREE.Mesh(rbox(THREE, 1.4, 2.2, 0.16, 0.06, 0.03), wood); fb.rotation.x = Math.PI / 2; fb.position.y = -0.7; frame.add(fb);
   const head = new THREE.Mesh(rbox(THREE, 1.5, 0.8, 0.1, 0.08, 0.03), wood); head.position.set(0, -0.35, -1.12); frame.add(head);
   [[-0.65, -1.0], [0.65, -1.0], [-0.65, 1.0], [0.65, 1.0]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.3, 0.08), wood); l.position.set(x, -0.9, z); frame.add(l); });
   const mattress = new THREE.Mesh(rbox(THREE, 1.3, 2.05, 0.24, 0.1, 0.07), mat(THREE, 0xf7f5f0, { roughness: 0.9, sheen: 0.6 })); mattress.rotation.x = Math.PI / 2; root.add(mattress);
