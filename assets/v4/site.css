@@ -107,7 +107,7 @@ em { font-style: italic; font-variation-settings: 'SOFT' 100, 'opsz' 144, 'WONK'
 
 /* treatment rows */
 .rows { list-style: none; border-top: 1px solid var(--line); }
-.row { position: relative; display: grid; grid-template-columns: 70px 1.2fr 1.5fr 140px 140px; gap: 24px; align-items: center; padding: 30px 20px; border-bottom: 1px solid var(--line); isolation: isolate; cursor: default; }
+.row { position: relative; display: grid; grid-template-columns: 70px 1.2fr 1.5fr 140px minmax(140px, auto); gap: 24px; align-items: center; padding: 30px 20px; border-bottom: 1px solid var(--line); isolation: isolate; cursor: default; }
 .row::before { content: ''; position: absolute; inset: 0; background: var(--hue); z-index: -1; transform: scaleY(0); transform-origin: bottom; transition: transform .5s var(--ease); border-radius: 4px; }
 .row:hover::before { transform: scaleY(1); }
 .row .n { font-size: 14px; color: var(--ink-2); font-weight: 600; }
@@ -323,3 +323,18 @@ address { font-style: normal; font-size: 20px; line-height: 1.45; margin-bottom:
   .statpanel { padding: 32px 28px; }
   .offer { flex-direction: column; align-items: flex-start; padding: 32px 28px; }
 }
+
+/* round 9 polish: values that are words, long prices, header sub lines */
+.row .price, .mi b { white-space: nowrap; }
+.row .price.t { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink-2); white-space: normal; }
+.mi b.t { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.emi-big.t { font-size: 44px; line-height: 1.02; }
+.logo em { white-space: nowrap; }
+@media (max-width: 600px) {
+  .row .price.t { font-size: 13px; }
+  .mi b.t { font-size: 13px; }
+  .emi-big.t { font-size: 38px; }
+  .logo em { font-size: 9.5px; letter-spacing: .12em; }
+}
+.word { white-space: nowrap; font-size: min(23vw, calc(140vw / var(--n, 6))); }
+@media (max-width: 600px) { .row .price { font-size: 15px; } }
