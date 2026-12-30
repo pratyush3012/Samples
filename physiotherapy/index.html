@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#e1ede3">
 <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>MOVE</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Physiotherapy clinic in Janakpuri</p>
       <h1 class="split"><span class="ln"><span>Back pain,</span></span><span class="ln"><span>knee pain,</span></span><span class="ln"><span><em>gone for good.</em></span></span></h1>
       <p class="lead" data-r>Hands on treatment and a home exercise plan, so you heal faster and the pain does not come back.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>6,000+</dt><dd>patients treated</dd></div><div><dt>₹600</dt><dd>first consultation</dd></div><div><dt>Home</dt><dd>visits available</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How we treat</p>
+      <h2>We fix the<br><em>cause,</em> not just<br>the pain.</h2>
+      <p class="lead">A posture and movement check on day one shows what is really causing your pain.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Most patients</p>
+      <h2>Feel better in<br><em>5 to 8 sessions.</em></h2>
+      <p class="lead">Every session is one on one with a senior physiotherapist for 45 minutes.</p>
+      <a class="btn btn-ink" href="#prices">Book a session <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to straighten it</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Back pain</span><i></i><span>Knee pain</span><i></i><span>Sports injuries</span><i></i><span>Post surgery rehab</span><i></i><span>Neck and shoulder</span><i></i><span>Home visits</span><i></i><span>Back pain</span><i></i><span>Knee pain</span><i></i><span>Sports injuries</span><i></i><span>Post surgery rehab</span><i></i><span>Neck and shoulder</span><i></i><span>Home visits</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="MoveWell Physio Clinic">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>MOVE</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">MoveWell, Janakpuri</p>
+      <ul><li>Back pain</li><li>Knee pain</li><li>Sports injuries</li><li>Post surgery rehab</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#2b6b5c;--pfg:#f2f7f3"><span class="pk">How we treat</span><h3>We fix the<br><em>cause,</em> not just<br>the pain.</h3><p>A posture and movement check on day one shows what is really causing your pain.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ff8a5c;--pfg:#2a120a"><span class="pk">Book a home visit</span><h3>Home visits</h3><p>for elderly and post surgery patients across West Delhi.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#e1ede3;--pfg:#14302a"><span class="pk">Most patients</span><h3>Feel better in<br><em>5 to 8 sessions.</em></h3><p>Every session is one on one with a senior physiotherapist for 45 minutes.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#2b6b5c;--pfg:#f2f7f3"><span class="pk">Book a home visit</span><h3>Home visits</h3><p>for elderly and post surgery patients across West Delhi.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ff8a5c;--pfg:#2a120a"><span class="pk">Why patients recover here</span><h3>6,000+<br><em>patients treated</em></h3><p>45 minutes with one physio. No sharing your session with three other patients.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#e1ede3;--pfg:#14302a"><span class="pk">People often ask</span><h3>How many sessions will I need?</h3><p>Most patients feel better in 5 to 8 sessions. We share a written plan after the first check.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "MoveWell Physio Clinic", "wa": "919000000000", "where": "C 2B, Pankha Road, Janakpuri, New Delhi 110058", "services": [["Back and neck pain", "₹700 / session"], ["Knee and joint pain", "₹700 / session"], ["Sports injuries", "₹800 / session"], ["Post surgery rehab", "₹750 / session"], ["Stroke and neuro rehab", "₹900 / session"], ["Home visit physio", "₹1,200 / visit"]], "prefix": "MW", "title": "Book a session", "sub": "First visit includes a full check and a plan. Pick a time.", "svcLabel": "What is troubling you", "slots": {"step": 60, "dur": 45}, "cta": "Book session", "extras": [{"id": "where", "label": "Where", "type": "select", "req": true, "ph": "Pick one", "options": ["At the clinic", "Home visit"]}], "notesPh": "Where is the pain, and since when", "notesLabel": "Tell us about the pain", "done": "Wear loose, comfy clothes. Bring any X ray or MRI reports you have."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/physio.js'; boot(build);</script>
 </body>
 </html>

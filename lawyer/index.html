@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ede4d5">
 <link rel="preload" href="../assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>LAW</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Advocate at Dwarka Courts</p>
       <h1 class="split"><span class="ln"><span>Clear legal</span></span><span class="ln"><span>advice, in</span></span><span class="ln"><span>plain words.</span></span></h1>
       <p class="lead" data-r>Practice in family, property and civil matters. Meetings at the chamber in Dwarka Courts or by video call.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>2008</dt><dd>enrolled</dd></div><div><dt>Hindi</dt><dd>and English</dd></div><div><dt>Video</dt><dd>meetings too</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How a matter starts</p>
+      <h2>Your facts,<br><em>heard</em><br>in full.</h2>
+      <p class="lead">The first meeting is about understanding your situation and the options available under the law.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">First meeting</p>
+      <h2>Bring your<br><em>papers</em> along.</h2>
+      <p class="lead">Notices, agreements, earlier orders and any letters help make the meeting useful.</p>
+      <a class="btn btn-ink" href="#prices">See practice areas <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to balance the scales</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Family matters</span><i></i><span>Property disputes</span><i></i><span>Civil suits</span><i></i><span>Cheque bounce</span><i></i><span>Consumer cases</span><i></i><span>Legal notices</span><i></i><span>Family matters</span><i></i><span>Property disputes</span><i></i><span>Civil suits</span><i></i><span>Cheque bounce</span><i></i><span>Consumer cases</span><i></i><span>Legal notices</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Adv. Kavita Rao">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>LAW</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Kavita Rao, Dwarka Courts</p>
+      <ul><li>Family matters</li><li>Property disputes</li><li>Civil suits</li><li>Cheque bounce</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="count" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#b8893f;--pfg:#211708"><span class="pk">How a matter starts</span><h3>Your facts,<br><em>heard</em><br>in full.</h3><p>The first meeting is about understanding your situation and the options available under the law.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#5e1b1e;--pfg:#f6e9dc"><span class="pk">Request a meeting</span><h3>Chamber 412</h3><p>Lawyers Block, Dwarka Courts Complex. Meetings by appointment.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ede4d5;--pfg:#1f1a14"><span class="pk">First meeting</span><h3>Bring your<br><em>papers</em> along.</h3><p>Notices, agreements, earlier orders and any letters help make the meeting useful.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#b8893f;--pfg:#211708"><span class="pk">Request a meeting</span><h3>Chamber 412</h3><p>Lawyers Block, Dwarka Courts Complex. Meetings by appointment.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#5e1b1e;--pfg:#f6e9dc"><span class="pk">About the chamber</span><h3>2008<br><em>enrolled with the Bar Council of Delhi</em></h3><p>Personal attention. Your matter is handled directly, with updates after every hearing.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ede4d5;--pfg:#1f1a14"><span class="pk">People often ask</span><h3>How do I fix a meeting?</h3><p>Send a WhatsApp with your name and the type of matter. A time is shared by reply.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Adv. Kavita Rao", "wa": "919000000000", "where": "Chamber 412, Lawyers Block, Dwarka Courts Complex, Sector 10, New Delhi 110075", "services": [["Family matter", ""], ["Property matter", ""], ["Civil suit", ""], ["Cheque bounce", ""], ["Consumer complaint", ""], ["Legal notice or drafting", ""]], "prefix": "KR", "title": "Request a meeting", "sub": "At the chamber or on a video call, by appointment.", "svcLabel": "Type of matter", "slots": {"step": 60, "dur": 30}, "cta": "Request meeting", "extras": [{"id": "mode", "label": "Meeting", "type": "select", "req": true, "ph": "Pick one", "options": ["At the chamber", "Video call"]}], "notesPh": "One line about the matter. Please do not share full details here.", "notesLabel": "About the matter", "done": "The chamber will confirm the time on WhatsApp. Please bring any notices or papers.", "doneH": "Request sent"}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/lawyer.js'; boot(build);</script>
 </body>
 </html>

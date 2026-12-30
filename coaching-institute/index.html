@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f2e1bd">
 <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>RANK</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:60;--r:-4" width="512" height="512" fetchpriority="high" decoding="async"><img class="ci c1" src="img/c1.webp" alt="" style="--x:13;--y:22;--w:30;--r:-14" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c2" src="img/c2.webp" alt="" style="--x:88;--y:20;--w:28;--r:12" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c3" src="img/c3.webp" alt="" style="--x:84;--y:84;--w:30;--r:-8" width="512" height="512" fetchpriority="auto" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Classes 9 to 12, JEE and NEET in Uttam Nagar</p>
       <h1 class="split"><span class="ln"><span>Small batches.</span></span><span class="ln"><span>Big results.</span></span><span class="ln"><span><em>Every child seen.</em></span></span></h1>
       <p class="lead" data-r>Never more than 20 students in a batch, weekly tests and a parent update every Sunday.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>94%</dt><dd>board pass above 85</dd></div><div><dt>20</dt><dd>students per batch</dd></div><div><dt>11 yrs</dt><dd>teaching here</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How we teach</p>
+      <h2>Concept first.<br><em>Then</em> practice.<br>Then tests.</h2>
+      <p class="lead">Every chapter ends with a test and a doubt class, so no topic is left half done.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">This year</p>
+      <h2>42 students<br>cleared <em>JEE Mains.</em></h2>
+      <p class="lead">Our toppers studied in the same small batches you will. Results are on the wall at the centre.</p>
+      <a class="btn btn-ink" href="#prices">Ask about batches <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to study with us</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Class 9 and 10</span><i></i><span>Class 11 and 12</span><i></i><span>JEE Mains</span><i></i><span>NEET</span><i></i><span>Weekly tests</span><i></i><span>Doubt classes</span><i></i><span>Class 9 and 10</span><i></i><span>Class 11 and 12</span><i></i><span>JEE Mains</span><i></i><span>NEET</span><i></i><span>Weekly tests</span><i></i><span>Doubt classes</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Bright Path Classes">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>RANK</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:60;--r:-4" width="512" height="512" fetchpriority="high" decoding="async"><img class="ci c1" src="img/c1.webp" alt="" style="--x:13;--y:22;--w:30;--r:-14" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c2" src="img/c2.webp" alt="" style="--x:88;--y:20;--w:28;--r:12" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c3" src="img/c3.webp" alt="" style="--x:84;--y:84;--w:30;--r:-8" width="512" height="512" fetchpriority="auto" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Bright Path, Uttam Nagar</p>
+      <ul><li>Class 9 and 10</li><li>Class 11 and 12</li><li>JEE Mains</li><li>NEET</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#e2593a;--pfg:#fff3ea"><span class="pk">How we teach</span><h3>Concept first.<br><em>Then</em> practice.<br>Then tests.</h3><p>Every chapter ends with a test and a doubt class, so no topic is left half done.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#2f5d46;--pfg:#f4efe2"><span class="pk">Ask about scholarships</span><h3>10% off</h3><p>for siblings and for students scoring above 90 in the last exam.</p><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f2e1bd;--pfg:#1f2a1c"><span class="pk">This year</span><h3>42 students<br>cleared <em>JEE Mains.</em></h3><p>Our toppers studied in the same small batches you will. Results are on the wall at the centre.</p><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#e2593a;--pfg:#fff3ea"><span class="pk">Ask about scholarships</span><h3>10% off</h3><p>for siblings and for students scoring above 90 in the last exam.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#2f5d46;--pfg:#f4efe2"><span class="pk">Why parents choose us</span><h3>42<br><em>JEE Mains qualifiers this year</em></h3><p>Batches of 20, never more. Teachers know every student by name and by weak topic.</p><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f2e1bd;--pfg:#1f2a1c"><span class="pk">People often ask</span><h3>Is the demo class really free?</h3><p>Yes. Your child can attend one full class before joining, with no fee.</p><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Bright Path Classes", "wa": "919000000000", "where": "Plot 18, Om Vihar Phase 1, Uttam Nagar, New Delhi 110059", "services": [["Class 9 and 10", "₹2,500 / month"], ["Class 11 and 12 PCM", "₹3,500 / month"], ["Class 11 and 12 PCB", "₹3,500 / month"], ["JEE Mains", "₹55,000 / year"], ["NEET", "₹50,000 / year"], ["Crash course", "₹9,000"]], "prefix": "BP", "title": "Book a free demo class", "sub": "Sit in one real class with your batch. No fees for the demo.", "svcLabel": "Which course", "slots": {"step": 60, "dur": 60}, "cta": "Book demo class", "extras": [{"id": "cls", "label": "Student is in", "type": "select", "req": true, "ph": "Pick class", "options": ["Class 9", "Class 10", "Class 11", "Class 12", "Dropper year"]}], "notesPh": "School name, weak subjects, last exam marks", "notesLabel": "About the student", "done": "We will share the batch timing and room number on WhatsApp. Bring a notebook and a pen."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/coaching.js'; boot(build);</script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#e7dfcf">
 <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>HOME</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Property advisors in Dwarka since 2009</p>
       <h1 class="split"><span class="ln"><span>Find a home</span></span><span class="ln"><span>you'll love</span></span><span class="ln"><span><em>coming back to.</em></span></span></h1>
       <p class="lead" data-r>Verified flats, builder floors and plots in Dwarka, Uttam Nagar and Najafgarh. Papers checked before you visit.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>850+</dt><dd>families settled</dd></div><div><dt>100%</dt><dd>papers verified</dd></div><div><dt>15 yrs</dt><dd>in Dwarka</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">What we check</p>
+      <h2>Every floor,<br><em>verified</em><br>before you visit.</h2>
+      <p class="lead">Registry, approved map, society dues and electricity bills. We check it so you do not have to worry.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Ready to move</p>
+      <h2>3 BHK floors from<br><em>₹78 lakh.</em></h2>
+      <p class="lead">Lift, parking and near metro. Home loan help with all major banks.</p>
+      <a class="btn btn-ink" href="#prices">See listings <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to build your home</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Builder floors</span><i></i><span>DDA flats</span><i></i><span>Plots</span><i></i><span>Rentals</span><i></i><span>Home loans</span><i></i><span>Registry help</span><i></i><span>Builder floors</span><i></i><span>DDA flats</span><i></i><span>Plots</span><i></i><span>Rentals</span><i></i><span>Home loans</span><i></i><span>Registry help</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Apna Ghar Properties">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>HOME</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Apna Ghar, Dwarka Mor</p>
+      <ul><li>Builder floors</li><li>DDA flats</li><li>Plots</li><li>Rentals</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#c99a5b;--pfg:#1f170c"><span class="pk">What we check</span><h3>Every floor,<br><em>verified</em><br>before you visit.</h3><p>Registry, approved map, society dues and electricity bills. We check it so you do not have to worry.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#2d4a3a;--pfg:#f1ece0"><span class="pk">Ask for listings</span><h3>1% only</h3><p>fixed commission on purchases, written in the agreement.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#e7dfcf;--pfg:#1e2a22"><span class="pk">Ready to move</span><h3>3 BHK floors from<br><em>₹78 lakh.</em></h3><p>Lift, parking and near metro. Home loan help with all major banks.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#c99a5b;--pfg:#1f170c"><span class="pk">Ask for listings</span><h3>1% only</h3><p>fixed commission on purchases, written in the agreement.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#2d4a3a;--pfg:#f1ece0"><span class="pk">Why families trust us</span><h3>850+<br><em>families settled</em></h3><p>Papers checked before the visit. Registry, map approval and dues verified on every listing.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#e7dfcf;--pfg:#1e2a22"><span class="pk">People often ask</span><h3>Do you verify the papers?</h3><p>Yes. Registry, approved map, society dues and bills are checked on every listing.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Apna Ghar Properties", "wa": "919000000000", "where": "Office 7, Sewak Park Market, Dwarka Mor, New Delhi 110059", "services": [["2 BHK builder floors", "from ₹48 lakh"], ["3 BHK builder floors", "from ₹78 lakh"], ["DDA flats", "from ₹65 lakh"], ["Residential plots", "from ₹32 lakh"], ["Rentals", "from ₹14,000 / month"], ["Home loan help", "free service"]], "prefix": "AG", "title": "Book a site visit", "sub": "We pick you up, show you 3 to 4 homes that fit, and drop you back. Free.", "svcLabel": "What are you looking for", "slots": {"step": 60, "dur": 90}, "cta": "Book site visit", "extras": [{"id": "budget", "label": "Budget", "type": "select", "ph": "Pick a range", "options": ["Under 40 lakh", "40 to 70 lakh", "70 lakh to 1 crore", "Above 1 crore", "Rent under 20,000", "Rent above 20,000"]}], "notesPh": "Sector you like, floor, parking, school nearby", "notesLabel": "Must haves", "done": "Our agent will call you to fix the pickup point. Site visits are always free."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/property.js'; boot(build);</script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f0c548">
 <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>CHAI</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Cafe and family kitchen in Najafgarh</p>
       <h1 class="split"><span class="ln"><span>Good food,</span></span><span class="ln"><span>hot chai and</span></span><span class="ln"><span><em>your corner table.</em></span></span></h1>
       <p class="lead" data-r>Burgers, pizzas, momos and shakes made fresh every day. Order on WhatsApp or drop in with friends.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>4.6<small>/5</small></dt><dd>Zomato rating</dd></div><div><dt>₹250</dt><dd>average for one</dd></div><div><dt>30 min</dt><dd>home delivery</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">Made fresh</p>
+      <h2>Six layers.<br><em>Zero</em> frozen<br>shortcuts.</h2>
+      <p class="lead">Buns baked every morning, sauces made in house, patties shaped by hand.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Our bestseller</p>
+      <h2>The Adda burger,<br><em>₹149.</em></h2>
+      <p class="lead">Crispy aloo tikki or chicken, real cheddar and our house sauce. Add fries and a shake for ₹99.</p>
+      <a class="btn btn-ink" href="#prices">Order a burger <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to build your burger</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Kulhad chai</span><i></i><span>Smash burgers</span><i></i><span>Wood fired pizza</span><i></i><span>Steamed momos</span><i></i><span>Thick shakes</span><i></i><span>Family meals</span><i></i><span>Kulhad chai</span><i></i><span>Smash burgers</span><i></i><span>Wood fired pizza</span><i></i><span>Steamed momos</span><i></i><span>Thick shakes</span><i></i><span>Family meals</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="The Chai Adda Cafe">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>CHAI</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Chai Adda, Najafgarh</p>
+      <ul><li>Kulhad chai</li><li>Smash burgers</li><li>Wood fired pizza</li><li>Steamed momos</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#3c6b3d;--pfg:#f6efdc"><span class="pk">Made fresh</span><h3>Six layers.<br><em>Zero</em> frozen<br>shortcuts.</h3><p>Buns baked every morning, sauces made in house, patties shaped by hand.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#c8462b;--pfg:#fff1e2"><span class="pk">Order now</span><h3>Free fries</h3><p>with every order above ₹499 on WhatsApp.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f0c548;--pfg:#2a1608"><span class="pk">Our bestseller</span><h3>The Adda burger,<br><em>₹149.</em></h3><p>Crispy aloo tikki or chicken, real cheddar and our house sauce. Add fries and a shake for ₹99.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#3c6b3d;--pfg:#f6efdc"><span class="pk">Order now</span><h3>Free fries</h3><p>with every order above ₹499 on WhatsApp.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#c8462b;--pfg:#fff1e2"><span class="pk">Why the adda</span><h3>500+<br><em>orders every week</em></h3><p>Fresh every single day. Vegetables bought every morning, nothing frozen.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f0c548;--pfg:#2a1608"><span class="pk">People often ask</span><h3>Do you deliver?</h3><p>Yes, within 4 km of Najafgarh. Free delivery on orders above ₹300.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "The Chai Adda Cafe", "wa": "919000000000", "where": "Near Dhansa Bus Stand, Main Road, Najafgarh, New Delhi 110043", "services": [["Chai and snacks", "Quick hangout"], ["Lunch or dinner", "Full meal"], ["Birthday celebration", "We can arrange a cake"], ["Office or college group", "Big table, one bill"]], "prefix": "CA", "title": "Reserve a table", "sub": "Coming with friends or family? Hold a table so you never wait.", "svcLabel": "What is the plan", "slots": {"step": 30, "dur": 90}, "cta": "Reserve table", "busy": 25, "extras": [{"id": "guests", "label": "How many people", "type": "select", "req": true, "ph": "Pick number", "options": ["2 people", "3 people", "4 people", "5 to 6 people", "7 to 10 people", "More than 10"]}], "notesPh": "Seating inside or near the window, cake, any food allergy", "done": "We hold your table for 15 minutes after your time. Call us if you are running late."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/cafe.js'; boot(build);</script>
 </body>
 </html>

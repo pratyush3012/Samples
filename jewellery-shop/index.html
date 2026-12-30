@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f3e4c9">
 <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>GOLD</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:60;--r:-4" width="512" height="512" fetchpriority="high" decoding="async"><img class="ci c1" src="img/c1.webp" alt="" style="--x:13;--y:22;--w:30;--r:-14" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c2" src="img/c2.webp" alt="" style="--x:88;--y:20;--w:28;--r:12" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c3" src="img/c3.webp" alt="" style="--x:84;--y:84;--w:30;--r:-8" width="512" height="512" fetchpriority="auto" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Jewellers in Karol Bagh since 1985</p>
       <h1 class="split"><span class="ln"><span>Gold you can</span></span><span class="ln"><span>trust, made for</span></span><span class="ln"><span>your moments.</span></span></h1>
       <p class="lead" data-r>Hallmarked gold, certified diamonds and bridal sets made to order. Book a private viewing so the right pieces are ready for you.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>BIS</dt><dd>hallmarked gold</dd></div><div><dt>IGI</dt><dd>certified diamonds</dd></div><div><dt>1985</dt><dd>family run since</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">Our promise</p>
+      <h2>Every gram<br><em>weighed</em><br>in front of you.</h2>
+      <p class="lead">Purity tested on our karat meter while you watch, and the weight written on your bill.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Bridal collection</p>
+      <h2>Made to order<br>in <em>3 weeks.</em></h2>
+      <p class="lead">Share a design or pick from ours. We show you a wax model before we cast.</p>
+      <a class="btn btn-ink" href="#prices">See making charges <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to open the box</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Bridal sets</span><i></i><span>Gold chains</span><i></i><span>Diamond rings</span><i></i><span>Kundan and polki</span><i></i><span>Silver</span><i></i><span>Old gold exchange</span><i></i><span>Bridal sets</span><i></i><span>Gold chains</span><i></i><span>Diamond rings</span><i></i><span>Kundan and polki</span><i></i><span>Silver</span><i></i><span>Old gold exchange</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Kanak Jewellers">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>GOLD</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:60;--r:-4" width="512" height="512" fetchpriority="high" decoding="async"><img class="ci c1" src="img/c1.webp" alt="" style="--x:13;--y:22;--w:30;--r:-14" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c2" src="img/c2.webp" alt="" style="--x:88;--y:20;--w:28;--r:12" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c3" src="img/c3.webp" alt="" style="--x:84;--y:84;--w:30;--r:-8" width="512" height="512" fetchpriority="auto" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Kanak, Karol Bagh</p>
+      <ul><li>Bridal sets</li><li>Gold chains</li><li>Diamond rings</li><li>Kundan and polki</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#c9963e;--pfg:#2a1806"><span class="pk">Our promise</span><h3>Every gram<br><em>weighed</em><br>in front of you.</h3><p>Purity tested on our karat meter while you watch, and the weight written on your bill.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#6e1430;--pfg:#f8e7d6"><span class="pk">Get today&#x27;s rate</span><h3>Day rate</h3><p>Today&#x27;s gold rate is shared on WhatsApp every morning.</p><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f3e4c9;--pfg:#3b0f1c"><span class="pk">Bridal collection</span><h3>Made to order<br>in <em>3 weeks.</em></h3><p>Share a design or pick from ours. We show you a wax model before we cast.</p><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#c9963e;--pfg:#2a1806"><span class="pk">Get today&#x27;s rate</span><h3>Day rate</h3><p>Today&#x27;s gold rate is shared on WhatsApp every morning.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#6e1430;--pfg:#f8e7d6"><span class="pk">Why families trust us</span><h3>40 yrs<br><em>in Karol Bagh</em></h3><p>BIS hallmarked gold only. HUID number on every piece.</p><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f3e4c9;--pfg:#3b0f1c"><span class="pk">People often ask</span><h3>Is all your gold hallmarked?</h3><p>Yes, every piece is BIS hallmarked with a HUID number.</p><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Kanak Jewellers", "wa": "919000000000", "where": "2504, Beadon Pura, Gaffar Market Road, Karol Bagh, New Delhi 110005", "services": [["Bridal sets", "by weight"], ["Engagement rings", "from ₹25,000"], ["Gold chains and bangles", "by weight"], ["Kundan and polki", "from ₹60,000"], ["Silver gifts", "from ₹1,500"], ["Old gold exchange", "fair rate"]], "prefix": "KJ", "title": "Book a private viewing", "sub": "Tell us what you like. We keep pieces ready on a quiet table.", "svcLabel": "Looking for", "slots": {"step": 60, "dur": 60}, "cta": "Book viewing", "extras": [{"id": "budget", "label": "Budget", "type": "select", "ph": "Pick a range", "options": ["Under 50,000", "50,000 to 2 lakh", "2 to 5 lakh", "5 lakh plus", "Not sure yet"]}], "notesPh": "Occasion, weight or design you like", "notesLabel": "What you have in mind", "done": "We will keep a shortlist ready for you. Today's gold rate is shared on WhatsApp."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/jewel.js'; boot(build);</script>
 </body>
 </html>

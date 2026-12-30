@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#efe4d6">
 <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>FRAME</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Photography studio in Rajouri Garden</p>
       <h1 class="split"><span class="ln"><span>Your moments,</span></span><span class="ln"><span>kept the way</span></span><span class="ln"><span>they felt.</span></span></h1>
       <p class="lead" data-r>Weddings, pre wedding shoots, baby and family portraits, and product photos for brands. Edited photos in 2 weeks.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>600+</dt><dd>weddings shot</dd></div><div><dt>2 wk</dt><dd>edited delivery</dd></div><div><dt>Studio</dt><dd>and outdoor</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How we shoot</p>
+      <h2>Natural,<br><em>candid,</em><br>unposed.</h2>
+      <p class="lead">We plan the day with you, then stay out of the way and catch the real moments.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Wedding packages</p>
+      <h2>Two day wedding<br>from <em>₹85,000.</em></h2>
+      <p class="lead">Candid and traditional photos, a highlight film and an album.</p>
+      <a class="btn btn-ink" href="#prices">See packages <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll for the shot</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Weddings</span><i></i><span>Pre wedding</span><i></i><span>Baby shoots</span><i></i><span>Family portraits</span><i></i><span>Product photos</span><i></i><span>Events</span><i></i><span>Weddings</span><i></i><span>Pre wedding</span><i></i><span>Baby shoots</span><i></i><span>Family portraits</span><i></i><span>Product photos</span><i></i><span>Events</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Frame Story Studio">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>FRAME</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Frame Story, Rajouri Garden</p>
+      <ul><li>Weddings</li><li>Pre wedding</li><li>Baby shoots</li><li>Family portraits</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#1a1714;--pfg:#f2ebe2"><span class="pk">How we shoot</span><h3>Natural,<br><em>candid,</em><br>unposed.</h3><p>We plan the day with you, then stay out of the way and catch the real moments.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#e2643c;--pfg:#fff1e8"><span class="pk">Check your date</span><h3>Sneak peek</h3><p>A handful of edited photos within 3 days, the full set in 2 weeks.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#efe4d6;--pfg:#1a1512"><span class="pk">Wedding packages</span><h3>Two day wedding<br>from <em>₹85,000.</em></h3><p>Candid and traditional photos, a highlight film and an album.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#1a1714;--pfg:#f2ebe2"><span class="pk">Check your date</span><h3>Sneak peek</h3><p>A handful of edited photos within 3 days, the full set in 2 weeks.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#e2643c;--pfg:#fff1e8"><span class="pk">Why couples choose us</span><h3>600+<br><em>weddings shot</em></h3><p>Candid first. We catch laughter and tears, not just poses.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#efe4d6;--pfg:#1a1512"><span class="pk">People often ask</span><h3>How early should we book?</h3><p>For wedding season, 2 to 4 months ahead is best.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Frame Story Studio", "wa": "919000000000", "where": "A 22, Vishal Enclave, Rajouri Garden, New Delhi 110027", "services": [["Wedding", "from ₹85,000"], ["Pre wedding", "from ₹25,000"], ["Baby and maternity", "from ₹8,000"], ["Family portraits", "from ₹6,000"], ["Product photos", "from ₹350"], ["Events", "from ₹12,000"]], "prefix": "FS", "title": "Check your date", "sub": "Tell us the date and type of shoot. We reply with availability and a quote.", "svcLabel": "Type of shoot", "picker": "month", "days": 365, "lead": 1, "shifts": [["Morning", "9 AM to 2 PM", 9, 14], ["Evening", "4 PM to 11 PM", 16, 23]], "dateLabel": "Pick your shoot date", "timeLabel": "Time of day", "cta": "Check this date", "extras": [{"id": "city", "label": "City", "type": "select", "req": true, "ph": "Pick one", "options": ["Delhi", "Gurugram", "Noida", "Faridabad", "Outside Delhi NCR"]}], "notesPh": "Number of days, venue, or any ideas", "notesLabel": "About the shoot", "done": "We will confirm the date and share a written quote on WhatsApp.", "doneH": "Request sent"}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/camera.js'; boot(build);</script>
 </body>
 </html>

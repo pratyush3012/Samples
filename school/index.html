@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f2e4c9">
 <link rel="preload" href="../assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>LEARN</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">CBSE school in Najafgarh</p>
       <h1 class="split"><span class="ln"><span>Where every</span></span><span class="ln"><span>child is known</span></span><span class="ln"><span>by name.</span></span></h1>
       <p class="lead" data-r>Smart classrooms, science and computer labs, sports every day and teachers who keep parents in the loop.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>1998</dt><dd>founded</dd></div><div><dt>30</dt><dd>students per class</dd></div><div><dt>CBSE</dt><dd>affiliated</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">Our campus</p>
+      <h2>Built for<br><em>learning</em><br>and play.</h2>
+      <p class="lead">Labs, a library, a big playground and school buses across Najafgarh and Dwarka.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Admissions open</p>
+      <h2>Registration<br>for <em>2027 to 28.</em></h2>
+      <p class="lead">Visit the campus, meet the principal and take home the prospectus.</p>
+      <a class="btn btn-ink" href="#prices">See fee structure <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to open the book</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Nursery to class 12</span><i></i><span>Science and commerce</span><i></i><span>Smart classes</span><i></i><span>Sports</span><i></i><span>Music and dance</span><i></i><span>School transport</span><i></i><span>Nursery to class 12</span><i></i><span>Science and commerce</span><i></i><span>Smart classes</span><i></i><span>Sports</span><i></i><span>Music and dance</span><i></i><span>School transport</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Gyan Bharti Public School">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>LEARN</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Gyan Bharti, Najafgarh</p>
+      <ul><li>Nursery to class 12</li><li>Science and commerce</li><li>Smart classes</li><li>Sports</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#2f5a3c;--pfg:#f2efe2"><span class="pk">Our campus</span><h3>Built for<br><em>learning</em><br>and play.</h3><p>Labs, a library, a big playground and school buses across Najafgarh and Dwarka.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#8a2b24;--pfg:#fbece2"><span class="pk">Book a campus visit</span><h3>Campus visit</h3><p>Meet the principal and see the campus before you register.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f2e4c9;--pfg:#2a1a10"><span class="pk">Admissions open</span><h3>Registration<br>for <em>2027 to 28.</em></h3><p>Visit the campus, meet the principal and take home the prospectus.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#2f5a3c;--pfg:#f2efe2"><span class="pk">Book a campus visit</span><h3>Campus visit</h3><p>Meet the principal and see the campus before you register.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#8a2b24;--pfg:#fbece2"><span class="pk">Why parents choose us</span><h3>25+ yrs<br><em>of teaching</em></h3><p>30 students per class. Teachers know every child and their needs.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f2e4c9;--pfg:#2a1a10"><span class="pk">People often ask</span><h3>Which board is the school affiliated to?</h3><p>CBSE, from nursery to class 12.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Gyan Bharti Public School", "wa": "919000000000", "where": "Sector 2, Dichaon Road, Najafgarh, New Delhi 110043", "services": [["Pre primary", "₹3,200/mo"], ["Primary", "₹3,600/mo"], ["Middle school", "₹4,000/mo"], ["Secondary", "₹4,400/mo"], ["Senior secondary", "₹4,900/mo"], ["Transport", "from ₹1,500/mo"]], "prefix": "GB", "title": "Book a campus visit", "sub": "See classrooms and labs, and meet the admission team.", "svcLabel": "Admission for", "slots": {"step": 60, "dur": 60}, "cta": "Book visit", "extras": [{"id": "cls", "label": "Class", "type": "select", "req": true, "ph": "Pick class", "options": ["Nursery", "KG", "Class 1 to 5", "Class 6 to 8", "Class 9", "Class 11"]}], "notesPh": "Child name, current school and any questions", "notesLabel": "About the student", "done": "Please bring the latest report card and a birth certificate copy."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/school.js'; boot(build);</script>
 </body>
 </html>

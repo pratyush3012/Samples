@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#dfeee6">
 <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>SMILE</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:60;--r:-4" width="512" height="512" fetchpriority="high" decoding="async"><img class="ci c1" src="img/c1.webp" alt="" style="--x:13;--y:22;--w:30;--r:-14" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c2" src="img/c2.webp" alt="" style="--x:88;--y:20;--w:28;--r:12" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c3" src="img/c3.webp" alt="" style="--x:84;--y:84;--w:30;--r:-8" width="512" height="512" fetchpriority="auto" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Dental clinic in Najafgarh, since 2014</p>
       <h1 class="split"><span class="ln"><span>Dentistry that</span></span><span class="ln"><span>feels like</span></span><span class="ln"><span>nothing at all.</span></span></h1>
       <p class="lead" data-r>Painless treatment, the price told before we start, and a WhatsApp reply in minutes. Evening slots every day.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>4.9<small>/5</small></dt><dd>Google rating</dd></div><div><dt>18,000+</dt><dd>patients treated</dd></div><div><dt>₹300</dt><dd>full checkup</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How an implant works</p>
+      <h2>A new tooth,<br><em>fixed</em> in<br>three steps.</h2>
+      <p class="lead">You see every step on screen in the chair. No jargon, no surprise extras.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Missing tooth?</p>
+      <h2>A fixed tooth<br>in <em>two visits.</em></h2>
+      <p class="lead">Implants from ₹22,000 with 0% EMI. Eat roti, apples and paan again without thinking twice.</p>
+      <a class="btn btn-ink" href="#prices">Ask about implants <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Painless root canal</span><i></i><span>Braces and aligners</span><i></i><span>Kids dentistry</span><i></i><span>Teeth whitening</span><i></i><span>Implants</span><i></i><span>Same day toothache relief</span><i></i><span>Painless root canal</span><i></i><span>Braces and aligners</span><i></i><span>Kids dentistry</span><i></i><span>Teeth whitening</span><i></i><span>Implants</span><i></i><span>Same day toothache relief</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="SmileCare Dental Studio">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>SMILE</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:60;--r:-4" width="512" height="512" fetchpriority="high" decoding="async"><img class="ci c1" src="img/c1.webp" alt="" style="--x:13;--y:22;--w:30;--r:-14" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c2" src="img/c2.webp" alt="" style="--x:88;--y:20;--w:28;--r:12" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c3" src="img/c3.webp" alt="" style="--x:84;--y:84;--w:30;--r:-8" width="512" height="512" fetchpriority="auto" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">SmileCare, Najafgarh</p>
+      <ul><li>Painless root canal</li><li>Braces and aligners</li><li>Kids dentistry</li><li>Teeth whitening</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#1e5b4b;--pfg:#eef7f2"><span class="pk">How an implant works</span><h3>A new tooth,<br><em>fixed</em> in<br>three steps.</h3><p>You see every step on screen in the chair. No jargon, no surprise extras.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f2d9c9;--pfg:#3a1a10"><span class="pk">Ask about EMI</span><h3>0% EMI</h3><p>On any treatment above ₹10,000. Pay with UPI, cash or card.</p><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#dfeee6;--pfg:#10332b"><span class="pk">Missing tooth?</span><h3>A fixed tooth<br>in <em>two visits.</em></h3><p>Implants from ₹22,000 with 0% EMI. Eat roti, apples and paan again without thinking twice.</p><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#1e5b4b;--pfg:#eef7f2"><span class="pk">Ask about EMI</span><h3>0% EMI</h3><p>On any treatment above ₹10,000. Pay with UPI, cash or card.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f2d9c9;--pfg:#3a1a10"><span class="pk">Your dentist</span><h3>8,000+<br><em>root canals done</em></h3><p>Every step explained first. Most people fear the pain they cannot see coming. So she explains before she starts.</p><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#dfeee6;--pfg:#10332b"><span class="pk">People often ask</span><h3>Will a root canal hurt?</h3><p>No. The tooth is fully numbed first and we check before starting. If you feel anything, raise your hand and we stop.</p><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "SmileCare Dental Studio", "wa": "919000000000", "where": "Shop 12, Main Market Road, Najafgarh, New Delhi 110043", "services": [["Checkup and X ray", "₹300"], ["Toothache and fillings", "from ₹800"], ["Root canal", "from ₹3,500"], ["Braces and clear aligners", "from ₹35,000"], ["Cleaning and whitening", "from ₹999"], ["Implants and dentures", "from ₹22,000"], ["Kids dentistry", "from ₹300"]], "prefix": "SC", "title": "Book your visit", "sub": "Pick a time. The checkup takes about 20 minutes.", "svcLabel": "What do you need", "slots": {"step": 30, "dur": 30}, "busy": 28, "cta": "Confirm visit", "notesLabel": "Tell the doctor", "notesPh": "Pain, swelling, sensitivity, or how long it has hurt", "extras": [{"id": "who", "label": "Who is the patient", "type": "select", "ph": "Pick one", "options": ["Me", "My child", "My parent", "Someone else"]}], "done": "Dr. Ananya’s team will confirm on WhatsApp. If you are in pain right now, call us and we will fit you in."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module" src="implant.js"></script>
 </body>
 </html>

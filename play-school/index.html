@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ffd76f">
 <link rel="preload" href="../assets/fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>PLAY</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Play school in Uttam Nagar</p>
       <h1 class="split"><span class="ln"><span>A happy first</span></span><span class="ln"><span>school for</span></span><span class="ln"><span>your little one.</span></span></h1>
       <p class="lead" data-r>Playgroup, nursery and daycare for ages 1.5 to 6. Small classes, caring teachers and CCTV you can watch on your phone.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>1:10</dt><dd>teacher to child</dd></div><div><dt>CCTV</dt><dd>live for parents</dd></div><div><dt>8 AM</dt><dd>daycare opens</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How we teach</p>
+      <h2>Learning<br><em>through</em><br>play.</h2>
+      <p class="lead">Letters, numbers, music and stories, taught with blocks, songs and games.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Admissions open</p>
+      <h2>Fees from<br><em>₹3,500</em> a month.</h2>
+      <p class="lead">No capitation fee. Visit the school, meet the teachers, then decide.</p>
+      <a class="btn btn-ink" href="#prices">See fees <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to stack the blocks</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Playgroup</span><i></i><span>Nursery</span><i></i><span>Kindergarten</span><i></i><span>Daycare</span><i></i><span>Art and music</span><i></i><span>Summer camp</span><i></i><span>Playgroup</span><i></i><span>Nursery</span><i></i><span>Kindergarten</span><i></i><span>Daycare</span><i></i><span>Art and music</span><i></i><span>Summer camp</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Little Steps Play School">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>PLAY</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Little Steps, Uttam Nagar</p>
+      <ul><li>Playgroup</li><li>Nursery</li><li>Kindergarten</li><li>Daycare</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#62b38a;--pfg:#0f2a1c"><span class="pk">How we teach</span><h3>Learning<br><em>through</em><br>play.</h3><p>Letters, numbers, music and stories, taught with blocks, songs and games.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ff7f5c;--pfg:#2a0f06"><span class="pk">Book a school visit</span><h3>Trial week</h3><p>Your child can try one week before you pay the admission fee.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ffd76f;--pfg:#2a1c06"><span class="pk">Admissions open</span><h3>Fees from<br><em>₹3,500</em> a month.</h3><p>No capitation fee. Visit the school, meet the teachers, then decide.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#62b38a;--pfg:#0f2a1c"><span class="pk">Book a school visit</span><h3>Trial week</h3><p>Your child can try one week before you pay the admission fee.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ff7f5c;--pfg:#2a0f06"><span class="pk">Why parents choose us</span><h3>12 yrs<br><em>caring for children</em></h3><p>Live CCTV for parents. Watch your child on your phone any time.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ffd76f;--pfg:#2a1c06"><span class="pk">People often ask</span><h3>What age can my child join?</h3><p>Playgroup starts at 1.5 years. Nursery at 2.5, kindergarten at 3.5.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Little Steps Play School", "wa": "919000000000", "where": "RZ 21, Matiala Road, Uttam Nagar, New Delhi 110059", "services": [["Playgroup", "₹3,500/mo"], ["Nursery", "₹4,000/mo"], ["Kindergarten", "₹4,500/mo"], ["Daycare", "₹3,000/mo"], ["Art and music", "included"], ["Summer camp", "₹2,500"]], "prefix": "LS", "title": "Book a school visit", "sub": "Come with your child, see the rooms and meet the teachers.", "svcLabel": "Which program", "slots": {"step": 60, "dur": 45}, "cta": "Book visit", "extras": [{"id": "child", "label": "Child name", "type": "text", "req": true, "ph": "Aarav"}, {"id": "age", "label": "Child age", "type": "select", "req": true, "ph": "Pick age", "options": ["1.5 to 2 years", "2 to 3 years", "3 to 4 years", "4 to 5 years", "5 to 6 years"]}], "notesPh": "Allergies, timings you need, or questions for us", "notesLabel": "Anything to share", "done": "Bring your child along. They can play while we talk."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/playschool.js'; boot(build);</script>
 </body>
 </html>

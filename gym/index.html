@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#d8411f">
 <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>LIFT</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:60;--r:-4" width="512" height="512" fetchpriority="high" decoding="async"><img class="ci c1" src="img/c1.webp" alt="" style="--x:13;--y:22;--w:30;--r:-14" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c2" src="img/c2.webp" alt="" style="--x:88;--y:20;--w:28;--r:12" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c3" src="img/c3.webp" alt="" style="--x:84;--y:84;--w:30;--r:-8" width="512" height="512" fetchpriority="auto" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Gym in Dwarka Sector 7</p>
       <h1 class="split"><span class="ln"><span>Stop planning.</span></span><span class="ln"><span>Start</span></span><span class="ln"><span>lifting today.</span></span></h1>
       <p class="lead" data-r>Imported machines, certified trainers and a crowd that pushes you. Your first workout is on us.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>5,000</dt><dd>sq ft floor</dd></div><div><dt>15+</dt><dd>certified trainers</dd></div><div><dt>5 AM</dt><dd>doors open</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">Built for real progress</p>
+      <h2>Every set,<br><em>checked</em> by<br>a trainer.</h2>
+      <p class="lead">Beginners get a form check on every lift for the first month. No ego, no injuries.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Plans from</p>
+      <h2>₹1,500 a month.<br><em>Freeze</em> anytime.</h2>
+      <p class="lead">Travelling or unwell? Freeze your plan and pick up where you left off.</p>
+      <a class="btn btn-ink" href="#prices">See plans <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to load and lift</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Strength training</span><i></i><span>Cardio zone</span><i></i><span>HIIT classes</span><i></i><span>Yoga mornings</span><i></i><span>Diet plans</span><i></i><span>Personal training</span><i></i><span>Strength training</span><i></i><span>Cardio zone</span><i></i><span>HIIT classes</span><i></i><span>Yoga mornings</span><i></i><span>Diet plans</span><i></i><span>Personal training</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="IronPulse Fitness">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>LIFT</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:60;--r:-4" width="512" height="512" fetchpriority="high" decoding="async"><img class="ci c1" src="img/c1.webp" alt="" style="--x:13;--y:22;--w:30;--r:-14" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c2" src="img/c2.webp" alt="" style="--x:88;--y:20;--w:28;--r:12" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c3" src="img/c3.webp" alt="" style="--x:84;--y:84;--w:30;--r:-8" width="512" height="512" fetchpriority="auto" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">IronPulse, Dwarka Sector 7</p>
+      <ul><li>Strength training</li><li>Cardio zone</li><li>HIIT classes</li><li>Yoga mornings</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#1b1b1b;--pfg:#f3efe8"><span class="pk">Built for real progress</span><h3>Every set,<br><em>checked</em> by<br>a trainer.</h3><p>Beginners get a form check on every lift for the first month. No ego, no injuries.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f1b81d;--pfg:#1b1408"><span class="pk">Claim your free trial</span><h3>Free trial</h3><p>Your first session is free, with a trainer by your side.</p><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#d8411f;--pfg:#fff2e6"><span class="pk">Plans from</span><h3>₹1,500 a month.<br><em>Freeze</em> anytime.</h3><p>Travelling or unwell? Freeze your plan and pick up where you left off.</p><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#1b1b1b;--pfg:#f3efe8"><span class="pk">Claim your free trial</span><h3>Free trial</h3><p>Your first session is free, with a trainer by your side.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f1b81d;--pfg:#1b1408"><span class="pk">Why members stay</span><h3>1,200+<br><em>active members</em></h3><p>Enough machines for the 7 PM rush. You never wait more than a minute for a bench.</p><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#d8411f;--pfg:#fff2e6"><span class="pk">People often ask</span><h3>Is there a free trial?</h3><p>Yes. Your first session is free, just message us on WhatsApp to book a slot.</p><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "IronPulse Fitness", "wa": "919000000000", "where": "First floor, Ramphal Chowk Road, Dwarka Sector 7, New Delhi 110075", "services": [["Strength training", "Free first session"], ["Cardio zone", "Free first session"], ["HIIT and functional", "Free first session"], ["Yoga and stretching", "Free first session"], ["Diet plans", "Free first session"], ["Personal training", "Free first session"]], "prefix": "IP", "title": "Book a free trial", "sub": "One free session with a trainer. Pick a time that suits you.", "svcLabel": "What do you want to try", "slots": {"step": 60, "dur": 60}, "extras": [{"id": "goal", "label": "Your goal", "type": "select", "ph": "Pick one", "options": ["Lose weight", "Build muscle", "Get fit and active", "Not sure yet"]}], "notesPh": "Any injury or health issue the trainer should know", "cta": "Book free trial", "done": "A trainer will confirm your trial on WhatsApp in about 30 minutes. Bring sports shoes and a water bottle."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/gym.js'; boot(build);</script>
 </body>
 </html>

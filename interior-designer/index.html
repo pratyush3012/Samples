@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ebe2d2">
 <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>NEST</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Interior design studio in Punjabi Bagh</p>
       <h1 class="split"><span class="ln"><span>Homes that</span></span><span class="ln"><span>feel like you,</span></span><span class="ln"><span>room by room.</span></span></h1>
       <p class="lead" data-r>Full home interiors, modular kitchens and wardrobes. See your home in 3D before work starts, with one fixed quote.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>3D</dt><dd>design first</dd></div><div><dt>45<small>days</small></dt><dd>usual handover</dd></div><div><dt>10 yr</dt><dd>warranty on modular</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How we design</p>
+      <h2>Empty room<br>to <em>your</em><br><em>home.</em></h2>
+      <p class="lead">Mood board, 3D views and material samples, all agreed before a single wall is touched.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Full home packages</p>
+      <h2>2 BHK interiors<br>from <em>₹4.5 lakh.</em></h2>
+      <p class="lead">Kitchen, wardrobes, TV unit, false ceiling and paint, with one fixed quote.</p>
+      <a class="btn btn-ink" href="#prices">See price guide <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to fill the room</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Full home interiors</span><i></i><span>Modular kitchens</span><i></i><span>Wardrobes</span><i></i><span>False ceiling</span><i></i><span>Lighting</span><i></i><span>Renovation</span><i></i><span>Full home interiors</span><i></i><span>Modular kitchens</span><i></i><span>Wardrobes</span><i></i><span>False ceiling</span><i></i><span>Lighting</span><i></i><span>Renovation</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Nest and Nook Interiors">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>NEST</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Nest &amp; Nook, Punjabi Bagh</p>
+      <ul><li>Full home interiors</li><li>Modular kitchens</li><li>Wardrobes</li><li>False ceiling</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#55684d;--pfg:#f3f1e6"><span class="pk">How we design</span><h3>Empty room<br>to <em>your</em><br><em>home.</em></h3><p>Mood board, 3D views and material samples, all agreed before a single wall is touched.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#a4502c;--pfg:#fbeee4"><span class="pk">Book a consultation</span><h3>3D first</h3><p>See your home in 3D and approve it before any work starts.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ebe2d2;--pfg:#22281f"><span class="pk">Full home packages</span><h3>2 BHK interiors<br>from <em>₹4.5 lakh.</em></h3><p>Kitchen, wardrobes, TV unit, false ceiling and paint, with one fixed quote.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#55684d;--pfg:#f3f1e6"><span class="pk">Book a consultation</span><h3>3D first</h3><p>See your home in 3D and approve it before any work starts.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#a4502c;--pfg:#fbeee4"><span class="pk">Why homeowners choose us</span><h3>300+<br><em>homes done</em></h3><p>3D views before work starts. Change anything you like at the design stage.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ebe2d2;--pfg:#22281f"><span class="pk">People often ask</span><h3>How long does a full home take?</h3><p>Usually 45 to 60 days after the design is approved.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Nest and Nook Interiors", "wa": "919000000000", "where": "34, Road 41, West Punjabi Bagh, New Delhi 110026", "services": [["Full home interiors", "from ₹4.5 lakh"], ["Modular kitchen", "from ₹1.6 lakh"], ["Wardrobes", "from ₹1,400/sq ft"], ["False ceiling and lighting", "from ₹95/sq ft"], ["Living room makeover", "from ₹1.2 lakh"], ["3D design only", "from ₹25,000"]], "prefix": "NN", "title": "Book a design consultation", "sub": "At our studio or at your home. Bring a floor plan if you have one.", "svcLabel": "Project type", "slots": {"step": 60, "dur": 60}, "cta": "Book consultation", "extras": [{"id": "home", "label": "Home size", "type": "select", "req": true, "ph": "Pick one", "options": ["1 BHK", "2 BHK", "3 BHK", "4 BHK or villa", "One room only"]}, {"id": "where", "label": "Meet at", "type": "select", "ph": "Pick one", "options": ["Our studio", "My home"]}], "notesPh": "Location, possession date and budget range", "notesLabel": "About the project", "done": "We will confirm on WhatsApp. Please share your floor plan there."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/interior.js'; boot(build);</script>
 </body>
 </html>

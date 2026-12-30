@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f3dcc8">
 <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>SILAI</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Boutique aur silai center, Uttam Nagar</p>
       <h1 class="split"><span class="ln"><span>Perfect fitting,</span></span><span class="ln"><span>har baar,</span></span><span class="ln"><span><em>aapke naap se.</em></span></span></h1>
       <p class="lead" data-r>Blouse, suit, lehenga aur alteration. 15 saal ka experience, time pe delivery, aur fitting pasand na aaye to free me theek.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>15 saal</dt><dd>ka experience</dd></div><div><dt>3 din</dt><dd>me blouse ready</dd></div><div><dt>5,000+</dt><dd>khush customers</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll karo<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">Hamara tareeka</p>
+      <h2>Pehle naap,<br>phir <em>trial,</em><br>phir delivery.</h2>
+      <p class="lead">Har kapde ka ek trial hota hai, taaki final fitting ekdum sahi aaye.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Shaadi ka season</p>
+      <h2>Designer blouse<br>sirf <em>₹850 se.</em></h2>
+      <p class="lead">Lehenga, saree blouse aur suit ki booking abhi karo, shaadi se pehle tension free.</p>
+      <a class="btn btn-ink" href="#prices">Booking karo <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll karo, suit silta hai</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Blouse silai</span><i></i><span>Suit silai</span><i></i><span>Lehenga</span><i></i><span>Alteration</span><i></i><span>Kids wear</span><i></i><span>Designer kaam</span><i></i><span>Blouse silai</span><i></i><span>Suit silai</span><i></i><span>Lehenga</span><i></i><span>Alteration</span><i></i><span>Kids wear</span><i></i><span>Designer kaam</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Sakhi Boutique and Silai Center">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>SILAI</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Sakhi, Uttam Nagar</p>
+      <ul><li>Blouse silai</li><li>Suit silai</li><li>Lehenga</li><li>Alteration</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="cheez" data-many="cheezein" data-none="Abhi kuch nahi chuna">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Poster pe tap karo, faad ke agla dekho.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Agla poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Agla poster" data-cur="Faado"><article class="poster" style="--pbg:#d8a03c;--pfg:#2a1a06"><span class="pk">Hamara tareeka</span><h3>Pehle naap,<br>phir <em>trial,</em><br>phir delivery.</h3><p>Har kapde ka ek trial hota hai, taaki final fitting ekdum sahi aaye.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Faado</span></article><article class="poster" style="--pbg:#7d1d34;--pfg:#fbe8e0"><span class="pk">Abhi booking karo</span><h3>Free trial</h3><p>har silai ke saath, final delivery se pehle.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Faado</span></article><article class="poster" style="--pbg:#f3dcc8;--pfg:#3b1220"><span class="pk">Shaadi ka season</span><h3>Designer blouse<br>sirf <em>₹850 se.</em></h3><p>Lehenga, saree blouse aur suit ki booking abhi karo, shaadi se pehle tension free.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Faado</span></article></div>
+    <div class="posters" role="button" aria-label="Agla poster" data-cur="Faado"><article class="poster" style="--pbg:#d8a03c;--pfg:#2a1a06"><span class="pk">Abhi booking karo</span><h3>Free trial</h3><p>har silai ke saath, final delivery se pehle.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Faado</span></article><article class="poster" style="--pbg:#7d1d34;--pfg:#fbe8e0"><span class="pk">Customers kyun aate hain</span><h3>5,000+<br><em>khush customers</em></h3><p>Har kapde ka trial. Final silai se pehle trial, taaki fitting perfect ho.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Faado</span></article><article class="poster" style="--pbg:#f3dcc8;--pfg:#3b1220"><span class="pk">Log aksar poochhte hain</span><h3>Blouse kitne din me ready hota hai?</h3><p>Simple blouse 3 din me, designer blouse 5 din me.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Faado</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "hi", "biz": "Sakhi Boutique and Silai Center", "wa": "919000000000", "where": "Shop 22, Mohan Garden Market, Uttam Nagar, New Delhi 110059", "services": [["Blouse silai", "₹450 se"], ["Suit silai", "₹550 se"], ["Lehenga silai", "₹2,500 se"], ["Designer blouse", "₹850 se"], ["Alteration", "₹100 se"], ["Kids wear", "₹400 se"]], "prefix": "SK", "title": "Naap ka time book karo", "sub": "Dukaan pe aao ya ghar pe naap lene bulao. Bas time chuno.", "svcLabel": "Kya silwana hai", "slots": {"step": 30, "dur": 30}, "cta": "Time pakka karo", "extras": [{"id": "kahan", "label": "Naap kahan", "type": "select", "req": true, "ph": "Chuno", "options": ["Dukaan pe aaungi", "Ghar pe naap lene aao"]}, {"id": "kab", "label": "Kab tak chahiye", "type": "text", "ph": "jaise 15 Jan, shaadi ke liye"}], "notesPh": "Design, gale ka cut, sleeve, lining wagera", "notesLabel": "Design ke baare me", "done": "Hum WhatsApp pe time pakka kar denge. Apna kapda aur ek fitting wala suit saath laana."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/boutique.js'; boot(build);</script>
 </body>
 </html>

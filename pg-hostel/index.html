@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ede6da">
 <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>STAY</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">PG near Laxmi Nagar metro</p>
       <h1 class="split"><span class="ln"><span>A clean room,</span></span><span class="ln"><span>good food,</span></span><span class="ln"><span>no tension.</span></span></h1>
       <p class="lead" data-r>Single and twin sharing rooms with meals, WiFi, AC and daily cleaning. Five minutes from Laxmi Nagar metro.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>5<small>min</small></dt><dd>to metro</dd></div><div><dt>3</dt><dd>meals a day</dd></div><div><dt>24x7</dt><dd>security</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">Ready to move in</p>
+      <h2>Bring your bag,<br>the rest is<br><em>ready.</em></h2>
+      <p class="lead">Bed, mattress, cupboard, study table, AC and WiFi in every room.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Rent</p>
+      <h2>Twin sharing<br>from <em>₹9,000</em> a month.</h2>
+      <p class="lead">Includes three meals, WiFi, cleaning and electricity up to a fixed limit.</p>
+      <a class="btn btn-ink" href="#prices">See room prices <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to set up the room</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Single rooms</span><i></i><span>Twin sharing</span><i></i><span>Meals included</span><i></i><span>High speed WiFi</span><i></i><span>Daily cleaning</span><i></i><span>Laundry</span><i></i><span>Single rooms</span><i></i><span>Twin sharing</span><i></i><span>Meals included</span><i></i><span>High speed WiFi</span><i></i><span>Daily cleaning</span><i></i><span>Laundry</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Comfort Stay PG">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>STAY</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Comfort Stay, Laxmi Nagar</p>
+      <ul><li>Single rooms</li><li>Twin sharing</li><li>Meals included</li><li>High speed WiFi</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#e98a4e;--pfg:#2a1308"><span class="pk">Ready to move in</span><h3>Bring your bag,<br>the rest is<br><em>ready.</em></h3><p>Bed, mattress, cupboard, study table, AC and WiFi in every room.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#2e5a48;--pfg:#eef4ef"><span class="pk">Book a room visit</span><h3>₹9,000</h3><p>Twin sharing with AC, meals, WiFi and daily cleaning.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ede6da;--pfg:#1f2420"><span class="pk">Rent</span><h3>Twin sharing<br>from <em>₹9,000</em> a month.</h3><p>Includes three meals, WiFi, cleaning and electricity up to a fixed limit.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#e98a4e;--pfg:#2a1308"><span class="pk">Book a room visit</span><h3>₹9,000</h3><p>Twin sharing with AC, meals, WiFi and daily cleaning.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#2e5a48;--pfg:#eef4ef"><span class="pk">Why people stay</span><h3>120<br><em>beds</em></h3><p>CCTV and a guard all night. Biometric entry and a warden on every floor.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ede6da;--pfg:#1f2420"><span class="pk">People often ask</span><h3>Are boys and girls in the same building?</h3><p>Boys and girls stay on separate floors with separate entries.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Comfort Stay PG", "wa": "919000000000", "where": "D 45, Lalita Park, Laxmi Nagar, New Delhi 110092", "services": [["Single room with AC", "₹15,000/mo"], ["Twin sharing with AC", "₹9,000/mo"], ["Triple sharing", "₹7,000/mo"], ["Meals", "included"], ["Laundry", "included"], ["Short stay", "₹700"]], "prefix": "CS", "title": "Book a room visit", "sub": "See the room and try the food before you decide.", "svcLabel": "Room type", "slots": {"step": 60, "dur": 30}, "cta": "Book visit", "extras": [{"id": "for", "label": "For", "type": "select", "req": true, "ph": "Pick one", "options": ["Girls floor", "Boys floor"]}, {"id": "date", "label": "Move in date", "type": "text", "ph": "e.g. 1 March"}], "notesPh": "College or office, and anything you need", "notesLabel": "Anything else", "done": "Ask for the warden at the gate. You can try a meal during your visit."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/pg.js'; boot(build);</script>
 </body>
 </html>

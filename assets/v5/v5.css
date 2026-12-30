@@ -216,11 +216,36 @@ html.seen .pre, html.rm .pre { display: none; }
 @media (max-width: 900px) { .tok { width: 19%; } .tok span { display: none; } .tray-total b { font-size: 56px; } }
 .ci { width: auto; height: auto; max-width: calc(var(--w) * 1%); max-height: 86%; }
 @media (max-width: 900px) { .ci { max-height: 92%; } }
+
+/* round 10b: live 3D hero comes first again; the photo wall is its own section after the band */
+.h5 { height: 100svh; min-height: 620px; }
+.h5-stage { left: 12vw; right: 12vw; width: auto; top: 10vh; bottom: 12vh; }
+@media (min-width: 901px) { .giant { left: 0; right: 0; text-align: center; font-size: min(30vw, 560px); } }
+.h5-cap { position: absolute; z-index: 4; left: max(5vw, calc((100vw - 1320px) / 2)); right: max(5vw, calc((100vw - 1320px) / 2)); bottom: 5vh; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.h5-cap .kick { margin: 0; }
+.h5-cap ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; justify-content: flex-end; }
+.h5-cap li { font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 99px; border: 1.5px solid color-mix(in srgb, currentColor 40%, transparent); background: color-mix(in srgb, currentColor 10%, transparent); }
 @media (max-width: 900px) {
-  .h5 { padding-top: 100px; }
-  .h5-stage { margin-top: 34px; height: 78vw; }
-  .ci:not(.c0) { max-height: 46%; }
-  .ci.c1 { top: 30% !important; }
-  .ci.c2 { top: 26% !important; }
-  .ci.c3 { top: 80% !important; }
+  .h5 { height: 88svh; min-height: 540px; padding: 0; }
+  .h5-in { position: absolute; inset: 0; display: block; }
+  .h5-stage { position: absolute; left: 4vw; right: 4vw; top: 8%; bottom: 24%; width: auto; height: auto; margin: 0; }
+  .giant { top: 44%; bottom: auto; transform: translateY(-50%); font-size: min(42vw, calc(170vw / var(--n, 5))); }
+  .ci:not(.c0) { max-height: 40%; }
+  .h5-cap { left: 20px; right: 20px; bottom: 24px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .h5-cap ul { justify-content: flex-start; }
+  .h5-cap li { font-size: 13px; padding: 7px 12px; }
+  /* compact sticky tray so the chips stay in view */
+  .tray-wrap { height: 236px; border-radius: 26px; }
+  .tray-total { top: 14px; }
+  .tray-total small { font-size: 11px; }
+  .tray-total b { font-size: 46px; margin-top: 4px; }
+  .tray-list { font-size: 12.5px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tray-empty { display: none; }
+  .tray { left: 34%; right: 6%; bottom: 30%; height: 13%; }
+  .tok { width: 14%; }
+  .tray-cta { bottom: 12px; }
+  .rc { height: 420px; }
+  .posters { height: 420px; }
+  .fwall-box { height: 460px; }
+  .play { height: 64svh; }
 }

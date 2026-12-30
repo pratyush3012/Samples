@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#dfeee7">
 <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>CARE</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Family doctor in Vikaspuri</p>
       <h1 class="split"><span class="ln"><span>A doctor who</span></span><span class="ln"><span>listens first,</span></span><span class="ln"><span>every visit.</span></span></h1>
       <p class="lead" data-r>Fever, BP, sugar, a child with a cough or a yearly checkup. Book a time on WhatsApp and see the doctor without a long wait.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>22<small>yrs</small></dt><dd>in practice</dd></div><div><dt>15<small>min</small></dt><dd>average wait</dd></div><div><dt>₹500</dt><dd>consultation</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How a visit works</p>
+      <h2>Checked,<br><em>explained,</em><br>written down.</h2>
+      <p class="lead">The doctor checks you properly, explains what is going on in simple words and gives you a clear written plan.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Health checkups</p>
+      <h2>Full body check<br>from <em>₹1,499.</em></h2>
+      <p class="lead">Blood tests, BP, sugar and a doctor review of the reports, all in one morning.</p>
+      <a class="btn btn-ink" href="#prices">See checkups <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to open the kit</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>General checkup</span><i></i><span>Fever and cough</span><i></i><span>BP and sugar</span><i></i><span>Child health</span><i></i><span>Vaccines</span><i></i><span>Home visits</span><i></i><span>General checkup</span><i></i><span>Fever and cough</span><i></i><span>BP and sugar</span><i></i><span>Child health</span><i></i><span>Vaccines</span><i></i><span>Home visits</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="CareFirst Family Clinic">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>CARE</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">CareFirst, Vikaspuri</p>
+      <ul><li>General checkup</li><li>Fever and cough</li><li>BP and sugar</li><li>Child health</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#1f5c4e;--pfg:#eef7f3"><span class="pk">How a visit works</span><h3>Checked,<br><em>explained,</em><br>written down.</h3><p>The doctor checks you properly, explains what is going on in simple words and gives you a clear written plan.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f3dacb;--pfg:#3a1b12"><span class="pk">Book a visit</span><h3>₹500</h3><p>One consultation fee. Follow up visits within 7 days are free.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#dfeee7;--pfg:#123b36"><span class="pk">Health checkups</span><h3>Full body check<br>from <em>₹1,499.</em></h3><p>Blood tests, BP, sugar and a doctor review of the reports, all in one morning.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#1f5c4e;--pfg:#eef7f3"><span class="pk">Book a visit</span><h3>₹500</h3><p>One consultation fee. Follow up visits within 7 days are free.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f3dacb;--pfg:#3a1b12"><span class="pk">Why families come back</span><h3>22 yrs<br><em>in practice</em></h3><p>Time slots, not a long queue. Book on WhatsApp and come at your time.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#dfeee7;--pfg:#123b36"><span class="pk">People often ask</span><h3>Do I need to book before coming?</h3><p>Walk ins are welcome, but a WhatsApp booking gets you a fixed time and a shorter wait.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "CareFirst Family Clinic", "wa": "919000000000", "where": "B 14, Main Market, Block B, Vikaspuri, New Delhi 110018", "services": [["General consultation", "₹500"], ["BP and sugar care", "₹500"], ["Child health", "₹600"], ["Health checkup", "from ₹1,499"], ["Vaccinations", "from ₹350"], ["Home visit", "₹1,200"]], "prefix": "CF", "title": "Book a doctor visit", "sub": "Pick a time. Bring old reports and medicines if you have them.", "svcLabel": "What is the visit for", "slots": {"step": 15, "dur": 15}, "cta": "Book visit", "busy": 30, "extras": [{"id": "who", "label": "Patient name", "type": "text", "req": true, "ph": "Full name"}, {"id": "age", "label": "Age", "type": "text", "ph": "e.g. 45"}], "notesPh": "Main problem and since when", "notesLabel": "About the problem", "done": "Please come 5 minutes early. Bring old reports and the medicines you take."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/clinic.js'; boot(build);</script>
 </body>
 </html>

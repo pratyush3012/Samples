@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#e6ecd9">
 <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>SUKOON</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Homeopathy in Dwarka Sector 10</p>
       <h1 class="split"><span class="ln"><span>A doctor who</span></span><span class="ln"><span>hears your</span></span><span class="ln"><span>whole story.</span></span></h1>
       <p class="lead" data-r>Long first visits, a careful case history and gentle medicines. Online consultations for families across Delhi too.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>15<small>yrs</small></dt><dd>in practice</dd></div><div><dt>45<small>min</small></dt><dd>first visit</dd></div><div><dt>Online</dt><dd>visits too</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How we work</p>
+      <h2>Your history,<br>heard <em>in</em><br><em>full.</em></h2>
+      <p class="lead">The first visit covers your health, sleep, food and routine, so your plan fits you.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Consultation</p>
+      <h2>First visit<br><em>₹800,</em> medicines extra.</h2>
+      <p class="lead">Follow up visits are shorter and cost ₹400. Medicines are priced on the bill.</p>
+      <a class="btn btn-ink" href="#prices">See fees <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to fill the bottle</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Skin concerns</span><i></i><span>Allergies</span><i></i><span>Digestion</span><i></i><span>Sleep and stress</span><i></i><span>Child health</span><i></i><span>Online visits</span><i></i><span>Skin concerns</span><i></i><span>Allergies</span><i></i><span>Digestion</span><i></i><span>Sleep and stress</span><i></i><span>Child health</span><i></i><span>Online visits</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Sukoon Homeopathy Clinic">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>SUKOON</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Sukoon, Dwarka Sector 10</p>
+      <ul><li>Skin concerns</li><li>Allergies</li><li>Digestion</li><li>Sleep and stress</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#4b6b3a;--pfg:#f3f1e2"><span class="pk">How we work</span><h3>Your history,<br>heard <em>in</em><br><em>full.</em></h3><p>The first visit covers your health, sleep, food and routine, so your plan fits you.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#c46b2e;--pfg:#fff2e6"><span class="pk">Book a consultation</span><h3>₹800</h3><p>First visit with a full case history and a written plan.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#e6ecd9;--pfg:#1d2e18"><span class="pk">Consultation</span><h3>First visit<br><em>₹800,</em> medicines extra.</h3><p>Follow up visits are shorter and cost ₹400. Medicines are priced on the bill.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#4b6b3a;--pfg:#f3f1e2"><span class="pk">Book a consultation</span><h3>₹800</h3><p>First visit with a full case history and a written plan.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#c46b2e;--pfg:#fff2e6"><span class="pk">Why patients stay</span><h3>15 yrs<br><em>in practice</em></h3><p>Long first visit. No rushing. The doctor listens to everything.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#e6ecd9;--pfg:#1d2e18"><span class="pk">People often ask</span><h3>How long is the first visit?</h3><p>About 45 minutes, so the doctor can take a full history.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Sukoon Homeopathy Clinic", "wa": "919000000000", "where": "Shop 6, Pocket 1 Market, Dwarka Sector 10, New Delhi 110075", "services": [["First consultation", "₹800"], ["Follow up visit", "₹400"], ["Skin and hair concerns", "from ₹400"], ["Allergy and seasonal care", "from ₹400"], ["Child consultation", "₹600"], ["Online consultation", "₹700"]], "prefix": "SH", "title": "Book a consultation", "sub": "At the clinic or on a video call. First visits are about 45 minutes.", "svcLabel": "Type of visit", "slots": {"step": 60, "dur": 45}, "cta": "Book consultation", "extras": [{"id": "mode", "label": "Clinic or online", "type": "select", "req": true, "ph": "Pick one", "options": ["At the clinic", "Video call"]}, {"id": "who", "label": "Patient name and age", "type": "text", "req": true, "ph": "e.g. Riya, 8 years"}], "notesPh": "What you would like help with, and any medicines you take now", "notesLabel": "About your health", "done": "Bring old reports and the names of medicines you take."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/homeo.js'; boot(build);</script>
 </body>
 </html>

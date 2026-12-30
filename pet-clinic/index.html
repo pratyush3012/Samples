@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f5dcae">
 <link rel="preload" href="../assets/fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>PAWS</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Vet clinic for dogs and cats, Dwarka Sector 12</p>
       <h1 class="split"><span class="ln"><span>Caring for your</span></span><span class="ln"><span>pet like family,</span></span><span class="ln"><span><em>day and night.</em></span></span></h1>
       <p class="lead" data-r>Check ups, vaccinations, surgery, grooming and emergency care by experienced vets. Call or WhatsApp any time.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>10,000+</dt><dd>pets treated</dd></div><div><dt>24x7</dt><dd>emergency line</dd></div><div><dt>₹400</dt><dd>consultation</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">Gentle care</p>
+      <h2>Calm, <em>gentle</em><br>check ups, no<br>rushing.</h2>
+      <p class="lead">Separate waiting areas for cats and dogs, so every visit stays stress free.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Vaccinations</p>
+      <h2>Puppy vaccine<br>plan from <em>₹1,800.</em></h2>
+      <p class="lead">Full schedule with reminders on WhatsApp so you never miss a dose.</p>
+      <a class="btn btn-ink" href="#prices">Plan vaccinations <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll for the check up</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Check ups</span><i></i><span>Vaccinations</span><i></i><span>Surgery</span><i></i><span>Grooming</span><i></i><span>Dental care</span><i></i><span>Emergency 24x7</span><i></i><span>Check ups</span><i></i><span>Vaccinations</span><i></i><span>Surgery</span><i></i><span>Grooming</span><i></i><span>Dental care</span><i></i><span>Emergency 24x7</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="PawCare Pet Clinic">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>PAWS</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">PawCare, Dwarka Sector 12</p>
+      <ul><li>Check ups</li><li>Vaccinations</li><li>Surgery</li><li>Grooming</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#e27a3f;--pfg:#fff3e6"><span class="pk">Gentle care</span><h3>Calm, <em>gentle</em><br>check ups, no<br>rushing.</h3><p>Separate waiting areas for cats and dogs, so every visit stays stress free.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#3f7d5a;--pfg:#f4f1e6"><span class="pk">Save our number</span><h3>24x7</h3><p>emergency line. A vet picks up any time, day or night.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f5dcae;--pfg:#2c1e10"><span class="pk">Vaccinations</span><h3>Puppy vaccine<br>plan from <em>₹1,800.</em></h3><p>Full schedule with reminders on WhatsApp so you never miss a dose.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#e27a3f;--pfg:#fff3e6"><span class="pk">Save our number</span><h3>24x7</h3><p>emergency line. A vet picks up any time, day or night.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#3f7d5a;--pfg:#f4f1e6"><span class="pk">Why pet parents trust us</span><h3>10,000+<br><em>pets treated</em></h3><p>Fear free handling. Treats, patience and soft handling at every visit.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f5dcae;--pfg:#2c1e10"><span class="pk">People often ask</span><h3>Do you handle emergencies at night?</h3><p>Yes, our emergency line is answered 24 hours a day.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "PawCare Pet Clinic", "wa": "919000000000", "where": "Shop 9, Pocket 6 Market, Dwarka Sector 12, New Delhi 110078", "services": [["Consultation and check up", "₹400"], ["Vaccinations", "from ₹600"], ["Surgery and spaying", "from ₹5,000"], ["Grooming and bath", "from ₹899"], ["Dental cleaning", "from ₹2,500"], ["Emergency care", "Call us now"]], "prefix": "PC", "title": "Book a vet visit", "sub": "Pick a time and tell us a little about your pet.", "svcLabel": "What is the visit for", "slots": {"step": 30, "dur": 30}, "cta": "Book visit", "extras": [{"id": "pet", "label": "Pet name", "type": "text", "req": true, "ph": "Bruno"}, {"id": "kind", "label": "Pet type", "type": "select", "req": true, "ph": "Pick one", "options": ["Dog", "Cat", "Bird", "Rabbit", "Other"]}], "notesPh": "Age, what is wrong, last vaccine date", "notesLabel": "About your pet", "done": "Bring old vaccine cards if you have them. In an emergency, call us right away."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/pet.js'; boot(build);</script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ebece3">
 <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/c0.webp" as="image">
+<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
@@ -48,12 +48,11 @@
 </div>
 
 <main id="top">
-<section class="h5" id="hero">
-  <div class="h5-in">
-    <p class="giant" aria-hidden="true"><span>TAX</span></p>
-    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
-    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
-    <div class="h5-copy">
+<section class="hero3d" id="hero">
+  <div class="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Live 3D model that changes as you scroll" role="img"></canvas>
+    <div class="hcopy s1">
       <p class="eyebrow">Chartered accountants in Janakpuri</p>
       <h1 class="split"><span class="ln"><span>Taxes and GST</span></span><span class="ln"><span>done right,</span></span><span class="ln"><span>on time.</span></span></h1>
       <p class="lead" data-r>Income tax returns, GST filing, company registration and accounts for salaried people, shop owners and small businesses.</p>
@@ -63,11 +62,35 @@
       </div>
       <dl class="proof" data-r><div><dt>18<small>yrs</small></dt><dd>in practice</dd></div><div><dt>900+</dt><dd>clients</dd></div><div><dt>Free</dt><dd>first call</dd></div></dl>
     </div>
-    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+    <div class="hcopy s2" aria-hidden="true">
+      <p class="eyebrow">How we work</p>
+      <h2>Your papers,<br><em>sorted</em><br>and filed.</h2>
+      <p class="lead">Send documents on WhatsApp. We prepare, check and file, then send you the proof.</p>
+    </div>
+    <div class="hcopy s3" aria-hidden="true">
+      <p class="eyebrow">Income tax returns</p>
+      <h2>Salaried ITR<br>from <em>₹999.</em></h2>
+      <p class="lead">Includes checking your Form 16 and AIS, and the filing proof on WhatsApp.</p>
+      <a class="btn btn-ink" href="#prices">See fees <i class="arr"></i></a>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span>Scroll to file the return</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
 <div class="band" aria-label="Services"><div class="band-track"><span>Income tax returns</span><i></i><span>GST filing</span><i></i><span>Company registration</span><i></i><span>Accounting</span><i></i><span>TDS returns</span><i></i><span>Tax notices</span><i></i><span>Income tax returns</span><i></i><span>GST filing</span><i></i><span>Company registration</span><i></i><span>Accounting</span><i></i><span>TDS returns</span><i></i><span>Tax notices</span><i></i></div></div>
+
+<section class="h5" id="show" aria-label="Mehta and Associates">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>TAX</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="h5-cap">
+      <p class="kick">Mehta &amp; Co, Janakpuri</p>
+      <ul><li>Income tax returns</li><li>GST filing</li><li>Company registration</li><li>Accounting</li></ul>
+    </div>
+  </div>
+</section>
+
 
 <section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -120,7 +143,7 @@
       <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
       <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
     </div>
-    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#e0a23c;--pfg:#24180a"><span class="pk">How we work</span><h3>Your papers,<br><em>sorted</em><br>and filed.</h3><p>Send documents on WhatsApp. We prepare, check and file, then send you the proof.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#1f4d3a;--pfg:#eef3ea"><span class="pk">Book a free call</span><h3>Free call</h3><p>A 15 minute call to understand your need and give you a fixed quote.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ebece3;--pfg:#1c2a22"><span class="pk">Income tax returns</span><h3>Salaried ITR<br>from <em>₹999.</em></h3><p>Includes checking your Form 16 and AIS, and the filing proof on WhatsApp.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#e0a23c;--pfg:#24180a"><span class="pk">Book a free call</span><h3>Free call</h3><p>A 15 minute call to understand your need and give you a fixed quote.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#1f4d3a;--pfg:#eef3ea"><span class="pk">Why clients stay</span><h3>18 yrs<br><em>in practice</em></h3><p>Reminders before every due date. You get a WhatsApp a week before each deadline.</p><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#ebece3;--pfg:#1c2a22"><span class="pk">People often ask</span><h3>What documents do I need for my ITR?</h3><p>Form 16, AIS, bank interest details and any rent or investment proofs.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
   </div>
 </section>
 
@@ -227,5 +250,6 @@
 <script src="../assets/v5/v5.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Mehta and Associates", "wa": "919000000000", "where": "C 4, Community Centre, Janakpuri, New Delhi 110058", "services": [["Income tax return", "from ₹999"], ["GST filing", "from ₹1,500/mo"], ["Company registration", "from ₹9,999"], ["Accounting and bookkeeping", "from ₹3,000/mo"], ["TDS returns", "from ₹1,500"], ["Tax notice reply", "on review"]], "prefix": "MA", "title": "Book a free call", "sub": "A 15 minute call to understand your need and give you a fixed quote.", "svcLabel": "What do you need help with", "slots": {"step": 30, "dur": 15}, "cta": "Book call", "extras": [{"id": "who", "label": "You are", "type": "select", "req": true, "ph": "Pick one", "options": ["Salaried", "Shop or business owner", "Freelancer", "Company or startup"]}], "notesPh": "Due date, notice received, or anything urgent", "notesLabel": "Details", "done": "We will call you at the chosen time. Keep your PAN handy."}</script>
 <script src="../assets/v4/extras.js" defer></script>
+<script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/ca.js'; boot(build);</script>
 </body>
 </html>
