@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#3a1b12;--ink-2:#82706a;--paper:#f7fbfa;--line:#dddcda;--butter:#f3f9f6;--sky:#faf5e9;--blush:#faf1eb;--mint:#aac1bc;--st1:#ffffff;--st2:#f1f4f3;--st3:#e8e9e7;--st4:#dededc;--halo:243, 218, 203;--on-dark:#f5faf8;--on-dark-2:#9bb9b1;--deep:#0e2923;--w0bg:#dfeee7;--w0fg:#123b36;--w1bg:#f3dacb;--w1fg:#3a1b12;--w2bg:#1f5c4e;--w2fg:#eef7f3;--w3bg:#f2e5c4;--w3fg:#1e2a22;}@font-face{font-family:'Plus Jakarta Sans';src:url('../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}:root{--serif:'Plus Jakarta Sans',Georgia,serif}h1,h2{font-weight:620!important;letter-spacing:-0.035em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:560!important}h1 em,h2 em,.hcopy h2 em,.word em{font-style:normal;font-weight:380;opacity:.92}@media (min-width:900px){.hcopy h1{font-size:clamp(48px,5.6vw,86px)}}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[[10, 13], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>C</span><span>a</span><span>r</span><span>e</span><span>F</span><span>i</span><span>r</span><span>s</span><span>t</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14M8 3h8v4H8z"/></svg><p class="pre-word"><span>C</span><span>a</span><span>r</span><span>e</span><span>F</span><span>i</span><span>r</span><span>s</span><span>t</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>CARE</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">CareFirst, Vikaspuri</p>
+      <div class="hr-box">
+        <p class="kick">CareFirst, Vikaspuri</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Pick a time of day"><span class="hr-s"></span></label>
+      </div>
       <ul><li>General checkup</li><li>Fever and cough</li><li>BP and sugar</li><li>Child health</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan it</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#f3dacb;--cfg:#3a1b12;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Book" aria-label="Book General consultation"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>General consultation</h3><p>Fever, cough, stomach upset, body pain and more.</p><div class="row2"><span>15 minutes</span><b class="">₹500</b></div></article><article class="rc" style="--cbg:#1f5c4e;--cfg:#eef7f3;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Book" aria-label="Book BP and sugar care"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>BP and sugar care</h3><p>Regular checks, reports reviewed and medicines adjusted.</p><div class="row2"><span>Monthly</span><b class="">₹500</b></div></article><article class="rc" style="--cbg:#f2e5c4;--cfg:#1e2a22;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Book" aria-label="Book Child health"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Child health</h3><p>Growth checks, common illness and vaccine schedule.</p><div class="row2"><span>20 minutes</span><b class="">₹600</b></div></article><article class="rc" style="--cbg:#dfeee7;--cfg:#123b36;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Book" aria-label="Book Health checkup"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Health checkup</h3><p>Blood tests and a full doctor review of reports.</p><div class="row2"><span>Morning</span><b class="">from ₹1,499</b></div></article><article class="rc" style="--cbg:#f3dacb;--cfg:#3a1b12;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Book" aria-label="Book Vaccinations"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Vaccinations</h3><p>Flu, typhoid, tetanus and child vaccines.</p><div class="row2"><span>10 minutes</span><b class="">from ₹350</b></div></article><article class="rc" style="--cbg:#1f5c4e;--cfg:#eef7f3;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Book" aria-label="Book Home visit"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Home visit</h3><p>For elders and patients who cannot travel.</p><div class="row2"><span>On call</span><b class="">₹1,200</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="General checkup, Fever and cough, BP and sugar, Child health, Vaccines, Home visits">
+  <div class="tn-pin">
+    <p class="kick tn-k">What we do</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">General checkup</p><p class="tn-w" style="--i:1">Fever and cough</p><p class="tn-w" style="--i:2">BP and sugar</p><p class="tn-w" style="--i:3">Child health</p><p class="tn-w" style="--i:4">Vaccines</p><p class="tn-w" style="--i:5">Home visits</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>Clear fees,</span></span><span class="ln"><span><em>told up front.</em></span></span></h2>
     <p data-r>Starting prices. Pay by UPI, card or cash.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>Checkups and visits</h3><p class="mi"><span>Basic health check</span><i></i><b class="v">₹1,499</b></p><p class="mi"><span>Full body check</span><i></i><b class="v">₹2,999</b></p><p class="mi"><span>Diabetes check</span><i></i><b class="v">₹999</b></p><p class="mi"><span>Flu vaccine</span><i></i><b class="v">₹1,200</b></p><p class="mi"><span>Home visit</span><i></i><b class="v">₹1,200</b></p><p class="mi"><span>Medical certificate</span><i></i><b class="v">₹300</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14M8 3h8v4H8z"/></svg></span><b>CareFirst</b><em>Price list</em><small>Scroll to open</small></div><div class="bk-b"><div class="menu-col"><h3>Clinic</h3><p class="mi"><span>Consultation</span><i></i><b class="v">₹500</b></p><p class="mi"><span>Follow up within 7 days</span><i></i><b class="v t">Free</b></p><p class="mi"><span>Child consultation</span><i></i><b class="v">₹600</b></p><p class="mi"><span>Dressing</span><i></i><b class="v">from ₹200</b></p><p class="mi"><span>Injection</span><i></i><b class="v">₹150</b></p><p class="mi"><span>ECG</span><i></i><b class="v">₹400</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Clinic</h3><p class="mi"><span>Consultation</span><i></i><b class="v">₹500</b></p><p class="mi"><span>Follow up within 7 days</span><i></i><b class="v t">Free</b></p><p class="mi"><span>Child consultation</span><i></i><b class="v">₹600</b></p><p class="mi"><span>Dressing</span><i></i><b class="v">from ₹200</b></p><p class="mi"><span>Injection</span><i></i><b class="v">₹150</b></p><p class="mi"><span>ECG</span><i></i><b class="v">₹400</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "CareFirst Family Clinic", "wa": "919000000000", "where": "B 14, Main Market, Block B, Vikaspuri, New Delhi 110018", "services": [["General consultation", "₹500"], ["BP and sugar care", "₹500"], ["Child health", "₹600"], ["Health checkup", "from ₹1,499"], ["Vaccinations", "from ₹350"], ["Home visit", "₹1,200"]], "prefix": "CF", "title": "Book a doctor visit", "sub": "Pick a time. Bring old reports and medicines if you have them.", "svcLabel": "What is the visit for", "slots": {"step": 15, "dur": 15}, "cta": "Book visit", "busy": 30, "extras": [{"id": "who", "label": "Patient name", "type": "text", "req": true, "ph": "Full name"}, {"id": "age", "label": "Age", "type": "text", "ph": "e.g. 45"}], "notesPh": "Main problem and since when", "notesLabel": "About the problem", "done": "Please come 5 minutes early. Bring old reports and the medicines you take."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/clinic.js'; boot(build);</script>

@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#3b1220;--ink-2:#85686f;--paper:#fdf5f1;--line:#e2d5d4;--butter:#faf2ea;--sky:#afa9a6;--blush:#cea9b2;--mint:#f0dbb5;--st1:#ffffff;--st2:#f7eeeb;--st3:#ede3e0;--st4:#e4d7d6;--halo:125, 29, 52;--on-dark:#fdf1ec;--on-dark-2:#a8978f;--deep:#140d0a;--w0bg:#f3dcc8;--w0fg:#3b1220;--w1bg:#7d1d34;--w1fg:#fbe8e0;--w2bg:#d8a03c;--w2fg:#2a1a06;--w3bg:#2c1d16;--w3fg:#f6e8da;}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[null, [10.5, 20.5], [10.5, 20.5], [10.5, 20.5], [10.5, 20.5], [10.5, 20.5], [10.5, 20.5]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>S</span><span>a</span><span>k</span><span>h</span><span>i</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M6 20l12-12M15 5l4 4M5 15a3 3 0 103 3"/></svg><p class="pre-word"><span>S</span><span>a</span><span>k</span><span>h</span><span>i</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Demo ke liye banaya. Naam, number aur reviews asli nahi hain.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>SILAI</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">Sakhi, Uttam Nagar</p>
+      <div class="hr-box">
+        <p class="kick">Sakhi, Uttam Nagar</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Din ka time chuno"><span class="hr-s"></span></label>
+      </div>
       <ul><li>Blouse silai</li><li>Suit silai</li><li>Lehenga</li><li>Alteration</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="cheez" data-many="cheezein" data-none="Abhi kuch nahi chuna">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Aapka order" data-tks="Booking ke liye ready" data-mode="sum" data-one="cheez" data-many="cheezein" data-none="Abhi kuch nahi chuna">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan karo</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe karo"><article class="rc" style="--cbg:#7d1d34;--cfg:#fbe8e0;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Naap" aria-label="Book Blouse silai"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Blouse silai</h3><p>Simple se designer, padded aur back design ke saath.</p><div class="row2"><span>3 din</span><b class="">₹450 se</b></div></article><article class="rc" style="--cbg:#d8a03c;--cfg:#2a1a06;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Naap" aria-label="Book Suit silai"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Suit silai</h3><p>Salwar, churidar, palazzo ya patiala.</p><div class="row2"><span>4 din</span><b class="">₹550 se</b></div></article><article class="rc" style="--cbg:#2c1d16;--cfg:#f6e8da;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Naap" aria-label="Book Lehenga silai"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Lehenga silai</h3><p>Can can, lining aur dupatta finishing ke saath.</p><div class="row2"><span>7 din</span><b class="">₹2,500 se</b></div></article><article class="rc" style="--cbg:#f3dcc8;--cfg:#3b1220;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Naap" aria-label="Book Designer blouse"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Designer blouse</h3><p>Hand work, latkan aur deep back design.</p><div class="row2"><span>5 din</span><b class="">₹850 se</b></div></article><article class="rc" style="--cbg:#7d1d34;--cfg:#fbe8e0;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Naap" aria-label="Book Alteration"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Alteration</h3><p>Fitting theek karna, length aur zip.</p><div class="row2"><span>Same day</span><b class="">₹100 se</b></div></article><article class="rc" style="--cbg:#d8a03c;--cfg:#2a1a06;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Naap" aria-label="Book Kids wear"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Kids wear</h3><p>Bachchon ke lehenge aur frock.</p><div class="row2"><span>4 din</span><b class="">₹400 se</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="Blouse silai, Suit silai, Lehenga, Alteration, Kids wear, Designer kaam">
+  <div class="tn-pin">
+    <p class="kick tn-k">Hum kya karte hain</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">Blouse silai</p><p class="tn-w" style="--i:1">Suit silai</p><p class="tn-w" style="--i:2">Lehenga</p><p class="tn-w" style="--i:3">Alteration</p><p class="tn-w" style="--i:4">Kids wear</p><p class="tn-w" style="--i:5">Designer kaam</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>Silai ka rate,</span></span><span class="ln"><span><em>saaf saaf.</em></span></span></h2>
     <p data-r>Shuruaati rate hain. Design ke hisaab se final rate pehle hi bata dete hain.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>Alteration aur extra</h3><p class="mi"><span>Fitting theek karna</span><i></i><b class="v">₹100</b></p><p class="mi"><span>Length chhoti karna</span><i></i><b class="v">₹80</b></p><p class="mi"><span>Zip lagana</span><i></i><b class="v">₹60</b></p><p class="mi"><span>Latkan, ek jodi</span><i></i><b class="v">₹50</b></p><p class="mi"><span>Fall pico</span><i></i><b class="v">₹120</b></p><p class="mi"><span>Hand work, blouse</span><i></i><b class="v">₹600</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M6 20l12-12M15 5l4 4M5 15a3 3 0 103 3"/></svg></span><b>Sakhi</b><em>Rate list</em><small>Scroll karke kholo</small></div><div class="bk-b"><div class="menu-col"><h3>Silai</h3><p class="mi"><span>Simple blouse</span><i></i><b class="v">₹450</b></p><p class="mi"><span>Padded blouse</span><i></i><b class="v">₹650</b></p><p class="mi"><span>Designer blouse</span><i></i><b class="v">₹850</b></p><p class="mi"><span>Salwar suit</span><i></i><b class="v">₹550</b></p><p class="mi"><span>Anarkali suit</span><i></i><b class="v">₹900</b></p><p class="mi"><span>Lehenga</span><i></i><b class="v">₹2,500</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Silai</h3><p class="mi"><span>Simple blouse</span><i></i><b class="v">₹450</b></p><p class="mi"><span>Padded blouse</span><i></i><b class="v">₹650</b></p><p class="mi"><span>Designer blouse</span><i></i><b class="v">₹850</b></p><p class="mi"><span>Salwar suit</span><i></i><b class="v">₹550</b></p><p class="mi"><span>Anarkali suit</span><i></i><b class="v">₹900</b></p><p class="mi"><span>Lehenga</span><i></i><b class="v">₹2,500</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "hi", "biz": "Sakhi Boutique and Silai Center", "wa": "919000000000", "where": "Shop 22, Mohan Garden Market, Uttam Nagar, New Delhi 110059", "services": [["Blouse silai", "₹450 se"], ["Suit silai", "₹550 se"], ["Lehenga silai", "₹2,500 se"], ["Designer blouse", "₹850 se"], ["Alteration", "₹100 se"], ["Kids wear", "₹400 se"]], "prefix": "SK", "title": "Naap ka time book karo", "sub": "Dukaan pe aao ya ghar pe naap lene bulao. Bas time chuno.", "svcLabel": "Kya silwana hai", "slots": {"step": 30, "dur": 30}, "cta": "Time pakka karo", "extras": [{"id": "kahan", "label": "Naap kahan", "type": "select", "req": true, "ph": "Chuno", "options": ["Dukaan pe aaungi", "Ghar pe naap lene aao"]}, {"id": "kab", "label": "Kab tak chahiye", "type": "text", "ph": "jaise 15 Jan, shaadi ke liye"}], "notesPh": "Design, gale ka cut, sleeve, lining wagera", "notesLabel": "Design ke baare me", "done": "Hum WhatsApp pe time pakka kar denge. Apna kapda aur ek fitting wala suit saath laana."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/boutique.js'; boot(build);</script>

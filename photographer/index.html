@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#1a1512;--ink-2:#716c68;--paper:#fff9f5;--line:#dfd9d5;--butter:#f9f5ef;--sky:#f7e9c6;--blush:#f4c4b5;--mint:#a8a7a6;--st1:#ffffff;--st2:#f8f2ee;--st3:#ede7e3;--st4:#e1dbd7;--halo:226, 100, 60;--on-dark:#fff7f1;--on-dark-2:#a39a93;--deep:#0c0a09;--w0bg:#efe4d6;--w0fg:#1a1512;--w1bg:#e2643c;--w1fg:#fff1e8;--w2bg:#1a1714;--w2fg:#f2ebe2;--w3bg:#e9c46a;--w3fg:#1f1608;}@font-face{font-family:'Bricolage Grotesque';src:url('../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}:root{--serif:'Bricolage Grotesque',Georgia,serif}h1,h2{font-weight:640!important;letter-spacing:-0.035em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:560!important}h1 em,h2 em,.hcopy h2 em,.word em{font-style:normal;font-weight:380;opacity:.92}@media (min-width:900px){.hcopy h1{font-size:clamp(48px,5.6vw,86px)}}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[[11, 18], [10, 20], [10, 20], [10, 20], [10, 20], [10, 20], [10, 20]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>F</span><span>r</span><span>a</span><span>m</span><span>e</span><span> </span><span>S</span><span>t</span><span>o</span><span>r</span><span>y</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 17a4 4 0 100-8 4 4 0 000 8z"/></svg><p class="pre-word"><span>F</span><span>r</span><span>a</span><span>m</span><span>e</span><span> </span><span>S</span><span>t</span><span>o</span><span>r</span><span>y</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>FRAME</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">Frame Story, Rajouri Garden</p>
+      <div class="hr-box">
+        <p class="kick">Frame Story, Rajouri Garden</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Pick a time of day"><span class="hr-s"></span></label>
+      </div>
       <ul><li>Weddings</li><li>Pre wedding</li><li>Baby shoots</li><li>Family portraits</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan it</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#e2643c;--cfg:#fff1e8;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Check" aria-label="Book Wedding"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Wedding</h3><p>Candid, traditional and a highlight film.</p><div class="row2"><span>1 to 3 days</span><b class="">from ₹85,000</b></div></article><article class="rc" style="--cbg:#1a1714;--cfg:#f2ebe2;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Check" aria-label="Book Pre wedding"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Pre wedding</h3><p>Outdoor shoot at a location you choose.</p><div class="row2"><span>Half day</span><b class="">from ₹25,000</b></div></article><article class="rc" style="--cbg:#e9c46a;--cfg:#1f1608;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Check" aria-label="Book Baby and maternity"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Baby and maternity</h3><p>Gentle studio shoots with props.</p><div class="row2"><span>2 hours</span><b class="">from ₹8,000</b></div></article><article class="rc" style="--cbg:#efe4d6;--cfg:#1a1512;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Check" aria-label="Book Family portraits"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Family portraits</h3><p>Studio or at home.</p><div class="row2"><span>1 hour</span><b class="">from ₹6,000</b></div></article><article class="rc" style="--cbg:#e2643c;--cfg:#fff1e8;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Check" aria-label="Book Product photos"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Product photos</h3><p>Clean shots for online stores.</p><div class="row2"><span>Per product</span><b class="">from ₹350</b></div></article><article class="rc" style="--cbg:#1a1714;--cfg:#f2ebe2;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Check" aria-label="Book Events"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Events</h3><p>Birthdays, parties and corporate events.</p><div class="row2"><span>3 hours</span><b class="">from ₹12,000</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="Weddings, Pre wedding, Baby shoots, Family portraits, Product photos, Events">
+  <div class="tn-pin">
+    <p class="kick tn-k">What we do</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">Weddings</p><p class="tn-w" style="--i:1">Pre wedding</p><p class="tn-w" style="--i:2">Baby shoots</p><p class="tn-w" style="--i:3">Family portraits</p><p class="tn-w" style="--i:4">Product photos</p><p class="tn-w" style="--i:5">Events</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>Packages,</span></span><span class="ln"><span><em>clearly written.</em></span></span></h2>
     <p data-r>Starting prices. Travel outside Delhi NCR is extra.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>Studio and others</h3><p class="mi"><span>Baby shoot</span><i></i><b class="v">₹8,000</b></p><p class="mi"><span>Maternity shoot</span><i></i><b class="v">₹9,000</b></p><p class="mi"><span>Family portrait</span><i></i><b class="v">₹6,000</b></p><p class="mi"><span>Product photo</span><i></i><b class="v">₹350 each</b></p><p class="mi"><span>Event, 3 hours</span><i></i><b class="v">₹12,000</b></p><p class="mi"><span>Passport photos</span><i></i><b class="v">₹150</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 17a4 4 0 100-8 4 4 0 000 8z"/></svg></span><b>Frame Story</b><em>Price list</em><small>Scroll to open</small></div><div class="bk-b"><div class="menu-col"><h3>Weddings</h3><p class="mi"><span>One day wedding</span><i></i><b class="v">₹55,000</b></p><p class="mi"><span>Two day wedding</span><i></i><b class="v">₹85,000</b></p><p class="mi"><span>Three day wedding</span><i></i><b class="v">₹1,20,000</b></p><p class="mi"><span>Pre wedding shoot</span><i></i><b class="v">₹25,000</b></p><p class="mi"><span>Highlight film</span><i></i><b class="v t">included</b></p><p class="mi"><span>Premium album</span><i></i><b class="v">₹12,000</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Weddings</h3><p class="mi"><span>One day wedding</span><i></i><b class="v">₹55,000</b></p><p class="mi"><span>Two day wedding</span><i></i><b class="v">₹85,000</b></p><p class="mi"><span>Three day wedding</span><i></i><b class="v">₹1,20,000</b></p><p class="mi"><span>Pre wedding shoot</span><i></i><b class="v">₹25,000</b></p><p class="mi"><span>Highlight film</span><i></i><b class="v t">included</b></p><p class="mi"><span>Premium album</span><i></i><b class="v">₹12,000</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Frame Story Studio", "wa": "919000000000", "where": "A 22, Vishal Enclave, Rajouri Garden, New Delhi 110027", "services": [["Wedding", "from ₹85,000"], ["Pre wedding", "from ₹25,000"], ["Baby and maternity", "from ₹8,000"], ["Family portraits", "from ₹6,000"], ["Product photos", "from ₹350"], ["Events", "from ₹12,000"]], "prefix": "FS", "title": "Check your date", "sub": "Tell us the date and type of shoot. We reply with availability and a quote.", "svcLabel": "Type of shoot", "picker": "month", "days": 365, "lead": 1, "shifts": [["Morning", "9 AM to 2 PM", 9, 14], ["Evening", "4 PM to 11 PM", 16, 23]], "dateLabel": "Pick your shoot date", "timeLabel": "Time of day", "cta": "Check this date", "extras": [{"id": "city", "label": "City", "type": "select", "req": true, "ph": "Pick one", "options": ["Delhi", "Gurugram", "Noida", "Faridabad", "Outside Delhi NCR"]}], "notesPh": "Number of days, venue, or any ideas", "notesLabel": "About the shoot", "done": "We will confirm the date and share a written quote on WhatsApp.", "doneH": "Request sent"}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/camera.js'; boot(build);</script>

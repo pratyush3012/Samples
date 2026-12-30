@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#2a120a;--ink-2:#796b65;--paper:#f9fbfa;--line:#dcdad8;--butter:#f4f8f4;--sky:#faf4e9;--blush:#ffd3c1;--mint:#aec7c1;--st1:#ffffff;--st2:#f3f4f3;--st3:#e8e8e7;--st4:#dedddb;--halo:255, 138, 92;--on-dark:#f7faf8;--on-dark-2:#a2bfb7;--deep:#1d0d07;--w0bg:#e1ede3;--w0fg:#14302a;--w1bg:#ff8a5c;--w1fg:#2a120a;--w2bg:#2b6b5c;--w2fg:#f2f7f3;--w3bg:#f2e3c6;--w3fg:#1f2a24;}@font-face{font-family:'Plus Jakarta Sans';src:url('../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}:root{--serif:'Plus Jakarta Sans',Georgia,serif}h1,h2{font-weight:620!important;letter-spacing:-0.035em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:560!important}h1 em,h2 em,.hcopy h2 em,.word em{font-style:normal;font-weight:380;opacity:.92}@media (min-width:900px){.hcopy h1{font-size:clamp(48px,5.6vw,86px)}}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[[9, 13], [8, 20], [8, 20], [8, 20], [8, 20], [8, 20], [8, 20]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>M</span><span>o</span><span>v</span><span>e</span><span>W</span><span>e</span><span>l</span><span>l</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M12 3v18M9 6h6M8 10h8M9 14h6M10 18h4"/></svg><p class="pre-word"><span>M</span><span>o</span><span>v</span><span>e</span><span>W</span><span>e</span><span>l</span><span>l</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>MOVE</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">MoveWell, Janakpuri</p>
+      <div class="hr-box">
+        <p class="kick">MoveWell, Janakpuri</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Pick a time of day"><span class="hr-s"></span></label>
+      </div>
       <ul><li>Back pain</li><li>Knee pain</li><li>Sports injuries</li><li>Post surgery rehab</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan it</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#ff8a5c;--cfg:#2a120a;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Book" aria-label="Book Back and neck pain"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Back and neck pain</h3><p>Slip disc, sciatica and desk job pain.</p><div class="row2"><span>6 to 8 sessions</span><b class="">₹700 / session</b></div></article><article class="rc" style="--cbg:#2b6b5c;--cfg:#f2f7f3;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Book" aria-label="Book Knee and joint pain"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Knee and joint pain</h3><p>Arthritis, ligament pain and stiffness.</p><div class="row2"><span>8 to 10 sessions</span><b class="">₹700 / session</b></div></article><article class="rc" style="--cbg:#f2e3c6;--cfg:#1f2a24;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Book" aria-label="Book Sports injuries"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Sports injuries</h3><p>Sprains, tears and return to play training.</p><div class="row2"><span>6 to 12 sessions</span><b class="">₹800 / session</b></div></article><article class="rc" style="--cbg:#e1ede3;--cfg:#14302a;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Book" aria-label="Book Post surgery rehab"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Post surgery rehab</h3><p>Knee replacement, ACL and fracture recovery.</p><div class="row2"><span>4 to 8 weeks</span><b class="">₹750 / session</b></div></article><article class="rc" style="--cbg:#ff8a5c;--cfg:#2a120a;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Book" aria-label="Book Stroke and neuro rehab"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Stroke and neuro rehab</h3><p>Balance, walking and daily movement.</p><div class="row2"><span>Ongoing</span><b class="">₹900 / session</b></div></article><article class="rc" style="--cbg:#2b6b5c;--cfg:#f2f7f3;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Book" aria-label="Book Home visit physio"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Home visit physio</h3><p>Treatment at home for elderly and post surgery.</p><div class="row2"><span>45 minutes</span><b class="">₹1,200 / visit</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="Back pain, Knee pain, Sports injuries, Post surgery rehab, Neck and shoulder, Home visits">
+  <div class="tn-pin">
+    <p class="kick tn-k">What we do</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">Back pain</p><p class="tn-w" style="--i:1">Knee pain</p><p class="tn-w" style="--i:2">Sports injuries</p><p class="tn-w" style="--i:3">Post surgery rehab</p><p class="tn-w" style="--i:4">Neck and shoulder</p><p class="tn-w" style="--i:5">Home visits</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>Clear session prices,</span></span><span class="ln"><span><em>no packages forced.</em></span></span></h2>
     <p data-r>Pay per session or save with a pack. Insurance receipts provided.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>Packs and home</h3><p class="mi"><span>Pack of 6 sessions</span><i></i><b class="v">₹3,800</b></p><p class="mi"><span>Pack of 10 sessions</span><i></i><b class="v">₹6,000</b></p><p class="mi"><span>Home visit</span><i></i><b class="v">₹1,200</b></p><p class="mi"><span>Post surgery, weekly</span><i></i><b class="v">₹4,500</b></p><p class="mi"><span>Neuro rehab session</span><i></i><b class="v">₹900</b></p><p class="mi"><span>Posture assessment</span><i></i><b class="v">₹500</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M9 6h6M8 10h8M9 14h6M10 18h4"/></svg></span><b>MoveWell</b><em>Price list</em><small>Scroll to open</small></div><div class="bk-b"><div class="menu-col"><h3>Clinic</h3><p class="mi"><span>First consultation</span><i></i><b class="v">₹600</b></p><p class="mi"><span>Back or neck session</span><i></i><b class="v">₹700</b></p><p class="mi"><span>Knee or joint session</span><i></i><b class="v">₹700</b></p><p class="mi"><span>Sports injury session</span><i></i><b class="v">₹800</b></p><p class="mi"><span>Dry needling</span><i></i><b class="v">₹900</b></p><p class="mi"><span>Kinesio taping</span><i></i><b class="v">₹400</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Clinic</h3><p class="mi"><span>First consultation</span><i></i><b class="v">₹600</b></p><p class="mi"><span>Back or neck session</span><i></i><b class="v">₹700</b></p><p class="mi"><span>Knee or joint session</span><i></i><b class="v">₹700</b></p><p class="mi"><span>Sports injury session</span><i></i><b class="v">₹800</b></p><p class="mi"><span>Dry needling</span><i></i><b class="v">₹900</b></p><p class="mi"><span>Kinesio taping</span><i></i><b class="v">₹400</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "MoveWell Physio Clinic", "wa": "919000000000", "where": "C 2B, Pankha Road, Janakpuri, New Delhi 110058", "services": [["Back and neck pain", "₹700 / session"], ["Knee and joint pain", "₹700 / session"], ["Sports injuries", "₹800 / session"], ["Post surgery rehab", "₹750 / session"], ["Stroke and neuro rehab", "₹900 / session"], ["Home visit physio", "₹1,200 / visit"]], "prefix": "MW", "title": "Book a session", "sub": "First visit includes a full check and a plan. Pick a time.", "svcLabel": "What is troubling you", "slots": {"step": 60, "dur": 45}, "cta": "Book session", "extras": [{"id": "where", "label": "Where", "type": "select", "req": true, "ph": "Pick one", "options": ["At the clinic", "Home visit"]}], "notesPh": "Where is the pain, and since when", "notesLabel": "Tell us about the pain", "done": "Wear loose, comfy clothes. Bring any X ray or MRI reports you have."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/physio.js'; boot(build);</script>

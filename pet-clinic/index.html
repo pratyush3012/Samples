@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#2c1e10;--ink-2:#7c7267;--paper:#fffaf4;--line:#e1dbd4;--butter:#fbf2e0;--sky:#aeaba7;--blush:#b6cec0;--mint:#f4ccb6;--st1:#ffffff;--st2:#f9f3ed;--st3:#eee8e2;--st4:#e4ddd6;--halo:63, 125, 90;--on-dark:#fff8f0;--on-dark-2:#aa9f94;--deep:#130f0b;--w0bg:#f5dcae;--w0fg:#2c1e10;--w1bg:#3f7d5a;--w1fg:#f4f1e6;--w2bg:#e27a3f;--w2fg:#fff3e6;--w3bg:#2b2118;--w3fg:#f5ebdc;}@font-face{font-family:'Baloo 2';src:url('../assets/fonts/baloo-2-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}:root{--serif:'Baloo 2',Georgia,serif}h1,h2{font-weight:640!important;letter-spacing:-0.01em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:560!important}h1 em,h2 em,.hcopy h2 em,.word em{font-style:normal;font-weight:380;opacity:.92}@media (min-width:900px){.hcopy h1{font-size:clamp(46px,5.2vw,80px)}}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[[9, 21], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21], [9, 21]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>P</span><span>a</span><span>w</span><span>C</span><span>a</span><span>r</span><span>e</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M8 9a2 2 0 100-4 2 2 0 000 4zM16 9a2 2 0 100-4 2 2 0 000 4zM5 13a2 2 0 100-4 2 2 0 000 4zM19 13a2 2 0 100-4 2 2 0 000 4zM12 20c-3 0-5-2-5-4s2-4 5-4 5 2 5 4-2 4-5 4z"/></svg><p class="pre-word"><span>P</span><span>a</span><span>w</span><span>C</span><span>a</span><span>r</span><span>e</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>PAWS</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">PawCare, Dwarka Sector 12</p>
+      <div class="hr-box">
+        <p class="kick">PawCare, Dwarka Sector 12</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Pick a time of day"><span class="hr-s"></span></label>
+      </div>
       <ul><li>Check ups</li><li>Vaccinations</li><li>Surgery</li><li>Grooming</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan it</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#3f7d5a;--cfg:#f4f1e6;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Book" aria-label="Book Consultation and check up"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Consultation and check up</h3><p>Head to tail exam with a senior vet.</p><div class="row2"><span>20 minutes</span><b class="">₹400</b></div></article><article class="rc" style="--cbg:#e27a3f;--cfg:#fff3e6;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Book" aria-label="Book Vaccinations"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Vaccinations</h3><p>Puppy, kitten and yearly boosters with reminders.</p><div class="row2"><span>Full schedule</span><b class="">from ₹600</b></div></article><article class="rc" style="--cbg:#2b2118;--cfg:#f5ebdc;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Book" aria-label="Book Surgery and spaying"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Surgery and spaying</h3><p>Modern OT with gas anaesthesia and monitoring.</p><div class="row2"><span>Same day</span><b class="">from ₹5,000</b></div></article><article class="rc" style="--cbg:#f5dcae;--cfg:#2c1e10;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Book" aria-label="Book Grooming and bath"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Grooming and bath</h3><p>Bath, trim, nail cut and ear cleaning.</p><div class="row2"><span>90 minutes</span><b class="">from ₹899</b></div></article><article class="rc" style="--cbg:#3f7d5a;--cfg:#f4f1e6;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Book" aria-label="Book Dental cleaning"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Dental cleaning</h3><p>Scaling and polish under safe sedation.</p><div class="row2"><span>1 hour</span><b class="">from ₹2,500</b></div></article><article class="rc" style="--cbg:#e27a3f;--cfg:#fff3e6;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Book" aria-label="Book Emergency care"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Emergency care</h3><p>Accidents, poisoning and breathing trouble.</p><div class="row2"><span>24x7</span><b class="t">call now</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="Check ups, Vaccinations, Surgery, Grooming, Dental care, Emergency 24x7">
+  <div class="tn-pin">
+    <p class="kick tn-k">What we do</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">Check ups</p><p class="tn-w" style="--i:1">Vaccinations</p><p class="tn-w" style="--i:2">Surgery</p><p class="tn-w" style="--i:3">Grooming</p><p class="tn-w" style="--i:4">Dental care</p><p class="tn-w" style="--i:5">Emergency 24x7</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>Fair prices for</span></span><span class="ln"><span><em>every visit.</em></span></span></h2>
     <p data-r>Starting prices. The vet always confirms costs before any treatment.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>Care and surgery</h3><p class="mi"><span>Bath and grooming</span><i></i><b class="v">₹899</b></p><p class="mi"><span>Full grooming</span><i></i><b class="v">₹1,499</b></p><p class="mi"><span>Dental cleaning</span><i></i><b class="v">₹2,500</b></p><p class="mi"><span>Spaying, cat</span><i></i><b class="v">₹5,000</b></p><p class="mi"><span>Spaying, dog</span><i></i><b class="v">₹7,500</b></p><p class="mi"><span>Home visit</span><i></i><b class="v">₹800</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M8 9a2 2 0 100-4 2 2 0 000 4zM16 9a2 2 0 100-4 2 2 0 000 4zM5 13a2 2 0 100-4 2 2 0 000 4zM19 13a2 2 0 100-4 2 2 0 000 4zM12 20c-3 0-5-2-5-4s2-4 5-4 5 2 5 4-2 4-5 4z"/></svg></span><b>PawCare</b><em>Price list</em><small>Scroll to open</small></div><div class="bk-b"><div class="menu-col"><h3>Clinic</h3><p class="mi"><span>Consultation</span><i></i><b class="v">₹400</b></p><p class="mi"><span>Puppy vaccine, each</span><i></i><b class="v">₹600</b></p><p class="mi"><span>Anti rabies vaccine</span><i></i><b class="v">₹450</b></p><p class="mi"><span>Deworming</span><i></i><b class="v">₹300</b></p><p class="mi"><span>Blood test, basic</span><i></i><b class="v">₹900</b></p><p class="mi"><span>X ray</span><i></i><b class="v">₹1,200</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Clinic</h3><p class="mi"><span>Consultation</span><i></i><b class="v">₹400</b></p><p class="mi"><span>Puppy vaccine, each</span><i></i><b class="v">₹600</b></p><p class="mi"><span>Anti rabies vaccine</span><i></i><b class="v">₹450</b></p><p class="mi"><span>Deworming</span><i></i><b class="v">₹300</b></p><p class="mi"><span>Blood test, basic</span><i></i><b class="v">₹900</b></p><p class="mi"><span>X ray</span><i></i><b class="v">₹1,200</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "PawCare Pet Clinic", "wa": "919000000000", "where": "Shop 9, Pocket 6 Market, Dwarka Sector 12, New Delhi 110078", "services": [["Consultation and check up", "₹400"], ["Vaccinations", "from ₹600"], ["Surgery and spaying", "from ₹5,000"], ["Grooming and bath", "from ₹899"], ["Dental cleaning", "from ₹2,500"], ["Emergency care", "Call us now"]], "prefix": "PC", "title": "Book a vet visit", "sub": "Pick a time and tell us a little about your pet.", "svcLabel": "What is the visit for", "slots": {"step": 30, "dur": 30}, "cta": "Book visit", "extras": [{"id": "pet", "label": "Pet name", "type": "text", "req": true, "ph": "Bruno"}, {"id": "kind", "label": "Pet type", "type": "select", "req": true, "ph": "Pick one", "options": ["Dog", "Cat", "Bird", "Rabbit", "Other"]}], "notesPh": "Age, what is wrong, last vaccine date", "notesLabel": "About your pet", "done": "Bring old vaccine cards if you have them. In an emergency, call us right away."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/pet.js'; boot(build);</script>

@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#24170a;--ink-2:#756c62;--paper:#f9f8f2;--line:#dbd8d2;--butter:#faf5ea;--sky:#f4deb4;--blush:#d3aeac;--mint:#b0c0b5;--st1:#ffffff;--st2:#f3f1eb;--st3:#e8e6df;--st4:#dddbd4;--halo:138, 43, 36;--on-dark:#f7f5ee;--on-dark-2:#c8a196;--deep:#3e1310;--w0bg:#f2e4c9;--w0fg:#2a1a10;--w1bg:#8a2b24;--w1fg:#fbece2;--w2bg:#2f5a3c;--w2fg:#f2efe2;--w3bg:#e3a83a;--w3fg:#24170a;}@font-face{font-family:'Playfair Display';src:url('../assets/fonts/playfair-display-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}@font-face{font-family:'Playfair Display';src:url('../assets/fonts/playfair-display-latin-wght-italic.woff2') format('woff2');font-weight:200 900;font-style:italic;font-display:swap}:root{--serif:'Playfair Display',Georgia,serif}h1,h2{font-weight:520!important;letter-spacing:-0.015em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:420!important}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[null, [8, 14], [8, 14], [8, 14], [8, 14], [8, 14], [8, 14]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>G</span><span>y</span><span>a</span><span>n</span><span> </span><span>B</span><span>h</span><span>a</span><span>r</span><span>t</span><span>i</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-6h4v6M12 4v-1"/></svg><p class="pre-word"><span>G</span><span>y</span><span>a</span><span>n</span><span> </span><span>B</span><span>h</span><span>a</span><span>r</span><span>t</span><span>i</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>LEARN</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">Gyan Bharti, Najafgarh</p>
+      <div class="hr-box">
+        <p class="kick">Gyan Bharti, Najafgarh</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Pick a time of day"><span class="hr-s"></span></label>
+      </div>
       <ul><li>Nursery to class 12</li><li>Science and commerce</li><li>Smart classes</li><li>Sports</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan it</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#8a2b24;--cfg:#fbece2;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Book" aria-label="Book Pre primary"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Pre primary</h3><p>Nursery and KG with play based learning.</p><div class="row2"><span>Ages 3 to 5</span><b class="">₹3,200/mo</b></div></article><article class="rc" style="--cbg:#2f5a3c;--cfg:#f2efe2;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Book" aria-label="Book Primary"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Primary</h3><p>Classes 1 to 5. Strong reading, maths and values.</p><div class="row2"><span>Small sections</span><b class="">₹3,600/mo</b></div></article><article class="rc" style="--cbg:#e3a83a;--cfg:#24170a;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Book" aria-label="Book Middle school"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Middle school</h3><p>Classes 6 to 8. Labs, projects and sports.</p><div class="row2"><span>Labs and clubs</span><b class="">₹4,000/mo</b></div></article><article class="rc" style="--cbg:#f2e4c9;--cfg:#2a1a10;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Book" aria-label="Book Secondary"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Secondary</h3><p>Classes 9 and 10 with board preparation.</p><div class="row2"><span>Extra classes</span><b class="">₹4,400/mo</b></div></article><article class="rc" style="--cbg:#8a2b24;--cfg:#fbece2;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Book" aria-label="Book Senior secondary"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Senior secondary</h3><p>Science, commerce and humanities.</p><div class="row2"><span>Classes 11 and 12</span><b class="">₹4,900/mo</b></div></article><article class="rc" style="--cbg:#2f5a3c;--cfg:#f2efe2;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Book" aria-label="Book Transport"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Transport</h3><p>GPS tracked buses with a female attendant.</p><div class="row2"><span>All routes</span><b class="">from ₹1,500/mo</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="Nursery to class 12, Science and commerce, Smart classes, Sports, Music and dance, School transport">
+  <div class="tn-pin">
+    <p class="kick tn-k">What we do</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">Nursery to class 12</p><p class="tn-w" style="--i:1">Science and commerce</p><p class="tn-w" style="--i:2">Smart classes</p><p class="tn-w" style="--i:3">Sports</p><p class="tn-w" style="--i:4">Music and dance</p><p class="tn-w" style="--i:5">School transport</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>Fee structure,</span></span><span class="ln"><span><em>shared openly.</em></span></span></h2>
     <p data-r>Monthly tuition. Annual charges cover books, activities and exams.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>One time and yearly</h3><p class="mi"><span>Registration</span><i></i><b class="v">₹1,000</b></p><p class="mi"><span>Admission fee</span><i></i><b class="v">₹15,000</b></p><p class="mi"><span>Annual charges</span><i></i><b class="v">₹9,000</b></p><p class="mi"><span>Uniform set</span><i></i><b class="v">₹2,500</b></p><p class="mi"><span>Books</span><i></i><b class="v t">at actual cost</b></p><p class="mi"><span>Sibling discount</span><i></i><b class="v">10%</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-6h4v6M12 4v-1"/></svg></span><b>Gyan Bharti</b><em>Price list</em><small>Scroll to open</small></div><div class="bk-b"><div class="menu-col"><h3>Monthly tuition</h3><p class="mi"><span>Nursery and KG</span><i></i><b class="v">₹3,200</b></p><p class="mi"><span>Classes 1 to 5</span><i></i><b class="v">₹3,600</b></p><p class="mi"><span>Classes 6 to 8</span><i></i><b class="v">₹4,000</b></p><p class="mi"><span>Classes 9 and 10</span><i></i><b class="v">₹4,400</b></p><p class="mi"><span>Classes 11 and 12</span><i></i><b class="v">₹4,900</b></p><p class="mi"><span>Transport</span><i></i><b class="v">from ₹1,500</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Monthly tuition</h3><p class="mi"><span>Nursery and KG</span><i></i><b class="v">₹3,200</b></p><p class="mi"><span>Classes 1 to 5</span><i></i><b class="v">₹3,600</b></p><p class="mi"><span>Classes 6 to 8</span><i></i><b class="v">₹4,000</b></p><p class="mi"><span>Classes 9 and 10</span><i></i><b class="v">₹4,400</b></p><p class="mi"><span>Classes 11 and 12</span><i></i><b class="v">₹4,900</b></p><p class="mi"><span>Transport</span><i></i><b class="v">from ₹1,500</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Gyan Bharti Public School", "wa": "919000000000", "where": "Sector 2, Dichaon Road, Najafgarh, New Delhi 110043", "services": [["Pre primary", "₹3,200/mo"], ["Primary", "₹3,600/mo"], ["Middle school", "₹4,000/mo"], ["Secondary", "₹4,400/mo"], ["Senior secondary", "₹4,900/mo"], ["Transport", "from ₹1,500/mo"]], "prefix": "GB", "title": "Book a campus visit", "sub": "See classrooms and labs, and meet the admission team.", "svcLabel": "Admission for", "slots": {"step": 60, "dur": 60}, "cta": "Book visit", "extras": [{"id": "cls", "label": "Class", "type": "select", "req": true, "ph": "Pick class", "options": ["Nursery", "KG", "Class 1 to 5", "Class 6 to 8", "Class 9", "Class 11"]}], "notesPh": "Child name, current school and any questions", "notesLabel": "About the student", "done": "Please bring the latest report card and a birth certificate copy."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/school.js'; boot(build);</script>

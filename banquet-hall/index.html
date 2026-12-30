@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#1e1410;--ink-2:#736a64;--paper:#fdf5ee;--line:#ded6cf;--butter:#faf3e7;--sky:#aaa6a4;--blush:#ccaaac;--mint:#efdcbb;--st1:#ffffff;--st2:#f6eee7;--st3:#ebe3dc;--st4:#e0d8d1;--halo:122, 31, 36;--on-dark:#fdf2e8;--on-dark-2:#a39489;--deep:#0d0907;--w0bg:#f1e0c0;--w0fg:#3a1d10;--w1bg:#7a1f24;--w1fg:#fbe9d9;--w2bg:#d4a24c;--w2fg:#2a1806;--w3bg:#1e1410;--w3fg:#f6e7cf;}@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/cormorant-garamond-latin-wght-italic.woff2') format('woff2');font-weight:200 900;font-style:italic;font-display:swap}:root{--serif:'Cormorant Garamond',Georgia,serif}h1,h2{font-weight:560!important;letter-spacing:-0.01em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:600!important}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[[10, 20], [10, 20], [10, 20], [10, 20], [10, 20], [10, 20], [10, 20]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>S</span><span>h</span><span>u</span><span>b</span><span>h</span><span> </span><span>U</span><span>t</span><span>s</span><span>a</span><span>v</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M18 20V10M4 10h16M5 10l7-6 7 6M10 20v-5h4v5"/></svg><p class="pre-word"><span>S</span><span>h</span><span>u</span><span>b</span><span>h</span><span> </span><span>U</span><span>t</span><span>s</span><span>a</span><span>v</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>SHUBH</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">Shubh Utsav, Najafgarh</p>
+      <div class="hr-box">
+        <p class="kick">Shubh Utsav, Najafgarh</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Pick a time of day"><span class="hr-s"></span></label>
+      </div>
       <ul><li>Weddings</li><li>Receptions</li><li>Engagements</li><li>Mehendi and sangeet</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan it</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#7a1f24;--cfg:#fbe9d9;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Check" aria-label="Book Grand Hall"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Grand Hall</h3><p>Fully AC hall with stage, LED wall and bridal entry.</p><div class="row2"><span>400 seating, 800 floating</span><b class="">from ₹1,100</b></div></article><article class="rc" style="--cbg:#d4a24c;--cfg:#2a1806;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Check" aria-label="Book Lawn"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Lawn</h3><p>Open lawn for pheras, mehendi and evening receptions.</p><div class="row2"><span>Up to 1,000 guests</span><b class="">from ₹1,050</b></div></article><article class="rc" style="--cbg:#1e1410;--cfg:#f6e7cf;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Check" aria-label="Book Crystal Hall"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Crystal Hall</h3><p>Smaller AC hall for engagements and roka.</p><div class="row2"><span>120 seating, 200 floating</span><b class="">from ₹950</b></div></article><article class="rc" style="--cbg:#f1e0c0;--cfg:#3a1d10;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Check" aria-label="Book Mehendi and sangeet"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Mehendi and sangeet</h3><p>Colourful setup, dhol, DJ and live counters.</p><div class="row2"><span>Day or evening</span><b class="">from ₹850</b></div></article><article class="rc" style="--cbg:#7a1f24;--cfg:#fbe9d9;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Check" aria-label="Book Birthday and kitty parties"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Birthday and kitty parties</h3><p>Theme decor, cake table and kids games.</p><div class="row2"><span>50 to 150 guests</span><b class="">from ₹750</b></div></article><article class="rc" style="--cbg:#d4a24c;--cfg:#2a1806;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Check" aria-label="Book Corporate events"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Corporate events</h3><p>Projector, sound and working lunch menus.</p><div class="row2"><span>Up to 300 guests</span><b class="">from ₹800</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="Weddings, Receptions, Engagements, Mehendi and sangeet, Birthdays, Corporate events">
+  <div class="tn-pin">
+    <p class="kick tn-k">What we do</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">Weddings</p><p class="tn-w" style="--i:1">Receptions</p><p class="tn-w" style="--i:2">Engagements</p><p class="tn-w" style="--i:3">Mehendi and sangeet</p><p class="tn-w" style="--i:4">Birthdays</p><p class="tn-w" style="--i:5">Corporate events</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>Packages,</span></span><span class="ln"><span><em>in plain numbers.</em></span></span></h2>
     <p data-r>Per plate prices, taxes extra. Every package includes the hall, basic decor and service staff.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>Non veg and extras</h3><p class="mi"><span>Non veg Silver</span><i></i><b class="v">₹1,300</b></p><p class="mi"><span>Non veg Gold</span><i></i><b class="v">₹1,550</b></p><p class="mi"><span>Premium decor</span><i></i><b class="v">from ₹40,000</b></p><p class="mi"><span>DJ and dance floor</span><i></i><b class="v">₹25,000</b></p><p class="mi"><span>Live counters, each</span><i></i><b class="v">₹8,000</b></p><p class="mi"><span>Extra room, per night</span><i></i><b class="v">₹3,500</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M18 20V10M4 10h16M5 10l7-6 7 6M10 20v-5h4v5"/></svg></span><b>Shubh Utsav</b><em>Price list</em><small>Scroll to open</small></div><div class="bk-b"><div class="menu-col"><h3>Veg menus</h3><p class="mi"><span>Silver, 18 dishes</span><i></i><b class="v">₹1,100</b></p><p class="mi"><span>Gold, 24 dishes</span><i></i><b class="v">₹1,350</b></p><p class="mi"><span>Royal, 30 dishes</span><i></i><b class="v">₹1,650</b></p><p class="mi"><span>Hi tea, evening</span><i></i><b class="v">₹550</b></p><p class="mi"><span>Mehendi lunch</span><i></i><b class="v">₹850</b></p><p class="mi"><span>Kids plate</span><i></i><b class="v">₹600</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Veg menus</h3><p class="mi"><span>Silver, 18 dishes</span><i></i><b class="v">₹1,100</b></p><p class="mi"><span>Gold, 24 dishes</span><i></i><b class="v">₹1,350</b></p><p class="mi"><span>Royal, 30 dishes</span><i></i><b class="v">₹1,650</b></p><p class="mi"><span>Hi tea, evening</span><i></i><b class="v">₹550</b></p><p class="mi"><span>Mehendi lunch</span><i></i><b class="v">₹850</b></p><p class="mi"><span>Kids plate</span><i></i><b class="v">₹600</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Shubh Utsav Banquets", "wa": "919000000000", "where": "Main Najafgarh Road, near Dichaon Kalan, Najafgarh, New Delhi 110043", "services": [["Grand Hall", "from ₹1,100"], ["Lawn", "from ₹1,050"], ["Crystal Hall", "from ₹950"], ["Mehendi and sangeet", "from ₹850"], ["Birthday and kitty parties", "from ₹750"], ["Corporate events", "from ₹800"]], "prefix": "SU", "title": "Check your date", "sub": "See which dates are free and hold one while you plan a visit.", "svcLabel": "Which space", "picker": "month", "days": 270, "lead": 2, "shifts": [["Lunch", "12 PM to 4 PM", 12, 16], ["Dinner", "7 PM to 11 PM", 19, 23]], "dateLabel": "Pick your function date", "timeLabel": "Lunch or dinner", "cta": "Hold this date", "extras": [{"id": "fn", "label": "Function", "type": "select", "req": true, "ph": "Pick one", "options": ["Wedding", "Reception", "Engagement", "Mehendi or sangeet", "Birthday", "Corporate event", "Other"]}, {"id": "guests", "label": "Guests", "type": "select", "req": true, "ph": "Pick a range", "options": ["Under 100", "100 to 300", "300 to 500", "500 to 800", "800 plus"]}], "notesPh": "Veg or non veg, decor theme, rooms needed", "notesLabel": "Anything else", "done": "Our manager will call you to plan a hall visit. We hold the date for 48 hours."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/banquet.js'; boot(build);</script>

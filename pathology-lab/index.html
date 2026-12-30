@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#22190a;--ink-2:#736f65;--paper:#f7fbf9;--line:#d9dbd8;--butter:#f5f9f6;--sky:#faeecc;--blush:#f1bfb6;--mint:#a9bab6;--st1:#ffffff;--st2:#f1f4f2;--st3:#e6e9e6;--st4:#dbdeda;--halo:217, 87, 62;--on-dark:#f5faf7;--on-dark-2:#9ab1a9;--deep:#0d211c;--w0bg:#e5eee6;--w0fg:#12302a;--w1bg:#d9573e;--w1fg:#fff1ea;--w2bg:#1d4a3e;--w2fg:#eef6f1;--w3bg:#f1d27a;--w3fg:#22190a;}@font-face{font-family:'Manrope';src:url('../assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}:root{--serif:'Manrope',Georgia,serif}h1,h2{font-weight:640!important;letter-spacing:-0.035em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:560!important}h1 em,h2 em,.hcopy h2 em,.word em{font-style:normal;font-weight:380;opacity:.92}@media (min-width:900px){.hcopy h1{font-size:clamp(48px,5.6vw,86px)}}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[[7, 14], [6, 21], [6, 21], [6, 21], [6, 21], [6, 21], [6, 21]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>C</span><span>l</span><span>e</span><span>a</span><span>r</span><span>T</span><span>e</span><span>s</span><span>t</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7 15h10"/></svg><p class="pre-word"><span>C</span><span>l</span><span>e</span><span>a</span><span>r</span><span>T</span><span>e</span><span>s</span><span>t</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>TEST</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">ClearTest, Janakpuri</p>
+      <div class="hr-box">
+        <p class="kick">ClearTest, Janakpuri</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Pick a time of day"><span class="hr-s"></span></label>
+      </div>
       <ul><li>Blood tests</li><li>Thyroid</li><li>Diabetes</li><li>Vitamin D and B12</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan it</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#d9573e;--cfg:#fff1ea;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Book" aria-label="Book Complete blood count"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Complete blood count</h3><p>A basic check of blood cells and haemoglobin.</p><div class="row2"><span>Same day</span><b class="">₹299</b></div></article><article class="rc" style="--cbg:#1d4a3e;--cfg:#eef6f1;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Book" aria-label="Book Thyroid profile"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Thyroid profile</h3><p>T3, T4 and TSH in one test.</p><div class="row2"><span>Same day</span><b class="">₹499</b></div></article><article class="rc" style="--cbg:#f1d27a;--cfg:#22190a;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Book" aria-label="Book Diabetes check"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Diabetes check</h3><p>Fasting sugar and HbA1c together.</p><div class="row2"><span>Same day</span><b class="">₹549</b></div></article><article class="rc" style="--cbg:#e5eee6;--cfg:#12302a;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Book" aria-label="Book Vitamin D and B12"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Vitamin D and B12</h3><p>Two of the most common deficiencies.</p><div class="row2"><span>Next day</span><b class="">₹1,199</b></div></article><article class="rc" style="--cbg:#d9573e;--cfg:#fff1ea;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Book" aria-label="Book Lipid profile"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Lipid profile</h3><p>Cholesterol and heart related values.</p><div class="row2"><span>Same day</span><b class="">₹499</b></div></article><article class="rc" style="--cbg:#1d4a3e;--cfg:#eef6f1;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Book" aria-label="Book Full body package"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Full body package</h3><p>Over 70 tests in one visit.</p><div class="row2"><span>Same day</span><b class="">₹1,299</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="Blood tests, Thyroid, Diabetes, Vitamin D and B12, Full body packages, Home collection">
+  <div class="tn-pin">
+    <p class="kick tn-k">What we do</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">Blood tests</p><p class="tn-w" style="--i:1">Thyroid</p><p class="tn-w" style="--i:2">Diabetes</p><p class="tn-w" style="--i:3">Vitamin D and B12</p><p class="tn-w" style="--i:4">Full body packages</p><p class="tn-w" style="--i:5">Home collection</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>Fair prices,</span></span><span class="ln"><span><em>no hidden charges.</em></span></span></h2>
     <p data-r>Home collection free above ₹500. Pay by UPI, card or cash.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>Packages</h3><p class="mi"><span>Basic health</span><i></i><b class="v">₹799</b></p><p class="mi"><span>Full body</span><i></i><b class="v">₹1,299</b></p><p class="mi"><span>Women health</span><i></i><b class="v">₹1,599</b></p><p class="mi"><span>Senior citizen</span><i></i><b class="v">₹1,799</b></p><p class="mi"><span>Diabetes care</span><i></i><b class="v">₹999</b></p><p class="mi"><span>Heart check</span><i></i><b class="v">₹1,499</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7 15h10"/></svg></span><b>ClearTest</b><em>Price list</em><small>Scroll to open</small></div><div class="bk-b"><div class="menu-col"><h3>Single tests</h3><p class="mi"><span>CBC</span><i></i><b class="v">₹299</b></p><p class="mi"><span>Thyroid profile</span><i></i><b class="v">₹499</b></p><p class="mi"><span>HbA1c</span><i></i><b class="v">₹399</b></p><p class="mi"><span>Lipid profile</span><i></i><b class="v">₹499</b></p><p class="mi"><span>Vitamin D</span><i></i><b class="v">₹899</b></p><p class="mi"><span>Urine routine</span><i></i><b class="v">₹149</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Single tests</h3><p class="mi"><span>CBC</span><i></i><b class="v">₹299</b></p><p class="mi"><span>Thyroid profile</span><i></i><b class="v">₹499</b></p><p class="mi"><span>HbA1c</span><i></i><b class="v">₹399</b></p><p class="mi"><span>Lipid profile</span><i></i><b class="v">₹499</b></p><p class="mi"><span>Vitamin D</span><i></i><b class="v">₹899</b></p><p class="mi"><span>Urine routine</span><i></i><b class="v">₹149</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "ClearTest Diagnostics", "wa": "919000000000", "where": "A 3, District Centre, Janakpuri, New Delhi 110058", "services": [["Complete blood count", "₹299"], ["Thyroid profile", "₹499"], ["Diabetes check", "₹549"], ["Vitamin D and B12", "₹1,199"], ["Lipid profile", "₹499"], ["Full body package", "₹1,299"]], "prefix": "CT", "title": "Book a home test", "sub": "Pick a time and we come to you. Morning slots for fasting tests.", "svcLabel": "Which test", "slots": {"step": 30, "dur": 30}, "cta": "Book test", "busy": 25, "extras": [{"id": "where", "label": "Where", "type": "select", "req": true, "ph": "Pick one", "options": ["Home collection", "Visit the lab"]}, {"id": "people", "label": "How many people", "type": "select", "ph": "Pick number", "options": ["1 person", "2 people", "3 people", "4 or more"]}], "notesPh": "Full address for home visit, or any test name from the doctor slip", "notesLabel": "Address and notes", "done": "Stay fasting for 10 to 12 hours if your test needs it. Water is fine."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/lab.js'; boot(build);</script>

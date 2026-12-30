@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#24180a;--ink-2:#746e64;--paper:#f7faf6;--line:#d9dad5;--butter:#f7f8f4;--sky:#aeaaa7;--blush:#aabbb4;--mint:#f3dcb5;--st1:#ffffff;--st2:#f1f3ef;--st3:#e6e8e3;--st4:#dcddd7;--halo:31, 77, 58;--on-dark:#f5f8f2;--on-dark-2:#a09e96;--deep:#130e0b;--w0bg:#ebece3;--w0fg:#1c2a22;--w1bg:#1f4d3a;--w1fg:#eef3ea;--w2bg:#e0a23c;--w2fg:#24180a;--w3bg:#2a1f18;--w3fg:#f1e9dc;}@font-face{font-family:'Manrope';src:url('../assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}:root{--serif:'Manrope',Georgia,serif}h1,h2{font-weight:640!important;letter-spacing:-0.035em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:560!important}h1 em,h2 em,.hcopy h2 em,.word em{font-style:normal;font-weight:380;opacity:.92}@media (min-width:900px){.hcopy h1{font-size:clamp(48px,5.6vw,86px)}}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[null, [10, 19], [10, 19], [10, 19], [10, 19], [10, 19], [10, 19]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>M</span><span>e</span><span>h</span><span>t</span><span>a</span><span> </span><span>&amp;</span><span> </span><span>C</span><span>o</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><p class="pre-word"><span>M</span><span>e</span><span>h</span><span>t</span><span>a</span><span> </span><span>&amp;</span><span> </span><span>C</span><span>o</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>TAX</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">Mehta &amp; Co, Janakpuri</p>
+      <div class="hr-box">
+        <p class="kick">Mehta &amp; Co, Janakpuri</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Pick a time of day"><span class="hr-s"></span></label>
+      </div>
       <ul><li>Income tax returns</li><li>GST filing</li><li>Company registration</li><li>Accounting</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan it</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#1f4d3a;--cfg:#eef3ea;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Book" aria-label="Book Income tax return"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Income tax return</h3><p>Salaried, pension, rent and capital gains.</p><div class="row2"><span>Every year</span><b class="">from ₹999</b></div></article><article class="rc" style="--cbg:#e0a23c;--cfg:#24180a;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Book" aria-label="Book GST filing"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>GST filing</h3><p>Monthly or quarterly returns on time.</p><div class="row2"><span>Monthly</span><b class="">from ₹1,500/mo</b></div></article><article class="rc" style="--cbg:#2a1f18;--cfg:#f1e9dc;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Book" aria-label="Book Company registration"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Company registration</h3><p>Name approval to certificate, all handled.</p><div class="row2"><span>10 to 15 days</span><b class="">from ₹9,999</b></div></article><article class="rc" style="--cbg:#ebece3;--cfg:#1c2a22;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Book" aria-label="Book Accounting and bookkeeping"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Accounting and bookkeeping</h3><p>Tally or Zoho books kept up to date.</p><div class="row2"><span>Monthly</span><b class="">from ₹3,000/mo</b></div></article><article class="rc" style="--cbg:#1f4d3a;--cfg:#eef3ea;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Book" aria-label="Book TDS returns"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>TDS returns</h3><p>Quarterly filing and certificates.</p><div class="row2"><span>Quarterly</span><b class="">from ₹1,500</b></div></article><article class="rc" style="--cbg:#e0a23c;--cfg:#24180a;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Book" aria-label="Book Tax notice reply"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Tax notice reply</h3><p>We read the notice and prepare the reply.</p><div class="row2"><span>As needed</span><b class="t">on review</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="Income tax returns, GST filing, Company registration, Accounting, TDS returns, Tax notices">
+  <div class="tn-pin">
+    <p class="kick tn-k">What we do</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">Income tax returns</p><p class="tn-w" style="--i:1">GST filing</p><p class="tn-w" style="--i:2">Company registration</p><p class="tn-w" style="--i:3">Accounting</p><p class="tn-w" style="--i:4">TDS returns</p><p class="tn-w" style="--i:5">Tax notices</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>Fixed fees,</span></span><span class="ln"><span><em>told before we start.</em></span></span></h2>
     <p data-r>Starting fees. GST extra as applicable.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>Businesses</h3><p class="mi"><span>GST registration</span><i></i><b class="v">₹2,000</b></p><p class="mi"><span>GST filing</span><i></i><b class="v">₹1,500/mo</b></p><p class="mi"><span>Company registration</span><i></i><b class="v">₹9,999</b></p><p class="mi"><span>LLP registration</span><i></i><b class="v">₹7,999</b></p><p class="mi"><span>Bookkeeping</span><i></i><b class="v">₹3,000/mo</b></p><p class="mi"><span>TDS return</span><i></i><b class="v">₹1,500</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg></span><b>Mehta &amp; Co</b><em>Price list</em><small>Scroll to open</small></div><div class="bk-b"><div class="menu-col"><h3>Individuals</h3><p class="mi"><span>Salaried ITR</span><i></i><b class="v">₹999</b></p><p class="mi"><span>ITR with rent income</span><i></i><b class="v">₹1,499</b></p><p class="mi"><span>ITR with capital gains</span><i></i><b class="v">₹2,499</b></p><p class="mi"><span>Business ITR</span><i></i><b class="v">₹3,499</b></p><p class="mi"><span>Tax planning call</span><i></i><b class="v">₹1,000</b></p><p class="mi"><span>Notice reply</span><i></i><b class="v t">on review</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Individuals</h3><p class="mi"><span>Salaried ITR</span><i></i><b class="v">₹999</b></p><p class="mi"><span>ITR with rent income</span><i></i><b class="v">₹1,499</b></p><p class="mi"><span>ITR with capital gains</span><i></i><b class="v">₹2,499</b></p><p class="mi"><span>Business ITR</span><i></i><b class="v">₹3,499</b></p><p class="mi"><span>Tax planning call</span><i></i><b class="v">₹1,000</b></p><p class="mi"><span>Notice reply</span><i></i><b class="v t">on review</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Mehta and Associates", "wa": "919000000000", "where": "C 4, Community Centre, Janakpuri, New Delhi 110058", "services": [["Income tax return", "from ₹999"], ["GST filing", "from ₹1,500/mo"], ["Company registration", "from ₹9,999"], ["Accounting and bookkeeping", "from ₹3,000/mo"], ["TDS returns", "from ₹1,500"], ["Tax notice reply", "on review"]], "prefix": "MA", "title": "Book a free call", "sub": "A 15 minute call to understand your need and give you a fixed quote.", "svcLabel": "What do you need help with", "slots": {"step": 30, "dur": 15}, "cta": "Book call", "extras": [{"id": "who", "label": "You are", "type": "select", "req": true, "ph": "Pick one", "options": ["Salaried", "Shop or business owner", "Freelancer", "Company or startup"]}], "notesPh": "Due date, notice received, or anything urgent", "notesLabel": "Details", "done": "We will call you at the chosen time. Keep your PAN handy."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/ca.js'; boot(build);</script>

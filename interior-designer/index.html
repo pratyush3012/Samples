@@ -13,12 +13,13 @@
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
+<link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#2a1e0c;--ink-2:#797164;--paper:#faf9f4;--line:#dddad4;--butter:#f7f4ee;--sky:#f6ead4;--blush:#dcbcaf;--mint:#bec6bb;--st1:#ffffff;--st2:#f4f2ed;--st3:#e9e7e1;--st4:#dfddd6;--halo:164, 80, 44;--on-dark:#f8f7f0;--on-dark-2:#d3b19c;--deep:#1d1508;--w0bg:#ebe2d2;--w0fg:#22281f;--w1bg:#a4502c;--w1fg:#fbeee4;--w2bg:#55684d;--w2fg:#f3f1e6;--w3bg:#e7c98f;--w3fg:#2a1e0c;}@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}@font-face{font-family:'Cormorant Garamond';src:url('../assets/fonts/cormorant-garamond-latin-wght-italic.woff2') format('woff2');font-weight:200 900;font-style:italic;font-display:swap}:root{--serif:'Cormorant Garamond',Georgia,serif}h1,h2{font-weight:560!important;letter-spacing:-0.01em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:600!important}</style>
 <script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-hours='[null, [10, 19], [10, 19], [10, 19], [10, 19], [10, 19], [10, 19]]' data-cuts='["img/c0.webp", "img/c1.webp"]'>
 
-<div class="pre" aria-hidden="true"><p class="pre-word"><span>N</span><span>e</span><span>s</span><span>t</span><span> </span><span>&amp;</span><span> </span><span>N</span><span>o</span><span>o</span><span>k</span></p><span class="pre-bar"><i></i></span></div>
+<div class="pre" aria-hidden="true"><svg class="pre-ico" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6M4 12h16"/></svg><p class="pre-word"><span>N</span><span>e</span><span>s</span><span>t</span><span> </span><span>&amp;</span><span> </span><span>N</span><span>o</span><span>o</span><span>k</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
@@ -83,16 +84,20 @@
   <div class="h5-in">
     <p class="giant" aria-hidden="true"><span>NEST</span></p>
     <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-sky" aria-hidden="true"></div>
     <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:84;--r:0" width="640" height="640" fetchpriority="high" decoding="async"></div>
     <div class="h5-cap">
-      <p class="kick">Nest &amp; Nook, Punjabi Bagh</p>
+      <div class="hr-box">
+        <p class="kick">Nest &amp; Nook, Punjabi Bagh</p>
+        <label class="hr"><span class="hr-t" aria-live="polite">12 PM</span><input type="range" min="7" max="23" step="1" value="12" aria-label="Pick a time of day"><span class="hr-s"></span></label>
+      </div>
       <ul><li>Full home interiors</li><li>Modular kitchens</li><li>Wardrobes</li><li>False ceiling</li></ul>
     </div>
   </div>
 </section>
 
 
-<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+<section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
     <div class="pick-head">
       <span class="kick">Plan it</span>
@@ -118,6 +123,15 @@
     </div>
     <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#a4502c;--cfg:#fbeee4;--rot:6deg" data-book="0" role="button" tabindex="0" data-cur="Book" aria-label="Book Full home interiors"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Full home interiors</h3><p>Design, build and handover by one team.</p><div class="row2"><span>45 to 60 days</span><b class="">from ₹4.5 lakh</b></div></article><article class="rc" style="--cbg:#55684d;--cfg:#f3f1e6;--rot:-7deg" data-book="1" role="button" tabindex="0" data-cur="Book" aria-label="Book Modular kitchen"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Modular kitchen</h3><p>Layouts that fit how you cook.</p><div class="row2"><span>30 days</span><b class="">from ₹1.6 lakh</b></div></article><article class="rc" style="--cbg:#e7c98f;--cfg:#2a1e0c;--rot:9deg" data-book="2" role="button" tabindex="0" data-cur="Book" aria-label="Book Wardrobes"><span class="num">03</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Wardrobes</h3><p>Sliding and hinged, floor to ceiling.</p><div class="row2"><span>25 days</span><b class="">from ₹1,400/sq ft</b></div></article><article class="rc" style="--cbg:#ebe2d2;--cfg:#22281f;--rot:-5deg" data-book="3" role="button" tabindex="0" data-cur="Book" aria-label="Book False ceiling and lighting"><span class="num">04</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>False ceiling and lighting</h3><p>Cove lights and simple, clean designs.</p><div class="row2"><span>10 days</span><b class="">from ₹95/sq ft</b></div></article><article class="rc" style="--cbg:#a4502c;--cfg:#fbeee4;--rot:7deg" data-book="4" role="button" tabindex="0" data-cur="Book" aria-label="Book Living room makeover"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Living room makeover</h3><p>TV unit, panelling and decor.</p><div class="row2"><span>20 days</span><b class="">from ₹1.2 lakh</b></div></article><article class="rc" style="--cbg:#55684d;--cfg:#f3f1e6;--rot:-8deg" data-book="5" role="button" tabindex="0" data-cur="Book" aria-label="Book 3D design only"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>3D design only</h3><p>Plans and 3D views you can build with anyone.</p><div class="row2"><span>10 days</span><b class="">from ₹25,000</b></div></article></div>
     <div class="reel-bar"><i></i></div>
+  </div>
+</section>
+
+
+<section class="tunnel" aria-label="Full home interiors, Modular kitchens, Wardrobes, False ceiling, Lighting, Renovation">
+  <div class="tn-pin">
+    <p class="kick tn-k">What we do</p>
+    <div class="tn-stage" aria-hidden="true"><p class="tn-w" style="--i:0">Full home interiors</p><p class="tn-w" style="--i:1">Modular kitchens</p><p class="tn-w" style="--i:2">Wardrobes</p><p class="tn-w" style="--i:3">False ceiling</p><p class="tn-w" style="--i:4">Lighting</p><p class="tn-w" style="--i:5">Renovation</p></div>
+    <div class="tn-bar"><i></i></div>
   </div>
 </section>
 
@@ -165,6 +179,12 @@
   <div class="sec-head">
     <h2 class="split"><span class="ln"><span>A clear price</span></span><span class="ln"><span><em>guide.</em></span></span></h2>
     <p data-r>Starting prices. Your final quote depends on size and materials.</p>
+  </div>
+  <div class="book-wrap" aria-hidden="true">
+    <div class="book">
+      <div class="bk-page bk-r"><div class="menu-col"><h3>By item</h3><p class="mi"><span>Modular kitchen</span><i></i><b class="v">₹1.6 lakh</b></p><p class="mi"><span>Wardrobe</span><i></i><b class="v">₹1,400/sq ft</b></p><p class="mi"><span>TV unit</span><i></i><b class="v">₹45,000</b></p><p class="mi"><span>False ceiling</span><i></i><b class="v">₹95/sq ft</b></p><p class="mi"><span>Wall panelling</span><i></i><b class="v">₹450/sq ft</b></p><p class="mi"><span>Painting</span><i></i><b class="v">₹28/sq ft</b></p></div></div>
+      <div class="bk-cover"><div class="bk-f"><span class="bk-ico"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6M4 12h16"/></svg></span><b>Nest &amp; Nook</b><em>Price list</em><small>Scroll to open</small></div><div class="bk-b"><div class="menu-col"><h3>Full home</h3><p class="mi"><span>1 BHK</span><i></i><b class="v">₹3 lakh</b></p><p class="mi"><span>2 BHK</span><i></i><b class="v">₹4.5 lakh</b></p><p class="mi"><span>3 BHK</span><i></i><b class="v">₹6.5 lakh</b></p><p class="mi"><span>Villa or kothi</span><i></i><b class="v t">on visit</b></p><p class="mi"><span>Renovation</span><i></i><b class="v t">on visit</b></p><p class="mi"><span>3D design only</span><i></i><b class="v">₹25,000</b></p></div></div></div>
+    </div>
   </div>
   <div class="menu">
     <div class="menu-col" data-r><h3>Full home</h3><p class="mi"><span>1 BHK</span><i></i><b class="v">₹3 lakh</b></p><p class="mi"><span>2 BHK</span><i></i><b class="v">₹4.5 lakh</b></p><p class="mi"><span>3 BHK</span><i></i><b class="v">₹6.5 lakh</b></p><p class="mi"><span>Villa or kothi</span><i></i><b class="v t">on visit</b></p><p class="mi"><span>Renovation</span><i></i><b class="v t">on visit</b></p><p class="mi"><span>3D design only</span><i></i><b class="v">₹25,000</b></p></div>
@@ -248,6 +268,7 @@
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/v5/v5.js" defer></script>
+<script src="../assets/v5/fx.js" defer></script>
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Nest and Nook Interiors", "wa": "919000000000", "where": "34, Road 41, West Punjabi Bagh, New Delhi 110026", "services": [["Full home interiors", "from ₹4.5 lakh"], ["Modular kitchen", "from ₹1.6 lakh"], ["Wardrobes", "from ₹1,400/sq ft"], ["False ceiling and lighting", "from ₹95/sq ft"], ["Living room makeover", "from ₹1.2 lakh"], ["3D design only", "from ₹25,000"]], "prefix": "NN", "title": "Book a design consultation", "sub": "At our studio or at your home. Bring a floor plan if you have one.", "svcLabel": "Project type", "slots": {"step": 60, "dur": 60}, "cta": "Book consultation", "extras": [{"id": "home", "label": "Home size", "type": "select", "req": true, "ph": "Pick one", "options": ["1 BHK", "2 BHK", "3 BHK", "4 BHK or villa", "One room only"]}, {"id": "where", "label": "Meet at", "type": "select", "ph": "Pick one", "options": ["Our studio", "My home"]}], "notesPh": "Location, possession date and budget range", "notesLabel": "About the project", "done": "We will confirm on WhatsApp. Please share your floor plan there."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/interior.js'; boot(build);</script>
