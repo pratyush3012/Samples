@@ -3,298 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmileCare Dental Studio, Najafgarh | Painless dentist, open till 9 PM</title>
-<meta name="description" content="Sample website. Painless dental care in Najafgarh with prices told before treatment, WhatsApp booking and evening slots.">
-<meta name="theme-color" content="#f3f5f1">
+<title>SmileCare Dental Studio, Najafgarh | Sample website</title>
+<meta name="description" content="Sample website. Painless treatment, the price told before we start, and a WhatsApp reply in minutes. Evening slots every day.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#dfeee6">
 <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="img/c0.webp" as="image">
+<link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
+<link rel="stylesheet" href="../assets/v5/v5.css">
+<style>:root{--ink:#3a1a10;--ink-2:#827069;--paper:#f7fbf9;--line:#dddcd8;--butter:#f3f9f6;--sky:#faf4e6;--blush:#faf1ea;--mint:#aac1bb;--st1:#ffffff;--st2:#f1f4f2;--st3:#e8e9e6;--st4:#dededb;--halo:242, 217, 201;--on-dark:#f5faf7;--on-dark-2:#9bb9af;--deep:#0d2922;--w0bg:#dfeee6;--w0fg:#10332b;--w1bg:#f2d9c9;--w1fg:#3a1a10;--w2bg:#1e5b4b;--w2fg:#eef7f2;--w3bg:#f3e3bd;--w3fg:#1f2a20;}</style>
+<script>try{if(sessionStorage.getItem('v5seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
-<body data-hours='[[11, 18], [10, 21], [10, 21], [10, 21], [10, 21], [10, 21], [10, 21]]'>
+<body data-hours='[[11, 18], [10, 21], [10, 21], [10, 21], [10, 21], [10, 21], [10, 21]]' data-cuts='["img/c0.webp", "img/c1.webp", "img/c2.webp", "img/c3.webp"]'>
+
+<div class="pre" aria-hidden="true"><p class="pre-word"><span>S</span><span>m</span><span>i</span><span>l</span><span>e</span><span>C</span><span>a</span><span>r</span><span>e</span></p><span class="pre-bar"><i></i></span></div>
 
 <div class="topline">
   <p><span class="pill-s">Sample website</span><span class="hide-s">Made for demo. Names, numbers and reviews are not real.</span></p>
-  <p class="tl-right"><span class="dot" id="openDot"></span><span id="openTxt">Open today, 10 AM to 9 PM</span></p>
+  <p class="tl-right"><span class="dot" id="openDot"></span><span id="openTxt">10 AM to 9 PM</span></p>
 </div>
 
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="SmileCare Dental Studio home">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 5.5c-3 0-5 2.6-5 6 0 3.1 1.4 5 2.2 8.2.8 3.3 1.3 7.3 3.6 7.3 2.1 0 2.2-3.4 3-5.6.4-1.1 1.1-1.6 2.7-1.6s2.3.5 2.7 1.6c.8 2.2.9 5.6 3 5.6 2.3 0 2.8-4 3.6-7.3.8-3.2 2.2-5.1 2.2-8.2 0-3.4-2-6-5-6-2.4 0-3.9 1.4-6.5 1.4S11.9 5.5 9.5 5.5Z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M9 4c-2.5 0-4 2-4 4.6 0 2.3 1 3.8 1.6 6.2.6 2.5 1 5.2 2.6 5.2 1.5 0 1.6-2.5 2.2-4.1.3-.8.8-1.2 2-1.2s1.7.4 2 1.2c.6 1.6.7 4.1 2.2 4.1 1.6 0 2-2.7 2.6-5.2.6-2.4 1.6-3.9 1.6-6.2C21 6 19.5 4 17 4c-1.8 0-2.9 1-5 1S10.8 4 9 4Z"/></svg>
     <span>SmileCare<em>Dental Studio</em></span>
   </a>
   <nav class="links" aria-label="Main">
-    <a href="#treatments">Treatments</a>
-    <a href="#doctor">Doctor</a>
-    <a href="#prices">Prices</a>
-    <a href="#visit">Visit</a>
+    <a href="#services">Treatments</a><a href="#why">Why us</a><a href="#prices">Prices</a><a href="#visit">Visit</a>
   </nav>
   <div class="nav-r">
-    <a class="btn btn-ink btn-sm bk-nav" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup" target="_blank" rel="noopener" data-book=""><span class="hide-s">Book a slot</span><span class="show-s">Book</span> <i class="arr"></i></a>
+    <a class="btn btn-ink btn-sm bk-nav" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup%20at%20SmileCare." target="_blank" rel="noopener" data-book=""><span class="hide-s">Book a checkup</span><span class="show-s">Book</span> <i class="arr"></i></a>
     <button class="mm-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mm"><i></i></button>
   </div>
 </header>
 <div class="mm" id="mm" aria-hidden="true">
-  <nav aria-label="Menu"><a href="#treatments">Treatments<small>01</small></a><a href="#reviews">Reviews<small>02</small></a><a href="#doctor">Doctor<small>03</small></a><a href="#prices">Prices<small>04</small></a><a href="#visit">Visit<small>05</small></a></nav>
+  <nav aria-label="Menu"><a href="#services">Treatments<small>01</small></a><a href="#why">Why us<small>02</small></a><a href="#prices">Prices<small>03</small></a><a href="#reviews">Reviews<small>04</small></a><a href="#visit">Visit<small>05</small></a></nav>
   <div class="mm-foot">
     <a class="btn btn-line" href="tel:+919000000000">Call</a>
-    <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup" target="_blank" rel="noopener" data-book="">Book</a>
+    <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup%20at%20SmileCare." target="_blank" rel="noopener" data-book="">Book</a>
     <p>Shop 12, Main Market Road, Najafgarh, New Delhi 110043</p>
   </div>
 </div>
 
 <main id="top">
-
-<!-- HERO: live 3D implant, scroll to take it apart -->
-<section class="hero3d" id="hero">
-  <div class="stage">
-    <div class="halo" aria-hidden="true"></div>
-    <canvas id="gl" aria-label="3D model of a dental implant that comes apart as you scroll" role="img"></canvas>
-    <img class="gl-fallback" src="img/clinic.jpg" alt="" aria-hidden="true">
-
-    <div class="hcopy s1">
+<section class="h5" id="hero">
+  <div class="h5-in">
+    <p class="giant" aria-hidden="true"><span>SMILE</span></p>
+    <div class="leaf" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><g fill="#000"><ellipse cx="330" cy="30" rx="70" ry="22" transform="rotate(35 330 30)"/><ellipse cx="370" cy="90" rx="60" ry="18" transform="rotate(70 370 90)"/><ellipse cx="300" cy="110" rx="64" ry="20" transform="rotate(-20 300 110)"/><ellipse cx="250" cy="40" rx="54" ry="17" transform="rotate(15 250 40)"/><ellipse cx="360" cy="170" rx="58" ry="18" transform="rotate(40 360 170)"/><ellipse cx="280" cy="190" rx="50" ry="15" transform="rotate(-40 280 190)"/><ellipse cx="220" cy="120" rx="46" ry="14" transform="rotate(60 220 120)"/><ellipse cx="390" cy="250" rx="52" ry="16" transform="rotate(10 390 250)"/><path d="M400 0 L250 260" stroke="#000" stroke-width="5" fill="none"/></g></svg></div>
+    <div class="h5-stage" aria-hidden="true"><img class="ci c0" src="img/c0.webp" alt="" style="--x:52;--y:52;--w:60;--r:-4" width="512" height="512" fetchpriority="high" decoding="async"><img class="ci c1" src="img/c1.webp" alt="" style="--x:13;--y:22;--w:30;--r:-14" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c2" src="img/c2.webp" alt="" style="--x:88;--y:20;--w:28;--r:12" width="512" height="512" fetchpriority="auto" decoding="async"><img class="ci c3" src="img/c3.webp" alt="" style="--x:84;--y:84;--w:30;--r:-8" width="512" height="512" fetchpriority="auto" decoding="async"></div>
+    <div class="h5-copy">
       <p class="eyebrow">Dental clinic in Najafgarh, since 2014</p>
-      <h1 class="split"><span class="ln"><span>Dentistry that</span></span><span class="ln"><span>feels like</span></span><span class="ln"><span><em>nothing at all.</em></span></span></h1>
+      <h1 class="split"><span class="ln"><span>Dentistry that</span></span><span class="ln"><span>feels like</span></span><span class="ln"><span>nothing at all.</span></span></h1>
       <p class="lead" data-r>Painless treatment, the price told before we start, and a WhatsApp reply in minutes. Evening slots every day.</p>
       <div class="cta-row" data-r>
-        <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup" target="_blank" rel="noopener" data-book=""><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a checkup</a>
+        <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup%20at%20SmileCare." target="_blank" rel="noopener" data-book=""><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a checkup</a>
         <a class="btn btn-line" href="tel:+919000000000">Call<span class="hide-s">&nbsp;90000 00000</span></a>
       </div>
-      <dl class="proof" data-r>
-        <div><dt>4.9<small>/5</small></dt><dd>Google rating</dd></div>
-        <div><dt>18,000+</dt><dd>patients treated</dd></div>
-        <div><dt>₹300</dt><dd>full checkup</dd></div>
-      </dl>
+      <dl class="proof" data-r><div><dt>4.9<small>/5</small></dt><dd>Google rating</dd></div><div><dt>18,000+</dt><dd>patients treated</dd></div><div><dt>₹300</dt><dd>full checkup</dd></div></dl>
     </div>
+    <p class="h5-cue" aria-hidden="true">Scroll<i></i></p>
+  </div>
+</section>
 
-    <div class="hcopy s2" aria-hidden="true">
-      <p class="eyebrow">How an implant works</p>
-      <h2>A new tooth,<br><em>fixed</em> in<br>three steps.</h2>
-      <p class="lead">You see every step on screen in the chair. No jargon, no surprise extras.</p>
+<div class="band" aria-label="Services"><div class="band-track"><span>Painless root canal</span><i></i><span>Braces and aligners</span><i></i><span>Kids dentistry</span><i></i><span>Teeth whitening</span><i></i><span>Implants</span><i></i><span>Same day toothache relief</span><i></i><span>Painless root canal</span><i></i><span>Braces and aligners</span><i></i><span>Kids dentistry</span><i></i><span>Teeth whitening</span><i></i><span>Implants</span><i></i><span>Same day toothache relief</span><i></i></div></div>
+
+<section class="v5s pick" aria-labelledby="pickh" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
+  <div class="pick-in">
+    <div class="pick-head">
+      <span class="kick">Plan it</span>
+      <h2 class="split" id="pickh" style="font-size:clamp(44px,6vw,96px);line-height:.95;margin-bottom:18px"><span class="ln"><span>Build your</span></span><span class="ln"><span><em>visit.</em></span></span></h2>
+      <p data-r style="opacity:.8;font-size:18px;max-width:440px;margin-bottom:30px">Tap what you need. We show what it starts at before you book.</p>
     </div>
-
-    <div class="hcopy s3" aria-hidden="true">
-      <p class="eyebrow">Missing tooth?</p>
-      <h2>A fixed tooth<br>in <em>two visits.</em></h2>
-      <p class="lead">Implants from ₹22,000 with 0% EMI. Eat roti, apples and paan again without thinking twice.</p>
-      <a class="btn btn-ink" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20know%20about%20implants" target="_blank" rel="noopener">Ask about implants <i class="arr"></i></a>
+    <div class="chips"><button class="chip" type="button" aria-pressed="false" data-i="1" data-v="800" data-n="Toothache and fillings" data-img="img/c0.webp"><span class="th"><img src="img/c0.webp" alt="" loading="lazy" width="80" height="80"></span><span><b>Toothache and fillings</b><small>1 visit</small></span><span class="pz">from ₹800</span></button><button class="chip" type="button" aria-pressed="false" data-i="2" data-v="3500" data-n="Root canal" data-img="img/c1.webp"><span class="th"><img src="img/c1.webp" alt="" loading="lazy" width="80" height="80"></span><span><b>Root canal</b><small>1 to 2 visits</small></span><span class="pz">from ₹3,500</span></button><button class="chip" type="button" aria-pressed="false" data-i="3" data-v="35000" data-n="Braces and clear aligners" data-img="img/c2.webp"><span class="th"><img src="img/c2.webp" alt="" loading="lazy" width="80" height="80"></span><span><b>Braces and clear aligners</b><small>12 to 18 months</small></span><span class="pz">from ₹35,000</span></button><button class="chip" type="button" aria-pressed="false" data-i="4" data-v="999" data-n="Cleaning and whitening" data-img="img/c3.webp"><span class="th"><img src="img/c3.webp" alt="" loading="lazy" width="80" height="80"></span><span><b>Cleaning and whitening</b><small>45 minutes</small></span><span class="pz">from ₹999</span></button><button class="chip" type="button" aria-pressed="false" data-i="5" data-v="22000" data-n="Implants and dentures" data-img="img/c0.webp"><span class="th"><img src="img/c0.webp" alt="" loading="lazy" width="80" height="80"></span><span><b>Implants and dentures</b><small>2 visits</small></span><span class="pz">from ₹22,000</span></button><button class="chip" type="button" aria-pressed="false" data-i="6" data-v="300" data-n="Kids dentistry" data-img="img/c1.webp"><span class="th"><img src="img/c1.webp" alt="" loading="lazy" width="80" height="80"></span><span><b>Kids dentistry</b><small>30 minutes</small></span><span class="pz">from ₹300</span></button></div>
+    <div class="tray-wrap">
+      <div class="tray-total"><small>Starts at</small><b aria-live="polite">₹0</b><p class="tray-list">Nothing picked yet</p></div>
+      <p class="tray-empty">Tap a service and it drops in here.</p>
+      <div class="tray" aria-hidden="true"></div>
+      <div class="tokens" aria-hidden="true"></div>
+      <div class="tray-cta"><button class="clearb" type="button">Clear</button><a class="btn btn-fg tray-book" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup%20at%20SmileCare." target="_blank" rel="noopener" data-book="" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book these</a></div>
     </div>
-
-    <div class="scrollcue" aria-hidden="true"><span>Scroll to fit the new tooth</span><b><i id="cueBar"></i></b></div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="band" aria-label="Treatments we offer">
-  <div class="band-track">
-    <span>Painless root canal</span><i></i><span>Braces and aligners</span><i></i><span>Kids dentistry</span><i></i><span>Teeth whitening</span><i></i><span>Implants</span><i></i><span>Same day toothache relief</span><i></i>
-    <span>Painless root canal</span><i></i><span>Braces and aligners</span><i></i><span>Kids dentistry</span><i></i><span>Teeth whitening</span><i></i><span>Implants</span><i></i><span>Same day toothache relief</span><i></i>
-  </div>
-</div>
-
-<!-- TREATMENTS -->
-<section class="sec" id="treatments">
-  <div class="sec-head">
-    <h2 class="split"><span class="ln"><span>Whatever hurts,</span></span><span class="ln"><span><em>start here.</em></span></span></h2>
-    <p data-r>Every treatment, how many visits it takes and what it costs. No guessing before you walk in.</p>
-  </div>
-  <ol class="rows">
-    <li class="row" style="--hue:var(--butter)" data-r data-book="1" role="button" tabindex="0" aria-label="Book Toothache and fillings"><span class="n">01</span><h3>Toothache and fillings</h3><p>Relief the same day. Tooth coloured fillings that match your smile.</p><span class="meta">1 visit</span><b class="price">from ₹800</b></li>
-    <li class="row" style="--hue:var(--sky)" data-r data-book="2" role="button" tabindex="0" aria-label="Book Root canal"><span class="n">02</span><h3>Root canal</h3><p>Done in one sitting with a rotary machine. You stay numb, not scared.</p><span class="meta">1 to 2 visits</span><b class="price">from ₹3,500</b></li>
-    <li class="row" style="--hue:var(--blush)" data-r data-book="3" role="button" tabindex="0" aria-label="Book Braces and clear aligners"><span class="n">03</span><h3>Braces and clear aligners</h3><p>Metal, ceramic or invisible aligners, with easy monthly plans.</p><span class="meta">12 to 18 months</span><b class="price">from ₹35,000</b></li>
-    <li class="row" style="--hue:var(--mint)" data-r data-book="4" role="button" tabindex="0" aria-label="Book Cleaning and whitening"><span class="n">04</span><h3>Cleaning and whitening</h3><p>Tea and paan stains gone. Up to 6 shades brighter in one visit.</p><span class="meta">45 minutes</span><b class="price">from ₹999</b></li>
-    <li class="row" style="--hue:var(--butter)" data-r data-book="5" role="button" tabindex="0" aria-label="Book Implants and dentures"><span class="n">05</span><h3>Implants and dentures</h3><p>The tooth you just took apart above, fitted in two visits.</p><span class="meta">2 visits</span><b class="price">from ₹22,000</b></li>
-    <li class="row" style="--hue:var(--sky)" data-r data-book="6" role="button" tabindex="0" aria-label="Book Kids dentistry"><span class="n">06</span><h3>Kids dentistry</h3><p>Gentle checkups, cavity protection and a sticker at the end.</p><span class="meta">30 minutes</span><b class="price">from ₹300</b></li>
-  </ol>
-</section>
-
-<!-- PEOPLE + REVIEWS -->
-<section class="sec people" id="reviews">
-  <div class="sec-head">
-    <h2 class="split"><span class="ln"><span>Smiles from</span></span><span class="ln"><span><em>around the corner.</em></span></span></h2>
-    <p data-r><span class="note">Sample reviews for demo</span></p>
-  </div>
-  <div class="faces">
-    <figure class="face" data-r>
-      <div class="ph arch" style="--bg:var(--butter)"><img src="img/woman.jpg" alt="Smiling woman in a sage kurta" width="789" height="992" loading="lazy" data-speed-img></div>
-      <blockquote>“I delayed my root canal for two years out of fear. It took 50 minutes and I honestly felt nothing.”</blockquote>
-      <figcaption><b>Neha S., Dwarka</b><span>Root canal</span></figcaption>
-    </figure>
-    <figure class="face up" data-r>
-      <div class="ph pill" style="--bg:var(--sky)"><img src="img/man.jpg" alt="Smiling man in a navy shirt" width="789" height="992" loading="lazy" data-speed-img></div>
-      <blockquote>“They told me the full price on day one and the bill was exactly that. I can eat properly again.”</blockquote>
-      <figcaption><b>Rakesh K., Najafgarh</b><span>Implants</span></figcaption>
-    </figure>
-    <figure class="face" data-r>
-      <div class="ph round" style="--bg:var(--blush)"><img src="img/kid.jpg" alt="Smiling young girl with braids" width="789" height="992" loading="lazy" data-speed-img></div>
-      <blockquote>“My daughter cried at the last clinic. Here she asked when she can come back.”</blockquote>
-      <figcaption><b>Parent of Riya, 8</b><span>Kids checkup</span></figcaption>
-    </figure>
+<section class="v5s reel" id="services">
+  <div class="reel-pin">
+    <div class="v5-head">
+      <div><span class="kick">Services</span><h2 class="split"><span class="ln"><span>Whatever hurts,</span></span><span class="ln"><span><em>start here.</em></span></span></h2></div>
+      <p data-r>Every treatment, how many visits it takes and what it costs. No guessing before you walk in.</p>
+    </div>
+    <div class="reel-track" data-cur="Swipe"><article class="rc" style="--cbg:#f2d9c9;--cfg:#3a1a10;--rot:6deg" data-book="1" role="button" tabindex="0" data-cur="Book" aria-label="Book Toothache and fillings"><span class="num">01</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Toothache and fillings</h3><p>Relief the same day. Tooth coloured fillings that match your smile.</p><div class="row2"><span>1 visit</span><b class="">from ₹800</b></div></article><article class="rc" style="--cbg:#1e5b4b;--cfg:#eef7f2;--rot:-7deg" data-book="2" role="button" tabindex="0" data-cur="Book" aria-label="Book Root canal"><span class="num">02</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Root canal</h3><p>Done in one sitting with a rotary machine. You stay numb, not scared.</p><div class="row2"><span>1 to 2 visits</span><b class="">from ₹3,500</b></div></article><article class="rc" style="--cbg:#f3e3bd;--cfg:#1f2a20;--rot:9deg" data-book="3" role="button" tabindex="0" data-cur="Book" aria-label="Book Braces and clear aligners"><span class="num">03</span><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><h3>Braces and clear aligners</h3><p>Metal, ceramic or invisible aligners, with easy monthly plans.</p><div class="row2"><span>12 to 18 months</span><b class="">from ₹35,000</b></div></article><article class="rc" style="--cbg:#dfeee6;--cfg:#10332b;--rot:-5deg" data-book="4" role="button" tabindex="0" data-cur="Book" aria-label="Book Cleaning and whitening"><span class="num">04</span><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><h3>Cleaning and whitening</h3><p>Tea and paan stains gone. Up to 6 shades brighter in one visit.</p><div class="row2"><span>45 minutes</span><b class="">from ₹999</b></div></article><article class="rc" style="--cbg:#f2d9c9;--cfg:#3a1a10;--rot:7deg" data-book="5" role="button" tabindex="0" data-cur="Book" aria-label="Book Implants and dentures"><span class="num">05</span><img src="img/c0.webp" alt="" loading="lazy" width="400" height="400"><h3>Implants and dentures</h3><p>A fixed tooth in two visits, with 0% EMI.</p><div class="row2"><span>2 visits</span><b class="">from ₹22,000</b></div></article><article class="rc" style="--cbg:#1e5b4b;--cfg:#eef7f2;--rot:-8deg" data-book="6" role="button" tabindex="0" data-cur="Book" aria-label="Book Kids dentistry"><span class="num">06</span><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><h3>Kids dentistry</h3><p>Gentle checkups, cavity protection and a sticker at the end.</p><div class="row2"><span>30 minutes</span><b class="">from ₹300</b></div></article></div>
+    <div class="reel-bar"><i></i></div>
   </div>
 </section>
 
-<!-- DOCTOR -->
-<section class="sec doctor" id="doctor">
-  <figure class="ph arch doc-photo" data-clip style="--bg:var(--mint)"><img src="img/dentist.jpg" alt="Dr. Ananya Mehta, dentist at SmileCare, in teal scrubs" width="789" height="992" loading="lazy" data-speed-img></figure>
-  <div class="doc-copy">
-    <p class="eyebrow">Your dentist</p>
-    <h2 class="split"><span class="ln"><span>Dr. Ananya Mehta</span></span></h2>
-    <p class="creds" data-r>BDS, MDS in Endodontics. 12 years of practice.</p>
-    <blockquote data-r>“Most people are not scared of the dentist. They are scared of the pain they can't see coming. So I explain every step before I do it.”</blockquote>
-    <ul class="facts" data-r>
-      <li><b>8,000+</b><span>root canals done</span></li>
-      <li><b>3</b><span>languages: Hindi, English, Punjabi</span></li>
-      <li><b>9 PM</b><span>last appointment, all 7 days</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- HYGIENE -->
-<section class="dark" id="clinic">
+<section class="dark" id="why">
   <div class="dark-in">
     <div class="hy-copy">
-      <p class="eyebrow light">Inside the clinic</p>
-      <h2 class="split"><span class="ln"><span>Clean enough to</span></span><span class="ln"><span><em>check yourself.</em></span></span></h2>
-      <ul class="hy-list">
-        <li data-r><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M8 7V5h8v2M4 12h16"/></svg><div><b>Sealed kits, opened in front of you</b><span>Every instrument pouch is torn open at your chair, never before.</span></div></li>
-        <li data-r><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><div><b>Class B autoclave for every tool</b><span>Hospital grade sterilising, with the cycle log on the wall.</span></div></li>
-        <li data-r><svg viewBox="0 0 24 24"><path d="M5 19V5h14v14z"/><path d="M9 9h6v6H9z"/></svg><div><b>Digital X ray in 10 seconds</b><span>About 90% less radiation than film, and you see it on screen.</span></div></li>
-        <li data-r><svg viewBox="0 0 24 24"><path d="M7 4h10l1 5H6zM6 9l1.5 11h9L18 9"/></svg><div><b>Fresh gloves, bib and cup each time</b><span>Single use, for every single patient.</span></div></li>
-      </ul>
+      <p class="eyebrow light">Your dentist</p>
+      <h2 class="split"><span class="ln"><span>Dr. Ananya Mehta,</span></span><span class="ln"><span><em>12 years in.</em></span></span></h2>
+      <ul class="hy-list"><li data-r><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg><div><b>Every step explained first</b><span>Most people fear the pain they cannot see coming. So she explains before she starts.</span></div></li><li data-r><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Sealed kits, opened in front of you</b><span>Every tool is sterilised and the pouch is opened at your chair.</span></div></li><li data-r><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><div><b>Last slot at 9 PM, all 7 days</b><span>Come after work or college without taking leave.</span></div></li><li data-r><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><div><b>Price told on day one</b><span>The bill matches what you were told. No surprise extras.</span></div></li></ul>
     </div>
-    <figure class="clinic-photo" data-clip><img src="img/clinic.jpg" alt="Bright treatment room at SmileCare with a white dental chair" width="789" height="992" loading="lazy" data-speed-img></figure>
+    <div class="hy-media">
+      <figure class="hy-photo" data-clip><img src="img/place.jpg" alt="Dentist at the clinic, sample photo" width="800" height="1000" loading="lazy" decoding="async" data-speed-img></figure>
+      <div class="hy-stats" data-r><div><b>8,000+</b><span>root canals done</span></div><div><b>3</b><span>languages: Hindi, English, Punjabi</span></div><div><b>9 PM</b><span>last appointment</span></div></div>
+    </div>
   </div>
 </section>
 
-<!-- BOOKING STORY -->
+<section class="v5s offers" aria-labelledby="offh">
+  <div class="offers-in">
+    <div>
+      <span class="kick">Good to know</span>
+      <h2 class="split" id="offh" style="font-size:clamp(44px,5.4vw,88px);line-height:.95"><span class="ln"><span>Three things</span></span><span class="ln"><span><em>worth knowing.</em></span></span></h2>
+      <p class="hint" data-r>Tap the poster to tear it off and see the next one.</p>
+      <div class="cta-row" data-r><button class="btn btn-line tear-btn" type="button" style="color:inherit">Next poster <i class="arr"></i></button></div>
+    </div>
+    <div class="posters" role="button" aria-label="Next poster" data-cur="Tear me"><article class="poster" style="--pbg:#1e5b4b;--pfg:#eef7f2"><span class="pk">How an implant works</span><h3>A new tooth,<br><em>fixed</em> in<br>three steps.</h3><p>You see every step on screen in the chair. No jargon, no surprise extras.</p><img src="img/c1.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#f2d9c9;--pfg:#3a1a10"><span class="pk">Ask about EMI</span><h3>0% EMI</h3><p>On any treatment above ₹10,000. Pay with UPI, cash or card.</p><img src="img/c2.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article><article class="poster" style="--pbg:#dfeee6;--pfg:#10332b"><span class="pk">Missing tooth?</span><h3>A fixed tooth<br>in <em>two visits.</em></h3><p>Implants from ₹22,000 with 0% EMI. Eat roti, apples and paan again without thinking twice.</p><img src="img/c3.webp" alt="" loading="lazy" width="400" height="400"><span class="tear" aria-hidden="true">Tear me</span></article></div>
+  </div>
+</section>
+
 <section class="story" id="booking">
   <div class="story-in">
     <div class="story-copy">
       <p class="eyebrow">Booking</p>
       <h2 class="split"><span class="ln"><span>It takes</span></span><span class="ln"><span><em>one message.</em></span></span></h2>
-      <ol class="steps">
-        <li class="on"><span>1</span><div><b>Send us a WhatsApp</b><p>Tell us what hurts, in Hindi or English.</p></div></li>
-        <li><span>2</span><div><b>Pick a time that suits you</b><p>We reply with free slots, usually within 10 minutes.</p></div></li>
-        <li><span>3</span><div><b>Walk in, no waiting room</b><p>Your chair is ready when you arrive.</p></div></li>
-      </ol>
+      <ol class="steps"><li class="on"><span>1</span><div><b>Send us a WhatsApp</b><p>Tell us what hurts, in Hindi or English.</p></div></li><li><span>2</span><div><b>Pick a time that suits you</b><p>We reply with free slots, usually within 10 minutes.</p></div></li><li><span>3</span><div><b>Walk in, no waiting room</b><p>Your chair is ready when you arrive.</p></div></li></ol>
     </div>
-    <div class="phone" aria-label="Example WhatsApp chat with the clinic">
+    <div class="phone" aria-label="Example WhatsApp chat">
       <div class="ph-top"><span class="av">SC</span><div><b>SmileCare Dental</b><small>online</small></div></div>
-      <div class="chat">
-        <p class="msg me">Hi, my tooth is paining since last night. Can I come today?<time>4:12 PM</time></p>
-        <p class="msg them">So sorry to hear that. Dr. Ananya has 5:30 PM free today. Should I book it for you?<time>4:14 PM</time></p>
-        <p class="msg me">Yes please<time>4:14 PM</time></p>
-        <p class="msg them">Booked for 5:30 PM. Shop 12, Main Market Road. The checkup is ₹300, and we tell you the cost of anything else before starting.<time>4:15 PM</time></p>
-        <p class="msg me">Thank you so much<time>4:15 PM</time></p>
-      </div>
+      <div class="chat"><p class="msg in">Hi, my tooth is paining since last night. Can I come today?<time>4:12 PM</time></p><p class="msg out">So sorry to hear that. Dr. Ananya has 5:30 PM free today. Should I book it for you?<time>4:14 PM</time></p><p class="msg in">Yes please<time>4:14 PM</time></p><p class="msg out">Booked for 5:30 PM. Shop 12, Main Market Road. The checkup is ₹300, and we tell you the cost of anything else before starting.<time>4:15 PM</time></p><p class="msg in">Thank you so much<time>4:15 PM</time></p></div>
     </div>
   </div>
 </section>
 
-<!-- PRICES -->
 <section class="sec prices" id="prices">
   <div class="sec-head">
-    <h2 class="split"><span class="ln"><span>Prices on the wall,</span></span><span class="ln"><span><em>not surprises</em> on the bill.</span></span></h2>
+    <h2 class="split"><span class="ln"><span>Prices on the wall,</span></span><span class="ln"><span><em>not surprises on the bill.</em></span></span></h2>
     <p data-r>Starting prices. Your exact cost is told after the checkup, before any work begins.</p>
   </div>
   <div class="menu">
-    <div class="menu-col" data-r>
-      <h3>Everyday care</h3>
-      <p class="mi"><span>Checkup and consultation</span><i></i><b>₹300</b></p>
-      <p class="mi"><span>Digital X ray</span><i></i><b>₹250</b></p>
-      <p class="mi"><span>Cleaning and polishing</span><i></i><b>₹999</b></p>
-      <p class="mi"><span>Tooth coloured filling</span><i></i><b>₹800</b></p>
-      <p class="mi"><span>Simple extraction</span><i></i><b>₹700</b></p>
-      <p class="mi"><span>Kids fluoride and sealants</span><i></i><b>₹600</b></p>
-    </div>
-    <div class="menu-col" data-r>
-      <h3>Bigger work</h3>
-      <p class="mi"><span>Root canal, front tooth</span><i></i><b>₹3,500</b></p>
-      <p class="mi"><span>Root canal, back tooth</span><i></i><b>₹5,500</b></p>
-      <p class="mi"><span>Zirconia cap</span><i></i><b>₹7,000</b></p>
-      <p class="mi"><span>Teeth whitening</span><i></i><b>₹6,000</b></p>
-      <p class="mi"><span>Single implant</span><i></i><b>₹22,000</b></p>
-      <p class="mi"><span>Braces, full course</span><i></i><b>₹35,000</b></p>
-    </div>
+    <div class="menu-col" data-r><h3>Everyday care</h3><p class="mi"><span>Checkup and consultation</span><i></i><b class="v">₹300</b></p><p class="mi"><span>Digital X ray</span><i></i><b class="v">₹250</b></p><p class="mi"><span>Cleaning and polishing</span><i></i><b class="v">₹999</b></p><p class="mi"><span>Tooth coloured filling</span><i></i><b class="v">₹800</b></p><p class="mi"><span>Simple extraction</span><i></i><b class="v">₹700</b></p><p class="mi"><span>Kids fluoride and sealants</span><i></i><b class="v">₹600</b></p></div>
+    <div class="menu-col" data-r><h3>Bigger work</h3><p class="mi"><span>Root canal, front tooth</span><i></i><b class="v">₹3,500</b></p><p class="mi"><span>Root canal, back tooth</span><i></i><b class="v">₹5,500</b></p><p class="mi"><span>Zirconia cap</span><i></i><b class="v">₹7,000</b></p><p class="mi"><span>Teeth whitening</span><i></i><b class="v">₹6,000</b></p><p class="mi"><span>Single implant</span><i></i><b class="v">₹22,000</b></p><p class="mi"><span>Braces, full course</span><i></i><b class="v">₹35,000</b></p></div>
     <aside class="emi" data-r>
       <p class="emi-big">0% EMI</p>
-      <p>on any treatment above ₹10,000. Pay with UPI, cash or card.</p>
-      <a class="lnk" href="https://wa.me/919000000000?text=Hi%2C%20please%20share%20EMI%20options" target="_blank" rel="noopener">Ask about EMI <i class="arr"></i></a>
+      <p>On any treatment above ₹10,000. Pay with UPI, cash or card.</p>
+      <a class="lnk" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup%20at%20SmileCare." target="_blank" rel="noopener">Ask about EMI <i class="arr"></i></a>
     </aside>
   </div>
 </section>
 
-<!-- VISIT -->
+<section class="v5s fwall" id="reviews">
+  <div class="v5-head">
+    <div><h2 class="split"><span class="ln"><span>Smiles from</span></span><span class="ln"><span><em>around the corner.</em></span></span></h2></div>
+    <p data-r><span class="note">Sample reviews for demo</span> Tap the wall for the next one</p>
+  </div>
+  <div class="fwall-box" style="--fa:#f2d9c9" data-q='[[&quot;“I delayed my root canal for two years out of fear. It took 50 minutes and I honestly felt nothing.”&quot;, &quot;Neha S.&quot;, &quot;Root canal, Dwarka&quot;, &quot;★★★★★&quot;], [&quot;“They told me the full price on day one and the bill was exactly that. I can eat properly again.”&quot;, &quot;Rakesh K.&quot;, &quot;Implants, Najafgarh&quot;, &quot;★★★★★&quot;], [&quot;“My daughter cried at the last clinic. Here she asked when she can come back.”&quot;, &quot;Parent of Riya, 8&quot;, &quot;Kids checkup&quot;, &quot;★★★★★&quot;]]' data-c='[["#f2d9c9", "#3a1a10"], ["#1e5b4b", "#eef7f2"], ["#f3e3bd", "#1f2a20"], ["#dfeee6", "#10332b"]]' data-cur="Next">
+    <div class="tiles"><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span><span class="tile"><i></i><b></b></span></div>
+    <figure class="fw-copy" style="--qfg:#3a1a10">
+      <p class="stars" aria-hidden="true">★★★★★</p>
+      <blockquote>“I delayed my root canal for two years out of fear. It took 50 minutes and I honestly felt nothing.”</blockquote>
+      <figcaption><b>Neha S.</b><span>Root canal, Dwarka</span></figcaption>
+      <img src="img/c0.webp" alt="" loading="lazy" width="300" height="300">
+    </figure>
+    <p class="fw-nav" aria-hidden="true">1 / 3</p>
+  </div>
+</section>
+
 <section class="sec visit" id="visit">
   <div class="visit-copy">
     <p class="eyebrow">Visit us</p>
     <h2 class="split"><span class="ln"><span>Two minutes from</span></span><span class="ln"><span><em>Najafgarh bus stand.</em></span></span></h2>
     <p class="chip-open" id="openChip"><span class="dot"></span><span>Open now</span></p>
     <address data-r>Shop 12, Main Market Road<br>Najafgarh, New Delhi 110043</address>
-    <table class="hours" data-r>
-      <tr data-d="1"><th>Monday</th><td>10 AM to 9 PM</td></tr>
-      <tr data-d="2"><th>Tuesday</th><td>10 AM to 9 PM</td></tr>
-      <tr data-d="3"><th>Wednesday</th><td>10 AM to 9 PM</td></tr>
-      <tr data-d="4"><th>Thursday</th><td>10 AM to 9 PM</td></tr>
-      <tr data-d="5"><th>Friday</th><td>10 AM to 9 PM</td></tr>
-      <tr data-d="6"><th>Saturday</th><td>10 AM to 9 PM</td></tr>
-      <tr data-d="0"><th>Sunday</th><td>11 AM to 6 PM</td></tr>
-    </table>
+    <table class="hours" data-r><tr data-days="1,2,3,4,5,6"><th>Monday to Saturday</th><td>10 AM to 9 PM</td></tr><tr data-d="0"><th>Sunday</th><td>11 AM to 6 PM</td></tr></table>
     <p class="small" data-r>Free parking in front of the market. Ground floor, wheelchair friendly.</p>
     <div class="cta-row" data-r>
       <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Najafgarh%2C%20New%20Delhi" target="_blank" rel="noopener">Get directions <i class="arr"></i></a>
-      <a class="btn btn-line" href="tel:+919000000000">Call the clinic</a>
+      <a class="btn btn-line" href="tel:+919000000000">Call us</a>
     </div>
   </div>
   <a class="map mapcard" data-clip href="https://www.google.com/maps/search/?api=1&amp;query=Najafgarh%2C%20New%20Delhi" target="_blank" rel="noopener" aria-label="Get directions: SmileCare Dental Studio"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="mb2" x="-10" y="-10" width="80" height="98" rx="10"/><rect class="mb" x="-10" y="104" width="80" height="92" rx="10"/><rect class="mb" x="-10" y="212" width="80" height="88" rx="10"/><rect class="mb2" x="-10" y="316" width="80" height="114" rx="10"/><rect class="mb" x="86" y="-10" width="82" height="98" rx="10"/><rect class="mb2" x="86" y="212" width="82" height="88" rx="10"/><rect class="mb" x="86" y="316" width="82" height="114" rx="10"/><rect class="mb" x="184" y="-10" width="78" height="98" rx="10"/><rect class="mb2" x="184" y="104" width="78" height="92" rx="10"/><rect class="mb" x="184" y="212" width="78" height="88" rx="10"/><rect class="mb" x="184" y="316" width="78" height="114" rx="10"/><rect class="mb2" x="278" y="-10" width="132" height="98" rx="10"/><rect class="mb" x="278" y="104" width="132" height="92" rx="10"/><rect class="mb" x="278" y="212" width="132" height="88" rx="10"/><rect class="mb2" x="278" y="316" width="132" height="114" rx="10"/><rect class="mpark" x="86" y="104" width="82" height="92" rx="14"/><circle class="mtree" cx="110" cy="130" r="9"/><circle class="mtree" cx="140" cy="150" r="11"/><circle class="mtree" cx="118" cy="170" r="8"/><path class="mroad" d="M-20 380 C 90 330, 150 260, 220 228 S 340 150, 430 120"/><path class="mroad-c" d="M-20 380 C 90 330, 150 260, 220 228 S 340 150, 430 120"/><g class="mpin" transform="translate(222 226)"><circle class="mpulse" r="18"/><circle class="mpulse m2" r="18"/><path class="mhead" d="M0 0 C -14 -16 -16 -24 -16 -30 A 16 16 0 1 1 16 -30 C 16 -24 14 -16 0 0 Z"/><circle class="mdot" cy="-30" r="6"/></g></svg><span class="mtag"><span><b>SmileCare Dental Studio</b><small>Najafgarh</small></span><i class="mgo"><i class="arr"></i></i></span></a>
 </section>
 
-<!-- FAQ -->
 <section class="sec faq" id="faq">
   <h2 class="split"><span class="ln"><span>Before you <em>ask</em></span></span></h2>
-  <div class="qs">
-    <details open><summary>Will a root canal hurt?</summary><p>No. The tooth is fully numbed first and we check before starting. Most patients say it feels like a long filling. If you feel anything, raise your hand and we stop.</p></details>
-    <details><summary>How much does a checkup cost?</summary><p>₹300 for the checkup and consultation with the doctor. A digital X ray, if needed, is ₹250. We tell you the cost of any treatment before we begin.</p></details>
-    <details><summary>Can I come without an appointment?</summary><p>Yes, walk ins are welcome. With a WhatsApp booking you get a fixed time and skip the wait.</p></details>
-    <details><summary>What if I have pain at night?</summary><p>Our last slot is 9 PM. For a broken tooth or swelling after hours, message us on WhatsApp and the doctor will guide you.</p></details>
-    <details><summary>Do you offer EMI?</summary><p>Yes, 0% EMI on treatments above ₹10,000. We also take UPI, cards and cash.</p></details>
-  </div>
+  <div class="qs"><details open><summary>Will a root canal hurt?</summary><p>No. The tooth is fully numbed first and we check before starting. If you feel anything, raise your hand and we stop.</p></details><details><summary>How much does a checkup cost?</summary><p>₹300 for the checkup and consultation with the doctor. A digital X ray, if needed, is ₹250.</p></details><details><summary>Can I come without an appointment?</summary><p>Yes, walk ins are welcome. With a WhatsApp booking you get a fixed time and skip the wait.</p></details><details><summary>What if I have pain at night?</summary><p>Our last slot is 9 PM. For a broken tooth or swelling after hours, message us on WhatsApp and the doctor will guide you.</p></details><details><summary>Do you offer EMI?</summary><p>Yes, 0% EMI on treatments above ₹10,000. We also take UPI, cards and cash.</p></details></div>
 </section>
 
-<!-- FINAL CTA -->
 <section class="final">
   <div class="final-in">
     <h2 class="split"><span class="ln"><span>Book your checkup.</span></span><span class="ln"><span><em>₹300,</em> 20 minutes,</span></span><span class="ln"><span>zero drama.</span></span></h2>
     <div class="cta-row" data-r>
-      <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup" target="_blank" rel="noopener" data-book=""><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a checkup</a>
-      <a class="btn btn-line" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn btn-wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup%20at%20SmileCare." target="_blank" rel="noopener" data-book=""><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a checkup</a>
+      <a class="btn btn-line" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup%20at%20SmileCare." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3Z"/></svg>Chat on WhatsApp</a>
     </div>
   </div>
+</section>
+
+<section class="play" aria-label="Drag and throw" style="--n:5">
+  <p class="phint">Drag and throw</p>
+  <p class="pword" aria-hidden="true">SMILE</p>
 </section>
 </main>
 
 <footer class="foot">
-  <p class="word" aria-hidden="true">SmileCare</p>
   <div class="foot-row">
     <p>SmileCare Dental Studio<br>Shop 12, Main Market Road, Najafgarh, New Delhi 110043</p>
-    <p><a href="tel:+919000000000">+91 90000 00000</a><br><a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a></p>
-    <p class="disc">Sample website made for demo. The clinic, doctor, phone number, prices and reviews are made up.</p>
+    <p><a href="tel:+919000000000">+91 90000 00000</a><br><a href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup%20at%20SmileCare." target="_blank" rel="noopener">WhatsApp</a></p>
+    <p class="disc">Sample website made for demo. The business, phone number, prices, photos and reviews are made up.</p>
   </div>
 </footer>
 
 <div class="mbar">
   <a href="tel:+919000000000">Call</a>
-  <a class="wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup" target="_blank" rel="noopener" data-book="">Book a checkup</a>
+  <a class="wa" href="https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20book%20a%20dental%20checkup%20at%20SmileCare." target="_blank" rel="noopener" data-book="">Book a checkup</a>
 </div>
 
 <script src="../assets/vendor/gsap.min.js" defer></script>
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/lenis.min.js" defer></script>
-<script src="app.js" defer></script>
-<script type="application/json" id="bookcfg">{"lang": "en", "biz": "SmileCare Dental Studio", "wa": "919000000000", "where": "Shop 12, Main Market Road, Najafgarh, New Delhi 110043", "prefix": "SC", "title": "Book your visit", "sub": "Pick a time. The checkup takes about 20 minutes.", "svcLabel": "What do you need", "services": [["Checkup and X ray", "₹300"], ["Toothache and fillings", "from ₹800"], ["Root canal", "from ₹3,500"], ["Braces and clear aligners", "from ₹35,000"], ["Cleaning and whitening", "from ₹999"], ["Implants and dentures", "from ₹22,000"], ["Kids dentistry", "from ₹300"]], "slots": {"step": 30, "dur": 30}, "busy": 28, "cta": "Confirm visit", "notesLabel": "Tell the doctor", "notesPh": "Pain, swelling, sensitivity, or how long it has hurt", "extras": [{"id": "who", "label": "Who is the patient", "type": "select", "ph": "Pick one", "options": ["Me", "My child", "My parent", "Someone else"]}], "done": "Dr. Ananya’s team will confirm on WhatsApp. If you are in pain right now, call us and we will fit you in."}</script>
+<script src="../assets/v5/v5.js" defer></script>
+<script type="application/json" id="bookcfg">{"lang": "en", "biz": "SmileCare Dental Studio", "wa": "919000000000", "where": "Shop 12, Main Market Road, Najafgarh, New Delhi 110043", "services": [["Checkup and X ray", "₹300"], ["Toothache and fillings", "from ₹800"], ["Root canal", "from ₹3,500"], ["Braces and clear aligners", "from ₹35,000"], ["Cleaning and whitening", "from ₹999"], ["Implants and dentures", "from ₹22,000"], ["Kids dentistry", "from ₹300"]], "prefix": "SC", "title": "Book your visit", "sub": "Pick a time. The checkup takes about 20 minutes.", "svcLabel": "What do you need", "slots": {"step": 30, "dur": 30}, "busy": 28, "cta": "Confirm visit", "notesLabel": "Tell the doctor", "notesPh": "Pain, swelling, sensitivity, or how long it has hurt", "extras": [{"id": "who", "label": "Who is the patient", "type": "select", "ph": "Pick one", "options": ["Me", "My child", "My parent", "Someone else"]}], "done": "Dr. Ananya’s team will confirm on WhatsApp. If you are in pain right now, call us and we will fit you in."}</script>
 <script src="../assets/v4/extras.js" defer></script>
-<script type="module" src="implant.js"></script>
 </body>
 </html>
