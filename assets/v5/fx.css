@@ -74,3 +74,47 @@ html.rm .tn-stage { position: static; }
   .tk b { font-size: 26px; }
   .tk-l { font-size: 12.5px; margin: 4px 0 6px; }
 }
+
+/* round 10d: route ride */
+.tunnel.route .tn-stage { transform-style: flat; }
+.tn-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tn-ghost { fill: none; stroke: currentColor; stroke-opacity: .16; stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; }
+.tn-line { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.tn-st .tn-ring { fill: none; stroke: currentColor; stroke-opacity: 0; stroke-width: 1.5; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: transform .7s cubic-bezier(.2,.9,.2,1.3), stroke-opacity .5s; }
+.tn-st .tn-dot { fill: currentColor; opacity: .25; transition: opacity .4s; }
+.tn-st.on .tn-ring { stroke-opacity: .55; transform: scale(1); }
+.tn-st.on .tn-dot { opacity: 1; }
+.tunnel.route .tn-w { position: absolute; left: 0; top: 0; width: auto; white-space: nowrap; text-align: left; font-size: clamp(30px, 3.9vw, 66px); line-height: 1; letter-spacing: -.03em; will-change: auto; }
+.tl, .gl, .hc { display: inline-block; will-change: transform; }
+.fw { display: inline-block; white-space: nowrap; }
+.tn-rider { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.tn-head { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: currentColor; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.tn-head svg { width: 26px; height: 26px; fill: none; stroke: var(--w3bg); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; transform: rotate(90deg); }
+.tn-trail { position: absolute; right: 18px; top: -2px; width: 120px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, currentColor); opacity: .5; }
+.tn-count { position: absolute; right: max(5vw, calc((100vw - 1320px) / 2)); top: 12vh; margin: 0; font-size: 14px; letter-spacing: .14em; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .tunnel.route .tn-w { font-size: clamp(26px, 7.4vw, 36px); max-width: 70vw; white-space: normal; }
+  .tn-head { left: -20px; top: -20px; width: 40px; height: 40px; }
+  .tn-head svg { width: 20px; height: 20px; }
+  .tn-trail { width: 70px; }
+  .tn-count { top: 12vh; font-size: 12px; }
+}
+html.rm .tunnel.route .tn-w { position: static; }
+
+/* step rail */
+.steps { position: relative; }
+.st-rail { position: absolute; left: 20px; width: 2px; background: color-mix(in srgb, currentColor 16%, transparent); border-radius: 2px; z-index: 0; pointer-events: none; }
+.st-fill { position: absolute; inset: 0; background: currentColor; transform-origin: top; transform: scaleY(0); border-radius: 2px; }
+.st-dot { position: absolute; left: 50%; top: 0; width: 14px; height: 14px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 18%, transparent); }
+.steps li > span { position: relative; z-index: 1; background: var(--sbg, var(--butter)); transition: background .4s, color .4s; }
+.steps li { border-top-color: transparent; }
+
+/* map route */
+.mroute { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; opacity: .9; }
+.mcar circle { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+.mcar .mcar-i { fill: var(--ink); stroke: none; }
+
+/* photo blinds */
+.hy-photo { position: relative; }
+.slats { position: absolute; inset: -1px; pointer-events: none; z-index: 2; }
+.slats i { position: absolute; top: 0; bottom: 0; transform-origin: 0 50%; }

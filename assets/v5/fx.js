@@ -46,14 +46,7 @@
     });
   }
 
-  /* 3. some sections open with a circle wipe */
-  if (!RM) {
-    ['.offers', '.fwall', '.final', '.play'].forEach(function (sel) {
-      var el = $(sel); if (!el) return;
-      gsap.fromTo(el, { clipPath: 'circle(8% at 50% 0%)' }, { clipPath: 'circle(150% at 50% 0%)', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: 0.5 } });
-    });
-  }
-
+  /* 3. wave wipes live in flow.js */
   /* 4. the price list opens like a book (wide screens) */
   var book = $('.book'), cover = $('.bk-cover');
   if (book && WIDE && !RM) {
@@ -87,24 +80,7 @@
     posters.addEventListener('pointerleave', function () { rx(0); ry(0); });
   }
 
-  /* 7. words fly through a tunnel as you scroll */
-  var tun = $('.tunnel'), words = $$('.tn-w');
-  if (tun && words.length) {
-    var n = words.length;
-    if (RM) { words.forEach(function (w) { w.style.opacity = 1; w.style.position = 'static'; }); }
-    else {
-      gsap.set(words, { z: -1400, opacity: 0, xPercent: -50, yPercent: -50 });
-      gsap.set(words[0], { z: -380, opacity: 0.75 });
-      var tl = gsap.timeline({ scrollTrigger: { trigger: tun, start: 'top top', end: '+=' + (n * (WIDE ? 60 : 50)) + '%', scrub: 0.6, pin: '.tn-pin', onUpdate: function (st) { var b = $('.tn-bar i'); if (b) b.style.transform = 'scaleX(' + st.progress + ')'; } } });
-      words.forEach(function (w, i) {
-        var t = i * 1.3, side = i % 2 ? 1 : -1;
-        tl.to(w, { z: 0, opacity: 1, rotation: side * 2, duration: 1, ease: 'power2.out' }, t)
-          .to(w, { z: 500, opacity: 0, x: side * 120, duration: 0.55, ease: 'power2.in' }, t + 1.15);
-      });
-      tl.to(tun, { backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--w1bg').trim(), duration: n * 1.3, ease: 'none' }, 0);
-    }
-  }
-
+  /* 7. the route ride lives in flow.js */
   /* 8. "Book these" prints a ticket from the tray, then the booking sheet opens */
   var tb = $('.tray-book'), pick = $('.pick');
   if (tb && pick) {

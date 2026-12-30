@@ -84,7 +84,7 @@
     gsap.timeline({ defaults: { ease: 'expo.out' } })
       .to('.s1 .ln > span', { y: 0, duration: 1.4, stagger: 0.09 }, 0.15)
       .to('.s1 [data-r]', { opacity: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.55)
-      .from('#gl', { opacity: 0, scale: 1.04, duration: 1.6, ease: 'power2.out' }, 0);
+      .from('#gl', { opacity: 0, duration: 1.6, ease: 'power2.out' }, 0);
   }
   if (pre && !RM && !sessionStorage.getItem('v5seen')) {
     sessionStorage.setItem('v5seen', '1');
@@ -108,8 +108,7 @@
   var wall = $('#show'), cis = $$('.ci'), giant = $('.giant span');
   cis.forEach(function (c) { gsap.set(c, { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: parseFloat(getComputedStyle(c).getPropertyValue('--r')) || 0 }); });
   if (wall && !RM) {
-    gsap.from(giant, { yPercent: 45, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: wall, start: 'top 75%' } });
-    gsap.from(cis, { opacity: 0, scale: 0.55, duration: 1.4, ease: 'back.out(1.5)', stagger: 0.1, scrollTrigger: { trigger: wall, start: 'top 70%' } });
+    /* entrance flights live in flow.js */
     gsap.from('.h5-cap > *', { opacity: 0, y: 30, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: wall, start: 'top 60%' } });
     if (FINE) {
       var qx = cis.map(function (c) { return gsap.quickTo(c, 'x', { duration: 1.1, ease: 'expo.out' }); });
@@ -206,7 +205,7 @@
       gsap.to(a, { xPercent: -30, yPercent: 40, rotation: -24, opacity: 0, duration: d, ease: 'power2.in' });
       gsap.to(b, { xPercent: 30, yPercent: 46, rotation: 28, opacity: 0, duration: d, ease: 'power2.in', onComplete: function () {
         a.remove(); b.remove(); top.style.visibility = ''; wrap.insertBefore(top, wrap.firstElementChild);
-        gsap.fromTo(top, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out', clearProps: 'scale' }); busy = false; } });
+        gsap.from(top, { y: -70, rotation: '+=9', opacity: 0, transformOrigin: '50% 0%', duration: 1.1, ease: 'elastic.out(1, 0.45)' }); busy = false; } });
     }
     wrap.addEventListener('click', tear);
     var btn = $('.offers .tear-btn'); if (btn) btn.addEventListener('click', tear);
@@ -226,7 +225,7 @@
       tiles.forEach(function (t, i) { var x = i % cols, y = Math.floor(i / cols), d = Math.hypot(x - ox, y - oy);
         var face = flipped ? 'i' : 'b'; $(face, t).style.background = c[0];
         setTimeout(function () { t.classList.toggle('flip', !flipped); }, RM ? 0 : d * 45); });
-      gsap.to(cp, { opacity: 0, duration: 0.25, onComplete: function () { show(k); gsap.to(cp, { opacity: 1, duration: 0.5, delay: 0.25 }); } });
+      if (window.__fwSwap && !RM) window.__fwSwap(q, function () { show(k); }); else { gsap.to(cp, { opacity: 0, duration: 0.25, onComplete: function () { show(k); gsap.to(cp, { opacity: 1, duration: 0.5, delay: 0.25 }); } }); }
       setTimeout(function () { flipped = !flipped; busy = false; }, RM ? 50 : 900);
     }
     box.addEventListener('click', function (e) { var t = e.target.closest('.tile'); go(t ? tiles.indexOf(t) : 0); });
@@ -293,17 +292,15 @@
   $$('.split').forEach(function (h) { if (h.closest('.hcopy')) return; gsap.to($$('.ln > span', h), { y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: h, start: 'top 86%' } }); });
   $$('[data-r]').forEach(function (el) { if (el.closest('.hcopy')) return; gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }); });
   $$('[data-clip]').forEach(function (el) { gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 88%' } }); });
-  $$('[data-speed-img]').forEach(function (img) { gsap.fromTo(img, { scale: 1.14, yPercent: -4 }, { scale: 1.02, yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
-  $$('.chip').forEach(function (c, i) { gsap.from(c, { x: -40, opacity: 0, duration: 0.9, ease: 'expo.out', delay: i * 0.05, scrollTrigger: { trigger: '.chips', start: 'top 85%' } }); });
-  if ($('.rc')) gsap.from('.rc', { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.reel', start: 'top 75%' } });
-  if ($('.poster')) gsap.from('.poster', { y: 100, rotation: 8, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.offers', start: 'top 75%' } });
+  $$('[data-speed-img]').forEach(function (img) { gsap.fromTo(img, { scale: 1.14, yPercent: -5 }, { scale: 1.14, yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  /* chips, cards and posters entrances live in flow.js */
 
   /* booking chat */
   var msgs = $$('.chat .msg'), steps = $$('.steps li');
   gsap.set(msgs, { opacity: 0, y: 16, scale: 0.97 });
   var chatTl = gsap.timeline({ paused: true });
   msgs.forEach(function (m, i) { chatTl.to(m, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, i * 0.6); });
-  function stepFor(p) { var k = p < 0.3 ? 0 : p < 0.62 ? 1 : 2; steps.forEach(function (s, i) { s.classList.toggle('on', i <= k); }); }
+  function stepFor(p) { if (window.__rail) { window.__rail(p); return; } var k = p < 0.3 ? 0 : p < 0.62 ? 1 : 2; steps.forEach(function (s, i) { s.classList.toggle('on', i <= k); }); }
   if (WIDE) ScrollTrigger.create({ trigger: '.story', start: 'top top', end: '+=120%', pin: true, scrub: 0.6, animation: chatTl, onUpdate: function (st) { stepFor(st.progress); } });
   else ScrollTrigger.create({ trigger: '.phone', start: 'top 75%', onEnter: function () { chatTl.play(); } });
 
