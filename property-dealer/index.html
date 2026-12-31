@@ -12,6 +12,7 @@
 <link rel="modulepreload" href="../assets/vendor/three-170/three.module.min.js">
 <link rel="stylesheet" href="../assets/v4/site.css">
 <link rel="stylesheet" href="../assets/v4/extras.css">
+<link rel="stylesheet" href="floors.css">
 <link rel="stylesheet" href="../assets/v5/v5.css">
 <link rel="stylesheet" href="../assets/v5/fx.css">
 <style>:root{--ink:#1f170c;--ink-2:#726c63;--paper:#f9f6f1;--line:#dad7d1;--butter:#f6f3ed;--sky:#aaacaa;--blush:#afbab4;--mint:#ead9c1;--st1:#ffffff;--st2:#f2efea;--st3:#e8e4df;--st4:#ddd9d3;--halo:45, 74, 58;--on-dark:#f7f4ec;--on-dark-2:#9d9c93;--deep:#0e100e;--w0bg:#e7dfcf;--w0fg:#1e2a22;--w1bg:#2d4a3a;--w1fg:#f1ece0;--w2bg:#c99a5b;--w2fg:#1f170c;--w3bg:#1f2420;--w3fg:#efe9dc;}@font-face{font-family:'Manrope';src:url('../assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}:root{--serif:'Manrope',Georgia,serif}h1,h2{font-weight:640!important;letter-spacing:-0.035em!important;line-height:1.02}h3,.qs summary,.mi b,.row h3{font-weight:560!important}h1 em,h2 em,.hcopy h2 em,.word em{font-style:normal;font-weight:380;opacity:.92}@media (min-width:900px){.hcopy h1{font-size:clamp(48px,5.6vw,86px)}}</style>
@@ -96,6 +97,40 @@
   </div>
 </section>
 
+
+
+<section class="fl" id="floors" aria-labelledby="flh">
+  <div class="fl-stage"><canvas class="fl-gl" aria-label="3D model of the building. Drag to turn it, pick a floor to open it."></canvas><img class="fl-fallback" src="img/c0.webp" alt="" width="640" height="640" hidden></div>
+  <div class="fl-head">
+    <span class="kick">Featured this week · Sector 12, Dwarka</span>
+    <h2 id="flh">Pick a floor.<br><em>Walk right in.</em></h2>
+    <p class="fl-hint">A builder floor on a 200 sq yd plot. Stilt parking, then one 3 BHK home on each floor. Drag to turn the building.</p>
+  </div>
+  <div class="fl-list">
+    <p class="fl-lt">Floors</p>
+    <div class="fl-fs"><button class="fl-f" type="button" aria-pressed="false" data-n="1st floor" data-s="sold" data-p="₹78 lakh" data-note="Sold in November. Ask us about the floors above."><b>1st floor</b><small>₹78 lakh</small><i class="st st-sold">Sold</i></button><button class="fl-f" type="button" aria-pressed="false" data-n="2nd floor" data-s="open" data-p="₹86 lakh" data-note="Ready to move in. Visits open this week."><b>2nd floor</b><small>₹86 lakh</small><i class="st st-open">Open</i></button><button class="fl-f" type="button" aria-pressed="false" data-n="3rd floor" data-s="hold" data-p="₹84 lakh" data-note="A family has this one on hold till Friday."><b>3rd floor</b><small>₹84 lakh</small><i class="st st-hold">On hold</i></button><button class="fl-f" type="button" aria-pressed="false" data-n="4th floor" data-s="open" data-p="₹92 lakh" data-note="Top floor, comes with roof rights."><b>4th floor</b><small>₹92 lakh</small><i class="st st-open">Open</i></button></div>
+    <p class="fl-key"><span><i class="st-open"></i>Open for visits</span><span><i class="st-hold"></i>On hold</span><span><i class="st-sold"></i>Sold</span></p>
+  </div>
+  <div class="fl-tag" aria-hidden="true"></div>
+  <div class="fl-labels" aria-hidden="true"></div>
+  <aside class="fl-sheet" aria-live="polite" hidden>
+    <button class="fl-back" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All floors</button>
+    <p class="fl-st"></p>
+    <h3 class="fl-name"></h3>
+    <p class="fl-note"></p>
+    <dl class="fl-facts"><div><dt>Carpet area</dt><dd>1,550 sq ft</dd></div><div><dt>Rooms</dt><dd>3 bed, 2 bath</dd></div><div><dt>Facing</dt><dd>Park in front</dd></div><div><dt>Parking</dt><dd>1 car in stilt</dd></div></dl>
+    <p class="fl-price"></p>
+    <div class="fl-cta"><button class="btn btn-ink fl-walk" type="button">Walk in <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-line fl-book" href="https://wa.me/919000000000" target="_blank" rel="noopener"><span>Book a visit</span></a></div>
+  </aside>
+  <div class="fl-tour" hidden>
+    <button class="fl-out" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to the plan</button>
+    <div class="fl-mini"><svg viewBox="0 0 128 153" aria-hidden="true"><g class="rooms"></g><path class="cone"/><circle class="dot" r="3.4"/></svg><p><b class="fl-rn"></b><small class="fl-rs"></small></p></div>
+    <p class="fl-drag">Drag to look around. Tap a sign to walk there.</p>
+    <div class="fl-strip"><button class="fl-room" type="button" data-k="living" aria-current="false"><img alt="" width="122" height="76" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span>Living</span></button><button class="fl-room" type="button" data-k="kitchen" aria-current="false"><img alt="" width="122" height="76" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span>Kitchen</span></button><button class="fl-room" type="button" data-k="main" aria-current="false"><img alt="" width="122" height="76" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span>Main bedroom</span></button><button class="fl-room" type="button" data-k="bed2" aria-current="false"><img alt="" width="122" height="76" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span>Second bedroom</span></button><button class="fl-room" type="button" data-k="bath" aria-current="false"><img alt="" width="122" height="76" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span>Bathroom</span></button></div>
+  </div>
+  <div class="fl-signs"></div>
+  <div class="fl-flash" aria-hidden="true"></div>
+</section>
 
 <section class="v5s pick" aria-labelledby="pickh" data-tk="Your visit" data-tks="Ready to book" data-mode="sum" data-one="area" data-many="areas" data-none="Nothing picked yet">
   <div class="pick-in">
@@ -273,5 +308,6 @@
 <script type="application/json" id="bookcfg">{"lang": "en", "biz": "Apna Ghar Properties", "wa": "919000000000", "where": "Office 7, Sewak Park Market, Dwarka Mor, New Delhi 110059", "services": [["2 BHK builder floors", "from ₹48 lakh"], ["3 BHK builder floors", "from ₹78 lakh"], ["DDA flats", "from ₹65 lakh"], ["Residential plots", "from ₹32 lakh"], ["Rentals", "from ₹14,000 / month"], ["Home loan help", "free service"]], "prefix": "AG", "title": "Book a site visit", "sub": "We pick you up, show you 3 to 4 homes that fit, and drop you back. Free.", "svcLabel": "What are you looking for", "slots": {"step": 60, "dur": 90}, "cta": "Book site visit", "extras": [{"id": "budget", "label": "Budget", "type": "select", "ph": "Pick a range", "options": ["Under 40 lakh", "40 to 70 lakh", "70 lakh to 1 crore", "Above 1 crore", "Rent under 20,000", "Rent above 20,000"]}], "notesPh": "Sector you like, floor, parking, school nearby", "notesLabel": "Must haves", "done": "Our agent will call you to fix the pickup point. Site visits are always free."}</script>
 <script src="../assets/v4/extras.js" defer></script>
 <script type="module">import { boot } from '../assets/v4/scene.js'; import build from '../assets/v4/models/property.js'; boot(build);</script>
+<script type="module" src="floors.js"></script>
 </body>
 </html>
