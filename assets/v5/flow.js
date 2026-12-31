@@ -355,6 +355,17 @@
     ScrollTrigger.create({ trigger: fig, start: 'top 92%', end: 'top 35%', onUpdate: function (st) { sm.set(st.progress); } });
   })();
 
+  /* no WebGL on this device: show a still picture in place of the live 3D */
+  (function () {
+    var hero = $('#hero'); if (!hero) return;
+    var put = function () {
+      if (!document.documentElement.classList.contains('no-gl') || $('.gl-fallback', hero)) return;
+      var im = document.createElement('img'); im.className = 'gl-fallback'; im.alt = ''; im.src = 'img/c0.webp';
+      var gl = $('#gl'); (gl && gl.parentNode ? gl.parentNode : hero).appendChild(im); if (gl) gl.style.display = 'none';
+    };
+    new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); put();
+  })();
+
   /* pins were made in different files, so put every trigger back in page order before measuring */
   var resort = function () { ScrollTrigger.getAll().forEach(function (t) { var el = t.pin || t.trigger; if (el && el.getBoundingClientRect) t.refreshPriority = -Math.round(el.getBoundingClientRect().top + scrollY); }); ScrollTrigger.sort(); ScrollTrigger.refresh(); };
   resort();

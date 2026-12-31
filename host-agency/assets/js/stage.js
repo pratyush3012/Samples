@@ -16,8 +16,8 @@ function start(host) {
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
-  catch (e) { host.classList.add('no-gl'); return; }
-  if (!renderer.getContext()) { host.classList.add('no-gl'); return; }
+  catch (e) { host.classList.add('no-gl'); copyOnly(host, mode); return; }
+  if (!renderer.getContext()) { host.classList.add('no-gl'); copyOnly(host, mode); return; }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -520,4 +520,19 @@ function start(host) {
   }
   const go = () => { host.classList.add('ready'); frame(); };
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+}
+
+function copyOnly(host, mode) {
+  if (mode !== 'pin') return;
+  const steps = document.querySelectorAll('[data-chap]'), pills = document.querySelectorAll('[data-pill]');
+  const cl = (v, a, b) => Math.min(b, Math.max(a, v));
+  const sm2 = (a, b, x) => { const k = cl((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+  const wn = (p, c, w) => sm2(c - w, c - w * 0.3, p) * (1 - sm2(c + w * 0.3, c + w, p));
+  let p = 0, tg = 0;
+  const read = () => { const r = host.closest('.stage').getBoundingClientRect(); tg = cl(-r.top / Math.max(1, r.height - innerHeight), 0, 1) * 5.2; };
+  addEventListener('scroll', read, { passive: true }); read();
+  (function f() { requestAnimationFrame(f); if (Math.abs(tg - p) < 0.001 && f.done) return; f.done = true; p += (tg - p) * 0.15;
+    const cur = Math.min(5, Math.round(p));
+    steps.forEach(s => { const c = +s.dataset.chap; const a = c === 0 ? 1 - sm2(0.2, 0.5, p) : wn(p, c, 0.62); s.style.opacity = a.toFixed(3); s.style.transform = 'translateY(' + ((1 - a) * 24).toFixed(1) + 'px)'; s.style.visibility = a < 0.02 ? 'hidden' : 'visible'; s.classList.toggle('on', a > 0.35); });
+    pills.forEach(pl => pl.classList.toggle('on', +pl.dataset.pill === cur)); })();
 }
