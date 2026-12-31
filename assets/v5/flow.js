@@ -324,6 +324,7 @@
   (function () {
     if (RM) return;
     $$('.hcopy.s2 h2, .hcopy.s3 h2').forEach(function (h) {
+      if (!h.getAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
       var cs = chars(h, 'hc'), box = h.closest('.hcopy'), was = false;
       gsap.set(cs, { yPercent: 110, rotationX: -80, opacity: 0, transformPerspective: 600, transformOrigin: '50% 100%' });
       new MutationObserver(function () {

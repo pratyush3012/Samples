@@ -38,6 +38,7 @@
   if (!RM) {
     $$('.split').forEach(function (h) {
       if (h.closest('.hcopy')) return;
+      if (!h.getAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
       var lines = $$('.ln > span', h);
       gsap.killTweensOf(lines); gsap.set(lines, { y: 0 });
       lines.forEach(splitChars);
