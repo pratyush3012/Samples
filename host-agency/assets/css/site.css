@@ -636,3 +636,4 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .menu-open .logo svg{border-radius:14px;box-shadow:0 0 0 1px rgba(var(--softrgb),.45)}
 
 .cglow{display:none!important}
+@media(max-width:900px){.smp{top:76px!important;bottom:auto!important;left:10px!important;padding:5px 10px 5px 6px!important;font-size:11px!important}}

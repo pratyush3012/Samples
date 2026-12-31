@@ -82,7 +82,7 @@
         pts.push([W + 40, H * 0.5]);
       } else {
         pts.push([W * 0.14, -30]);
-        for (var j = 0; j < n; j++) pts.push([W * (j % 2 ? 0.2 : 0.1), H * (0.22 + 0.62 * j / Math.max(1, n - 1))]);
+        for (var j = 0; j < n; j++) pts.push([W * (j % 2 ? 0.2 : 0.1), H * (0.24 + 0.52 * j / Math.max(1, n - 1))]);
         pts.push([W * 0.14, H + 30]);
       }
       var d = smooth(pts); ghost.setAttribute('d', d); line.setAttribute('d', d);
@@ -106,7 +106,7 @@
           lx = clamp(lx, W * 0.03, W * 0.97 - ww);
           w.style.left = lx + 'px'; w.style.transform = 'translateY(' + (s % 2 ? '0' : '-100%') + ')';
         } else {
-          w.style.left = (sp[0] + 34) + 'px'; w.style.top = sp[1] + 'px'; w.style.transform = 'translateY(-50%)';
+          w.style.left = (sp[0] + 30) + 'px'; w.style.top = sp[1] + 'px'; w.style.transform = 'translateY(-50%)'; w.style.maxWidth = (W - sp[0] - 30 - W * 0.06) + 'px';
         }
       }
       if (WIDE && !layout.fit) {
@@ -212,7 +212,7 @@
     var draw = function (t) {
       cards.forEach(function (c, i) {
         var tk = clamp(t * 1.5 - (cards.length - 1 - i) * 0.07, 0, 1), m = eOut(tk);
-        gsap.set(c, { x: -(offs[i] || 0) * (1 - m) + (1 - m) * i * 6, rotationY: (1 - m) * -38, transformPerspective: 1200, zIndex: cards.length - i });
+        gsap.set(c, { x: -(offs[i] || 0) * (1 - m) + (1 - m) * i * 6, rotationY: (1 - m) * (WIDE ? -38 : -12), transformPerspective: 1200, zIndex: cards.length - i });
       });
     };
     var sm = smoother(draw, 0.13);

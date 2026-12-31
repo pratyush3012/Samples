@@ -67,7 +67,8 @@
         var d = (base + rel + gsap.getProperty(c, 'x') + c.offsetWidth / 2 - cx) / innerWidth;
         if (Math.abs(d - last[i]) < 0.0015) return; last[i] = d;
         var dc = Math.max(-0.8, Math.min(0.8, d));
-        gsap.set(c, { rotation: dc * (WIDE ? 9 : 7), y: dc * dc * (WIDE ? 120 : 70), scale: 1 - Math.min(0.12, Math.abs(dc) * 0.14) });
+        if (WIDE) gsap.set(c, { rotation: dc * 9, y: dc * dc * 120, scale: 1 - Math.min(0.12, Math.abs(dc) * 0.14) });
+        else gsap.set(c, { rotation: dc * 2, y: 0, scale: 1 });
       });
     };
     var on = false;

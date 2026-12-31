@@ -188,6 +188,7 @@
     var dist = function () { var lc = cards[cards.length - 1], rel = lc.offsetParent === track ? lc.offsetLeft : lc.offsetLeft - track.offsetLeft; return Math.max(0, track.getBoundingClientRect().left - gsap.getProperty(track, 'x') + rel + lc.offsetWidth - innerWidth + 40); };
     var skew = gsap.quickTo(cards, 'skewX', { duration: 0.45, ease: 'power3.out' });
     var cols = cards.map(function (c) { return getComputedStyle(c).getPropertyValue('--cbg').trim(); });
+    reel.style.backgroundColor = 'color-mix(in srgb, ' + cols[0] + ', #000 74%)';
     gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: reel, start: 'top top', end: function () { return '+=' + dist(); }, pin: '.reel-pin', scrub: 0.7, invalidateOnRefresh: true,
       onUpdate: function (s) { if (WIDE) skew(gsap.utils.clamp(-9, 9, s.getVelocity() / -240)); if (bar) bar.style.transform = 'scaleX(' + s.progress + ')'; var k = Math.min(cards.length - 1, Math.floor(s.progress * cards.length)); reel.style.backgroundColor = 'color-mix(in srgb, ' + cols[k] + ', #000 74%)'; } } });
   })();
