@@ -175,7 +175,7 @@
       };
       var prog = 0, act = false;
       draw(0);
-      ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top 22%', onUpdate: function (st) { prog = st.progress; }, onToggle: function (st) { act = st.isActive; if (!act) draw(st.progress > 0.5 ? 1 : 0); } });
+      ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top 22%', onUpdate: function (st) { prog = st.progress; draw(prog); }, onToggle: function (st) { act = st.isActive; }, onLeave: function () { act = false; draw(1); }, onLeaveBack: function () { act = false; draw(0); }, onRefresh: function (st) { prog = st.progress; draw(prog); } });
       gsap.ticker.add(function () { if (act) draw(prog); });
     });
   }
@@ -230,7 +230,7 @@
       tl.from(p, { y: -innerHeight * 0.7, duration: 0.8, ease: 'power3.in' }, d)
         .from(p, { rotation: (i % 2 ? '-=' : '+=') + '34', duration: 2.2, ease: 'elastic.out(1.1, 0.28)' }, d + 0.6);
     });
-    ScrollTrigger.create({ trigger: '.offers', start: 'top 65%', once: true, onEnter: function () { tl.play(); } });
+    var st5 = ScrollTrigger.create({ trigger: '.offers', start: 'top 65%', onUpdate: function (st) { if (st.progress > 0 && !tl.isActive() && tl.progress() === 0) tl.play(); }, onRefresh: function (st) { if (st.progress > 0 && tl.progress() === 0) tl.progress(1); } });
   })();
 
   /* 6. picker chips unfold like flaps, their thumbs roll in */
@@ -238,13 +238,15 @@
     var cs = $$('.chip'); if (!cs.length || RM) return;
     cs.forEach(function (c) { c.style.transition = 'none'; });
     gsap.set(cs, { rotationX: -100, opacity: 0, transformOrigin: '50% 0%', transformPerspective: 700 });
-    ScrollTrigger.create({ trigger: '.chips', start: 'top 85%', once: true, onEnter: function () {
+    var chipsGo = false;
+    ScrollTrigger.create({ trigger: '.chips', start: 'top 85%', onUpdate: function (st) { if (st.progress > 0) go(); }, onRefresh: function (st) { if (st.progress > 0) go(); } });
+    function go() { if (chipsGo) return; chipsGo = true; (function () {
       cs.forEach(function (c, i) {
         gsap.fromTo(c, { rotationX: -100, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.9, ease: 'back.out(1.7)', delay: i * 0.08, overwrite: true,
           onComplete: function () { gsap.set(c, { clearProps: 'transform,opacity,transformOrigin' }); c.style.transition = ''; } });
         var im = $('.th img', c); if (im) gsap.fromTo(im, { x: -90, rotation: -360 }, { x: 0, rotation: 0, duration: 1.1, ease: 'power3.out', delay: i * 0.08 + 0.1 });
       });
-    } });
+    })(); }
   })();
 
   /* 7. review words fall out, the next review drops in word by word */
@@ -353,5 +355,9 @@
     ScrollTrigger.create({ trigger: fig, start: 'top 92%', end: 'top 35%', onUpdate: function (st) { sm.set(st.progress); } });
   })();
 
-  addEventListener('load', function () { ScrollTrigger.refresh(); });
+  /* pins were made in different files, so put every trigger back in page order before measuring */
+  var resort = function () { ScrollTrigger.getAll().forEach(function (t) { var el = t.pin || t.trigger; if (el && el.getBoundingClientRect) t.refreshPriority = -Math.round(el.getBoundingClientRect().top + scrollY); }); ScrollTrigger.sort(); ScrollTrigger.refresh(); };
+  resort();
+  addEventListener('load', resort);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resort);
 })();

@@ -58,11 +58,15 @@
   /* 5. service cards ride on a curve, nearest one stands straight */
   var reel = $('.reel'), track = $('.reel-track'), cards = $$('.rc');
   if (reel && cards.length && !RM) {
+    var last = cards.map(function () { return 9; });
     var arc = function () {
-      var cx = innerWidth / 2;
-      cards.forEach(function (c) {
-        var r = c.getBoundingClientRect(), d = ((r.left + r.width / 2) - cx) / innerWidth;
-        gsap.set(c, { rotation: d * (WIDE ? 9 : 7), y: d * d * (WIDE ? 120 : 70), scale: 1 - Math.min(0.12, Math.abs(d) * 0.14) });
+      var cx = innerWidth / 2, tr = track || reel, base = tr.getBoundingClientRect().left - (track ? track.scrollLeft : 0);
+      cards.forEach(function (c, i) {
+        var rel = c.offsetParent === tr ? c.offsetLeft : c.offsetLeft - tr.offsetLeft;
+        var d = (base + rel + gsap.getProperty(c, 'x') + c.offsetWidth / 2 - cx) / innerWidth;
+        if (Math.abs(d - last[i]) < 0.0015) return; last[i] = d;
+        var dc = Math.max(-0.8, Math.min(0.8, d));
+        gsap.set(c, { rotation: dc * (WIDE ? 9 : 7), y: dc * dc * (WIDE ? 120 : 70), scale: 1 - Math.min(0.12, Math.abs(dc) * 0.14) });
       });
     };
     var on = false;

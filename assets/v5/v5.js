@@ -183,12 +183,13 @@
     var reel = $('.reel'); if (!reel) return;
     var track = $('.reel-track', reel), cards = $$('.rc', reel), bar = $('.reel-bar i', reel);
     cards.forEach(function (c) { c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } }); });
-    if (!WIDE || RM) return;
-    var dist = function () { return Math.max(0, track.scrollWidth - innerWidth + 40); };
+    if (RM) return;
+    reel.classList.add('pinned');
+    var dist = function () { var lc = cards[cards.length - 1], rel = lc.offsetParent === track ? lc.offsetLeft : lc.offsetLeft - track.offsetLeft; return Math.max(0, track.getBoundingClientRect().left - gsap.getProperty(track, 'x') + rel + lc.offsetWidth - innerWidth + 40); };
     var skew = gsap.quickTo(cards, 'skewX', { duration: 0.45, ease: 'power3.out' });
     var cols = cards.map(function (c) { return getComputedStyle(c).getPropertyValue('--cbg').trim(); });
     gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: reel, start: 'top top', end: function () { return '+=' + dist(); }, pin: '.reel-pin', scrub: 0.7, invalidateOnRefresh: true,
-      onUpdate: function (s) { skew(gsap.utils.clamp(-9, 9, s.getVelocity() / -240)); if (bar) bar.style.transform = 'scaleX(' + s.progress + ')'; var k = Math.min(cards.length - 1, Math.floor(s.progress * cards.length)); reel.style.backgroundColor = 'color-mix(in srgb, ' + cols[k] + ', #000 74%)'; } } });
+      onUpdate: function (s) { if (WIDE) skew(gsap.utils.clamp(-9, 9, s.getVelocity() / -240)); if (bar) bar.style.transform = 'scaleX(' + s.progress + ')'; var k = Math.min(cards.length - 1, Math.floor(s.progress * cards.length)); reel.style.backgroundColor = 'color-mix(in srgb, ' + cols[k] + ', #000 74%)'; } } });
   })();
 
   /* tear off offers */
@@ -274,13 +275,7 @@
 
   /* cursor and magnetic buttons */
   if (FINE && !RM) {
-    var cur = document.createElement('div'), lab = document.createElement('div'); cur.className = 'cur'; lab.className = 'cur-l'; document.body.appendChild(cur); document.body.appendChild(lab);
-    var cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3.out' }), cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3.out' });
-    var lx = gsap.quickTo(lab, 'x', { duration: 0.35, ease: 'power3.out' }), ly = gsap.quickTo(lab, 'y', { duration: 0.35, ease: 'power3.out' });
-    addEventListener('pointermove', function (e) { cx(e.clientX); cy(e.clientY); lx(e.clientX); ly(e.clientY); });
-    document.addEventListener('pointerover', function (e) {
-      var t = e.target.closest('[data-cur]'); cur.classList.toggle('big', !!t); lab.classList.toggle('on', !!t); lab.textContent = t ? t.getAttribute('data-cur') : '';
-    });
+    /* no custom cursor dot: the normal pointer stays */
     $$('.btn').forEach(function (b) {
       var bx = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'elastic.out(1,0.5)' }), by = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'elastic.out(1,0.5)' });
       b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); bx((e.clientX - r.left - r.width / 2) * 0.25); by((e.clientY - r.top - r.height / 2) * 0.35); });

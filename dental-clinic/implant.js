@@ -14,7 +14,7 @@ try {
   document.documentElement.classList.add('no-gl');
   throw e;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.5));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
