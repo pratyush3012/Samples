@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner desk demo · Go Strong Gym sample</title>
+<meta name="claude:search" content="Owner desk demo for a gym: members list, fees pending, one tap WhatsApp and SMS fee reminders, check in, trial requests, plan editor and a 3D fee chart. Dark graphite and brass dashboard with a PIN keypad.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0a">
+<link rel="stylesheet" href="css/admin.css?v=20270101j">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div class="demo-strip">Sample owner desk by Pratyush · not the gym's real desk · all members and numbers are made up · nothing is sent unless you tap a WhatsApp or SMS button</div>
+
+<!-- PIN gate -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <svg viewBox="0 0 40 40" class="gmark" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 2v5M20 33v5M2 20h5M33 20h5" stroke="currentColor" stroke-width="3"/></svg>
+    <h1>Owner desk</h1>
+    <p>Go Strong Gym</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad">
+      <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button class="ghost" data-k="clr">Clear</button><button>0</button><button class="ghost" data-k="del">Back</button>
+    </div>
+    <p class="hint">Demo PIN is 5555</p>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a class="brand" href="index.html" title="Open the website"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>GO STRONG<small>Owner desk</small></span></a>
+    <nav class="tabs" id="tabs">
+      <button data-v="dash" class="on"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/></svg><span>Today</span></button>
+      <button data-v="members"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.7 0-8 1.3-8 4v3h8v-3c0-1 .4-2.3 2.2-3.4A11 11 0 0 0 8 13zm8 0c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4z"/></svg><span>Members</span></button>
+      <button data-v="fees"><svg viewBox="0 0 24 24"><path d="M6 3h12v2h-3.2a5 5 0 0 1 1.1 2H18v2h-2.1A5 5 0 0 1 11 13h-.4l6.2 7h-2.7l-6.2-7V11H11a3 3 0 0 0 2.8-2H6V7h7.8A3 3 0 0 0 11 5H6z"/></svg><span>Fees</span><b class="badge" id="feeBadge"></b></button>
+      <button data-v="checkin"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Check in</span></button>
+      <button data-v="trials"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg><span>Trials</span><b class="badge" id="leadBadge"></b></button>
+      <button data-v="plans"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3"/></svg><span>Plans</span></button>
+      <button data-v="messages"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.2L4 17.2zm2 3v2h12V7zm0 4v2h8v-2z"/></svg><span>Messages</span></button>
+      <button data-v="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 3.5-3.5 3.5 3.5 0 0 1-3.5 3.5z"/></svg><span>Settings</span></button>
+    </nav>
+    <a class="site-link" href="index.html">Open website</a>
+  </aside>
+
+  <main class="main">
+    <header class="bar">
+      <div><p class="date" id="todayLabel"></p><h1 id="viewTitle">Today</h1></div>
+      <div class="bar-r">
+        <label class="search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><input id="q" placeholder="Search name or number"></label>
+        <button class="btn" id="addBtn">Add member</button>
+      </div>
+    </header>
+
+    <!-- TODAY -->
+    <section class="view on" id="v-dash">
+      <div class="kpis">
+        <article class="kpi"><span>Active members</span><b data-k="active">0</b><small id="kActiveSub"></small></article>
+        <article class="kpi hot"><span>Fees pending</span><b data-k="pendingAmt" data-rs="1">0</b><small id="kPendSub"></small></article>
+        <article class="kpi"><span>Plans ending in 7 days</span><b data-k="soon">0</b><small>Send a renewal note</small></article>
+        <article class="kpi"><span>Collected this month</span><b data-k="month" data-rs="1">0</b><small id="kMonthSub"></small></article>
+      </div>
+      <div class="dash-grid">
+        <article class="panel plate-panel">
+          <div class="ph"><h2>Fee plate</h2><span class="muted">This month's money, collected vs pending</span></div>
+          <div class="plate-wrap"><canvas id="plateCanvas"></canvas><div class="plate-mid"><b id="platePct">0%</b><span>collected</span></div></div>
+          <div class="legend"><span><i class="c1"></i>Collected <b id="lgC"></b></span><span><i class="c2"></i>Pending <b id="lgP"></b></span></div>
+        </article>
+        <article class="panel">
+          <div class="ph"><h2>Pending right now</h2><button class="btn sm" id="remindAllDash">Remind all</button></div>
+          <ul class="list" id="pendList"></ul>
+        </article>
+        <article class="panel">
+          <div class="ph"><h2>Ending this week</h2><span class="muted">Renew before they drift away</span></div>
+          <ul class="list" id="soonList"></ul>
+        </article>
+        <article class="panel">
+          <div class="ph"><h2>Floor today</h2><button class="btn ghost sm" data-go="checkin">Check in</button></div>
+          <div class="mini-stats"><div><b id="ciCount">0</b><span>checked in</span></div><div><b id="leadCount">0</b><span>new trial requests</span></div></div>
+          <ul class="list compact" id="logList"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- MEMBERS -->
+    <section class="view" id="v-members">
+      <div class="filters" id="mFilters"></div>
+      <div class="table" id="mTable"></div>
+    </section>
+
+    <!-- FEES -->
+    <section class="view" id="v-fees">
+      <div class="fee-top panel">
+        <div><span class="muted">Total pending</span><b id="feeTotal">Rs 0</b><small id="feeCountLine"></small></div>
+        <div class="fee-actions"><button class="btn" id="remindAll">Remind all on WhatsApp</button><button class="btn ghost" data-go="messages">Edit the message</button></div>
+      </div>
+      <div class="table" id="feeTable"></div>
+    </section>
+
+    <!-- CHECK IN -->
+    <section class="view" id="v-checkin">
+      <div class="panel ci-panel">
+        <label class="bigsearch"><input id="ciQ" placeholder="Type a name or last 4 digits"></label>
+        <div class="ci-results" id="ciResults"></div>
+      </div>
+      <div class="panel"><div class="ph"><h2>Checked in today</h2><span class="muted" id="ciLine"></span></div><ul class="list" id="ciList"></ul></div>
+    </section>
+
+    <!-- TRIALS -->
+    <section class="view" id="v-trials">
+      <p class="note">Trial requests from the website form land here. Call or WhatsApp them, then turn them into members in one tap</p>
+      <div class="table" id="leadTable"></div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="view" id="v-plans">
+      <p class="note">Change a plan here and the plan cards on the website update on this device</p>
+      <div class="plan-edit" id="planEdit"></div>
+      <button class="btn ghost" id="addPlan">Add a plan</button>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="view" id="v-messages">
+      <div class="msg-grid" id="msgGrid"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="v-settings">
+      <div class="panel form-panel">
+        <label>UPI id shown in fee reminders<input id="sUpi"></label>
+        <label>Desk PIN<input id="sPin" inputmode="numeric" maxlength="6"></label>
+        <button class="btn" id="saveSettings">Save</button>
+      </div>
+      <div class="panel form-panel">
+        <h2>Your data</h2>
+        <p class="muted" id="storeLine"></p>
+        <div class="row-btns"><button class="btn ghost" id="exportCsv">Copy members for Excel</button><button class="btn ghost danger" id="resetDemo">Reset demo data</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- drawer + modal -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true"><button class="x" data-close aria-label="Close">×</button><div id="drawerBody"></div></aside>
+<div class="modal" id="modal" aria-hidden="true"><div class="mcard"><button class="x" data-close aria-label="Close">×</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/admin.js?v=20270101j"></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go Strong Gym · Sample website</title>
+<meta name="claude:search" content="Website for a local gym with a 3D hero where iron letters drop and weight plates roll in, then the camera flies through a plate into the gym. Sections for training zones, coach, membership plans shown as 3D member cards you can put your name on and flip, Google reviews, timings, map and a trial booking form. Graphite and brass, bold condensed type. The hero is an AI made video of a deadlift that loops quietly behind the headline, in a dark gym with a charcoal slatted wall and LED tube lights. Cinematic gym photos lead each section and reviews spin in a 3D ring.">
+<meta name="description" content="Go Strong Gym in Gopal Nagar Extension, Najafgarh. 4.8 stars from 118 Google reviews. Open 5 AM to 10 PM, Monday to Saturday. Free weights, functional rig, cardio, group classes and coaching.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/floor.webp" as="image">
+<link rel="preload" href="img/functional.webp" as="image">
+<link rel="stylesheet" href="css/site.css?v=20270101j">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div class="preview-bar"><span class="pb-long">Sample website made for Go Strong Gym by Pratyush · nothing you fill here is sent · prices to be confirmed at the desk</span><span class="pb-short">Sample website made for Go Strong Gym</span></div>
+<div class="concept-tag">Sample website</div>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-bar"><span class="ld-plate l1"></span><span class="ld-plate l2"></span><span class="ld-rod"></span><span class="ld-plate r2"></span><span class="ld-plate r1"></span></div>
+  <div class="ld-kg"><b id="ldNum">0</b> KG</div>
+  <div class="ld-word">Chalking up</div>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero" aria-label="Go Strong Gym home">
+    <svg viewBox="0 0 40 40" class="mark" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="20" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 2v5M20 33v5M2 20h5M33 20h5" stroke="currentColor" stroke-width="3"/></svg>
+    <span>GO STRONG</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#zones">The floor</a><a href="#coach">Coach</a><a href="#plans">Plans</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+  </nav>
+  <div class="top-r">
+    <span class="live" id="liveChip"><i></i><span>Checking hours</span></span>
+    <a class="btn ghost sm call-btn" href="tel:+918750000855">Call</a>
+    <a class="btn sm" href="#trial">Book a trial</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-plate" aria-hidden="true"></div>
+  <nav>
+    <a href="#zones"><em>01</em>The floor</a>
+    <a href="#coach"><em>02</em>Coach</a>
+    <a href="#plans"><em>03</em>Plans</a>
+    <a href="#reviews"><em>04</em>Reviews</a>
+    <a href="#visit"><em>05</em>Visit</a>
+  </nav>
+  <div class="menu-cta"><a class="btn" href="#trial">Book a trial</a><a class="btn ghost" href="tel:+918750000855">Call 87500 00855</a></div>
+</div>
+
+<main>
+<!-- HERO: scroll lifts the bar, frame by frame -->
+<section id="hero" class="hero">
+  <div class="hero-pin">
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="img/gen/hero-poster.webp" aria-label="An athlete deadlifts a loaded barbell in a dark gym with a slatted wall and LED tube lights">
+      <source src="video/hero.webm" type="video/webm">
+      <source src="video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="lift-shade" aria-hidden="true"></div>
+    <div class="hero-head"><p class="lift-kick">5 AM · Najafgarh</p><p class="lift-big">This is<br>Go Strong</p></div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Gopal Nagar Extension · Najafgarh</p>
+      <h1 class="sr">Go Strong Gym</h1>
+      <p class="hero-line">Najafgarh's 4.8 star iron house<br><span>Doors open at 5 AM</span></p>
+      <div class="hero-cta">
+        <a class="btn lg magnet" href="#trial">Book a trial visit</a>
+        <a class="btn ghost lg magnet" href="https://wa.me/918750000855?text=Hi%2C%20I%20saw%20your%20website.%20I%20want%20to%20know%20about%20membership." target="_blank" rel="noopener">WhatsApp the desk</a>
+      </div>
+      <a class="rating-pill" href="https://www.google.com/maps/search/?api=1&query=Go%20Strong%20Gym&query_place_id=ChIJ6w5jhMUPDTkRkostzjb2Cns" target="_blank" rel="noopener">
+        <b>4.8</b><span class="stars" aria-hidden="true">★★★★★</span><span>118 Google reviews</span>
+      </a>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll to walk in</span><i></i></div>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section id="inside" class="inside">
+  <div class="inside-media"><img src="img/functional.webp" alt="Red functional rig with battle ropes, kettlebells and a heavy bag at Go Strong Gym" decoding="async"></div>
+  <div class="inside-copy">
+    <p class="kicker">You just walked in</p>
+    <h2 class="big split">Walk in at 5 AM<br>The iron is already waiting</h2>
+    <p class="lede">Dumbbell racks, power racks, plate machines, a functional rig and a class floor. All under one roof on Najafgarh Bahadurgarh Road</p>
+  </div>
+  <div class="stats" id="stats">
+    <div class="stat"><b data-count="4.8" data-dec="1">0</b><span>Google rating</span></div>
+    <div class="stat"><b data-count="118">0</b><span>Google reviews</span></div>
+    <div class="stat"><b data-count="101">0</b><span>Five star reviews</span></div>
+    <div class="stat"><b data-count="17">0</b><span>Hours open a day</span></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="band-row r1"><span>LIFT</span><i>●</i><span>SWEAT</span><i>●</i><span>REPEAT</span><i>●</i><span>GO STRONG</span><i>●</i><span>LIFT</span><i>●</i><span>SWEAT</span><i>●</i><span>REPEAT</span><i>●</i><span>GO STRONG</span><i>●</i></div>
+  <div class="band-row r2"><span>5 AM CLUB</span><i>●</i><span>NAJAFGARH</span><i>●</i><span>NO EXCUSES</span><i>●</i><span>5 AM CLUB</span><i>●</i><span>NAJAFGARH</span><i>●</i><span>NO EXCUSES</span><i>●</i></div>
+</div>
+
+<!-- CHALK: one big photo moment -->
+<section class="chalk" aria-label="Chalk up">
+  <div class="chalk-media"><img src="img/gen/chalk.webp" alt="" decoding="async"></div>
+  <canvas class="dust" id="chalkDust" aria-hidden="true"></canvas>
+  <div class="chalk-copy">
+    <p class="kicker">Before every heavy set</p>
+    <h2 class="big mask-lines"><span><i>Chalk up</i></span><span><i>The rest is reps</i></span></h2>
+  </div>
+</section>
+
+<!-- ZONES: pinned 3D object stage + sliding cards -->
+<section id="zones" class="zones">
+  <div class="zones-pin">
+    <div class="zones-head">
+      <p class="kicker">The floor</p>
+      <h2 class="big split">Five corners<br>One goal</h2>
+    </div>
+    <div class="zone-stage" id="zoneStage" aria-hidden="true">
+      <img data-k="dumbbell" src="img/gen/dumbbells.webp" alt="" decoding="async">
+      <img data-k="rack" src="img/gen/plate.webp" alt="" decoding="async">
+      <img data-k="kettlebell" src="img/gen/bag.webp" alt="" decoding="async">
+      <img data-k="mat" src="img/class.webp" alt="" decoding="async">
+      <img data-k="stopwatch" src="img/gen/emptygym.webp" alt="" decoding="async">
+    </div>
+    <div class="zone-count"><b id="zoneNum">01</b><span>/ 05</span></div>
+    <div class="zone-track" id="zoneTrack">
+      <article class="zone" data-obj="dumbbell">
+        <p class="z-num">01</p><h3>Free weights</h3>
+        <p>From light pinks to the heavy black ones, all on one long rack in front of the mirrors</p>
+        <figure><img src="img/floor.webp" alt="Dumbbell rack at Go Strong Gym" decoding="async"></figure>
+      </article>
+      <article class="zone" data-obj="rack">
+        <p class="z-num">02</p><h3>Racks and machines</h3>
+        <p>Power racks, a lifting platform and plate loaded machines for squat, press and pull days</p>
+        <figure><img src="img/floor.webp" alt="Power racks and machines at Go Strong Gym" decoding="async" style="object-position:62% 60%"></figure>
+      </article>
+      <article class="zone" data-obj="kettlebell">
+        <p class="z-num">03</p><h3>Functional rig</h3>
+        <p>Pull up rig, battle ropes, kettlebells and a heavy bag. For days you want to move, not just lift</p>
+        <figure><img src="img/functional.webp" alt="Red functional training rig with battle ropes and punching bag" decoding="async"></figure>
+      </article>
+      <article class="zone" data-obj="mat">
+        <p class="z-num">04</p><h3>Class floor</h3>
+        <p>Wooden floor, mats and mirrors for group sessions, stretching and core work</p>
+        <figure><img src="img/class.webp" alt="Group stretching class on mats at Go Strong Gym" decoding="async"></figure>
+      </article>
+      <article class="zone" data-obj="stopwatch">
+        <p class="z-num">05</p><h3>One to one coaching</h3>
+        <p>Want someone counting your reps and fixing your form? Ask for personal training at the desk</p>
+        <figure><img src="img/pushup.webp" alt="Members doing a partner push up challenge at Go Strong Gym" decoding="async"></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COACH -->
+<i class="led" aria-hidden="true"></i>
+<section id="coach" class="coach">
+  <div class="coach-grid">
+    <div class="coach-3d"><div class="coach-card tilt">
+      <figure class="coach-photo"><img src="img/pushup.webp" alt="Members training together at Go Strong Gym" decoding="async"><figcaption>Members training at Go Strong</figcaption></figure>
+      <p class="kicker">Owner and head coach</p>
+      <h3>Pardeep Yadav</h3>
+      <p>Runs the gym and coaches on the floor. Members keep naming the owner in their reviews</p>
+      <a class="ig" href="https://www.instagram.com/go_strong_gym/" target="_blank" rel="noopener">@go_strong_gym on Instagram</a>
+    </div></div>
+    <div class="coach-copy">
+      <p class="kicker">Why people stay</p>
+      <h2 class="big split">The owner coaches<br>on the floor</h2>
+      <div class="quotes">
+        <blockquote><p>"Superb place to learn and transform with the best coach 'Pardeep'"</p><cite>Dev Y. · Google review</cite></blockquote>
+        <blockquote><p>"Best gym you will find in this neighborhood. Gym trainers are highly experienced and supportive."</p><cite>Satyam S. · Google review</cite></blockquote>
+        <blockquote><p>"The equipment is top-notch, the trainers actually pay attention to form, and the environment is super motivating."</p><cite>Ayush Y. · Google review</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOAD THE BAR: scroll adds plates, the kilos count up -->
+<section class="load" id="load" aria-label="Load the bar">
+  <div class="load-pin">
+    <div class="load-media"><img src="img/gen/plate.webp" alt="" decoding="async"></div>
+    <div class="load-copy">
+      <p class="kicker">Every visit</p>
+      <p class="load-kg"><b id="loadKg">20</b><span>KG</span></p>
+      <p class="load-line" id="loadLine">Empty bar. Everyone starts here</p>
+      <div class="load-bar" aria-hidden="true">
+        <i class="lp l3"></i><i class="lp l2"></i><i class="lp l1"></i><span class="rod"></span><i class="lp r1"></i><i class="lp r2"></i><i class="lp r3"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS: your membership card -->
+<section id="plans" class="plans">
+  <div class="plans-copy">
+    <p class="kicker">Membership</p>
+    <h2 class="big split">Pick your card<br>Put your name on it</h2>
+    <p class="hook" id="planHook">Yearly comes to Rs 833 a month</p>
+    <label class="namefield" for="cardName"><span>Your name on the card</span>
+      <input id="cardName" name="cardName" type="text" maxlength="18" autocomplete="off" placeholder="Type your name"></label>
+    <div class="plan-pills" id="planCards" role="tablist" aria-label="Plans"></div>
+    <div class="plan-info" id="planInfo" aria-live="polite"></div>
+    <div class="permonth" id="perMonth" aria-hidden="true"></div>
+    <div class="plan-cta"><a class="btn" href="#trial" id="planGo">Book a trial on this card</a><button class="btn ghost" type="button" id="planFlip">Flip the card</button></div>
+    <p class="fine">Final prices confirmed at the desk. Ask about personal training</p>
+  </div>
+  <div class="plans-stage">
+    <canvas id="cardCanvas" aria-hidden="true"></canvas>
+    <p class="stage-hint">Tap a card to pick it · tap the front one to flip</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<i class="led" aria-hidden="true"></i>
+<section id="reviews" class="reviews">
+  <div class="rev-head">
+    <div>
+      <p class="kicker">Google reviews</p>
+      <h2 class="big split">118 people<br>said it first</h2>
+    </div>
+    <div class="rev-score">
+      <div class="score"><b>4.8</b><span class="stars">★★★★★</span><small>from 118 reviews</small></div>
+      <ul class="bars" id="rateBars">
+        <li><span>5</span><i style="--w:85.6%"></i><em>101</em></li>
+        <li><span>4</span><i style="--w:8.5%"></i><em>10</em></li>
+        <li><span>3</span><i style="--w:4.2%"></i><em>5</em></li>
+        <li><span>2</span><i style="--w:0.8%"></i><em>1</em></li>
+        <li><span>1</span><i style="--w:0.8%"></i><em>1</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rev-rows">
+    <div class="rev-row" data-dir="-1">
+      <figure class="rcard"><div class="rs">★★★★★</div><p>One of the best fitness centres I’ve trained at.The equipment is well-maintained, the environment is clean, and the trainers are genuinely helpful. Every session feels productive, and the overall atmosphere keeps you motivated to push harder.</p><figcaption><b>Sachin</b><span>a year ago</span></figcaption></figure>
+      <figure class="rcard"><div class="rs">★★★★★</div><p>Best in class equipment .......state of the art infrastructure......</p><figcaption><b>Shubham R.</b><span>Google review</span></figcaption></figure>
+      <figure class="rcard"><div class="rs">★★★★★</div><p>Good vibes with best and updated equipment.</p><figcaption><b>Rashmi M.</b><span>2 years ago</span></figcaption></figure>
+      <figure class="rcard"><div class="rs">★★★★★</div><p>Superb place to learn and transform with the best coach 'Pardeep'</p><figcaption><b>Dev Y.</b><span>3 months ago</span></figcaption></figure>
+      <figure class="rcard"><div class="rs">★★★★★</div><p>Great Experience at the gym 🙌🏻❤️</p><figcaption><b>Jatin Y.</b><span>6 months ago</span></figcaption></figure>
+    </div>
+    <div class="rev-row" data-dir="1">
+      <figure class="rcard"><div class="rs">★★★★★</div><p>“One of the best gyms I’ve joined so far. The equipment is top-notch, the trainers actually pay attention to form, and the environment is super motivating. The gym is always clean and the staff is very polite. Totally worth the membership!”</p><figcaption><b>Ayush Y.</b><span>a year ago</span></figcaption></figure>
+      <figure class="rcard"><div class="rs">★★★★★</div><p>Best place for fitness freak. I love this place ❤️</p><figcaption><b>Bhupendra S.</b><span>2 years ago</span></figcaption></figure>
+      <figure class="rcard"><div class="rs">★★★★★</div><p>Best gym you will find in this neighborhood. Gym trainers are highly experienced and supportive.</p><figcaption><b>Satyam S.</b><span>5 years ago</span></figcaption></figure>
+      <figure class="rcard"><div class="rs">★★★★★</div><p>Best place for workout.</p><figcaption><b>Abhishek M.</b><span>Google review</span></figcaption></figure>
+      <figure class="rcard"><div class="rs">★★★★★</div><p>Gym equipment are new</p><figcaption><b>N. F.</b><span>3 years ago</span></figcaption></figure>
+    </div>
+  </div>
+  <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Go%20Strong%20Gym&query_place_id=ChIJ6w5jhMUPDTkRkostzjb2Cns" target="_blank" rel="noopener">Read all 118 on Google</a>
+</section>
+
+<!-- VISIT -->
+<i class="led" aria-hidden="true"></i>
+<section id="visit" class="visit">
+  <div class="visit-grid">
+    <div class="hours-card">
+      <p class="kicker">Timings</p>
+      <h2 class="big split">Open 17 hours<br>Six days a week</h2>
+      <div class="now" id="nowBox"><i></i><b>Checking</b><span></span></div>
+      <div class="dayline"><span style="--p:0" id="dayFill"></span></div>
+      <ul class="week" id="week"></ul>
+      <p class="fine">Google's busy times show early mornings are usually quiet. Come at 5 AM for an empty floor</p>
+    </div>
+    <div class="map-card">
+      <svg class="map" viewBox="0 0 600 460" role="img" aria-label="Map showing Go Strong Gym on Najafgarh Bahadurgarh Road near Main Gopal Nagar Road and Dhansa Bus Stand">
+        <defs><pattern id="blocks" width="34" height="26" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="28" height="20" rx="3" fill="#15171a"/></pattern></defs>
+        <rect width="600" height="460" fill="#0e0f11"/>
+        <rect width="600" height="460" fill="url(#blocks)"/>
+        <path class="road main" d="M40 60 L250 210 L600 360"/>
+        <path class="road" d="M250 210 L120 460"/>
+        <path class="road" d="M330 460 L600 250"/>
+        <path class="road thin" d="M0 300 L250 210"/>
+        <path class="road thin" d="M250 210 L380 0"/>
+        <path class="route" d="M470 440 L520 300 L250 210"/>
+        <g class="tag" transform="translate(300 150)"><text>Najafgarh Bahadurgarh Rd</text></g>
+        <g class="tag" transform="translate(70 380) rotate(-62)"><text>Main Gopal Nagar Rd</text></g>
+        <g class="tag" transform="translate(470 455)"><text>Dhansa Bus Stand</text></g>
+        <g class="pin" transform="translate(250 210)"><circle r="34" class="pulse"/><circle r="15"/><circle r="6" class="core"/></g>
+        <g class="tag strong" transform="translate(272 246)"><text>Go Strong Gym</text></g>
+      </svg>
+      <div class="addr">
+        <p><b>Plot No. 12 and 13, near Orthoplus Hospital</b><br>Block B, Gopal Nagar Extension, Najafgarh, New Delhi 110043</p>
+        <div class="addr-cta">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Go%20Strong%20Gym&query_place_id=ChIJ6w5jhMUPDTkRkostzjb2Cns" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn ghost" href="tel:+918750000855">+91 87500 00855</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIAL -->
+<section id="trial" class="trial">
+  <div class="trial-grid">
+    <div>
+      <p class="kicker">Book a trial visit</p>
+      <h2 class="big split">Your first rep is<br>one tap away</h2>
+      <p class="lede">Leave your name and number. The desk calls you back and fixes a time that suits you</p>
+    </div>
+    <form class="tform" id="tform" novalidate>
+      <label>Your name<input id="tName" name="name" autocomplete="name" required placeholder="Full name"></label>
+      <label>Mobile number<input id="tPhone" name="phone" inputmode="numeric" autocomplete="tel" required placeholder="10 digit number" maxlength="14"></label>
+      <fieldset><legend>Your goal</legend>
+        <div class="chips" data-name="goal"><button type="button" class="on">Fat loss</button><button type="button">Muscle</button><button type="button">Strength</button><button type="button">General fitness</button></div>
+      </fieldset>
+      <fieldset><legend>Best time for you</legend>
+        <div class="chips" data-name="slot"><button type="button" class="on">5 to 9 AM</button><button type="button">9 AM to 5 PM</button><button type="button">5 to 10 PM</button></div>
+      </fieldset>
+      <p class="err" id="terr" role="alert"></p>
+      <button class="btn lg" type="submit">Book my trial</button>
+      <p class="fine">Preview note: this form saves to the owner desk demo and sends nothing yet</p>
+    </form>
+    <div class="ticket" id="ticket" hidden>
+      <p class="kicker">Demo booking</p>
+      <h3 id="tkName">See you on the floor</h3>
+      <p id="tkLine"></p>
+      <button class="btn ghost" type="button" id="tkAgain">Book another</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<i class="led" aria-hidden="true"></i>
+<section id="faq" class="faq">
+  <h2 class="big split">Questions before<br>your first rep</h2>
+  <div class="qa">
+    <details><summary>What are the timings?</summary><p>Monday to Saturday 5 AM to 10 PM. Sunday 8 AM to 8 PM</p></details>
+    <details><summary>Can I try before I join?</summary><p>Yes, book a trial visit above or call the desk on 87500 00855 to fix a time</p></details>
+    <details><summary>Do you have personal training?</summary><p>Yes, one to one coaching is available. Ask at the desk for the current price and slots</p></details>
+    <details><summary>I have never been to a gym. Is that ok?</summary><p>Totally. Tell the coach on day one. You get the basics and a form check before you go heavy</p></details>
+    <details><summary>What should I bring?</summary><p>Clean indoor shoes, a towel and a water bottle. That is it</p></details>
+    <details><summary>Where exactly is it?</summary><p>Plot No. 12 and 13, near Orthoplus Hospital, Block B, Gopal Nagar Extension, on Najafgarh Bahadurgarh Road</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final-media" aria-hidden="true"><img src="img/gen/emptygym.webp" alt="" decoding="async"></div>
+  <div class="final-copy">
+    <h2 class="huge split">Stop scrolling<br>Start lifting</h2>
+    <div class="hero-cta"><a class="btn lg magnet" href="#trial">Book a trial visit</a><a class="btn ghost lg magnet" href="tel:+918750000855">Call the desk</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-big" aria-hidden="true">GO STRONG</div>
+  <div class="foot-grid">
+    <p><b>Go Strong Gym</b><br>Plot No. 12 and 13, near Orthoplus Hospital, Block B, Gopal Nagar Extension, Najafgarh, New Delhi 110043</p>
+    <p>Mon to Sat 5 AM to 10 PM<br>Sunday 8 AM to 8 PM<br><a href="tel:+918750000855">+91 87500 00855</a></p>
+    <p><a href="https://www.instagram.com/go_strong_gym/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.google.com/maps/search/?api=1&query=Go%20Strong%20Gym&query_place_id=ChIJ6w5jhMUPDTkRkostzjb2Cns" target="_blank" rel="noopener">Google Maps</a><br><a href="admin.html">Owner desk demo</a></p>
+  </div>
+  <p class="foot-concept">Sample website made by Pratyush for Go Strong Gym. The trial form and owner desk are demos and send nothing.</p>
+  <p class="foot-note">Reviews are quoted from Google with reviewers shown by first name and initial. Photos are from the gym's Google listing</p>
+</footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:+918750000855">Call</a>
+  <a href="https://wa.me/918750000855?text=Hi%2C%20I%20saw%20your%20website.%20I%20want%20to%20know%20about%20membership." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="hot" href="#trial">Book a trial</a>
+</nav>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/site.js?v=20270101j"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
